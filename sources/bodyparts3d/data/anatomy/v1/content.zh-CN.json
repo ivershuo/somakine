@@ -1,0 +1,2014 @@
+{
+  "schemaVersion": 1,
+  "locale": "zh-CN",
+  "ui": {
+    "nav.home": "首页",
+    "nav.atlas": "探索",
+    "nav.ask": "提问",
+    "nav.sources": "来源",
+    "status.review": "临床审核中",
+    "home.eyebrow": "让人体运动变得清晰",
+    "home.title": "理解运动中的身体。",
+    "home.lede": "沿着结构、功能、负荷、损伤与恢复之间的连接来学习。",
+    "home.start": "探索人体图谱",
+    "home.ask": "提出运动问题",
+    "home.regions": "八个区域，一个相互连接的身体。",
+    "atlas.eyebrow": "全身肌骨图谱",
+    "atlas.title": "从身体区域开始，再顺着运动理解结构。",
+    "atlas.search": "搜索结构、运动和损伤",
+    "atlas.searchPlaceholder": "试试“膝关节稳定”或“Lisfranc”",
+    "atlas.categories": "解剖图层",
+    "region.movement": "相关运动",
+    "region.structures": "共同承担运动的结构",
+    "region.path": "推荐学习路径",
+    "region.injury": "相关损伤",
+    "detail.connections": "相关概念",
+    "detail.provenance": "来源与审核",
+    "detail.load": "负荷如何变化",
+    "detail.caution": "敏感期注意",
+    "detail.mechanism": "损伤如何发生",
+    "detail.recovery": "为何需要分阶段恢复",
+    "ask.eyebrow": "基于图谱的学习向导",
+    "ask.title": "问一个关于运动的问题。",
+    "ask.lede": "答案来自与图谱页面相同的人体知识图谱。当前版本不提供诊断。",
+    "ask.label": "你的问题",
+    "ask.placeholder": "什么结构帮助膝关节保持稳定？",
+    "ask.submit": "生成解释",
+    "ask.privacy": "问题只发送到本站，不记录、不存储，也不会发送给模型。",
+    "ask.examples": "试试示例问题",
+    "sources.eyebrow": "每条信息都可追溯",
+    "sources.title": "了解每一层信息从哪里来。",
+    "sources.lede": "解剖数据、临床参考资料和视觉素材具有不同的证据与许可用途。",
+    "sources.used": "当前版本已使用",
+    "sources.policy": "已登记，供后续导入",
+    "sources.license": "许可",
+    "sources.evidence": "证据用途",
+    "sources.attribution": "署名",
+    "search.results": "搜索结果",
+    "search.empty": "图谱中暂时没有与该问题匹配的可靠条目。",
+    "common.learnMore": "打开主题",
+    "common.region": "身体区域",
+    "common.type": "类型",
+    "common.review": "审核状态",
+    "common.education": "用于学习，不用于诊断。",
+    "common.notFound": "没有找到对应的图谱页面。",
+    "common.backAtlas": "返回人体图谱"
+  },
+  "regions": {
+    "head-neck": {
+      "name": "头颈",
+      "shortName": "颈部",
+      "question": "颈部如何在转动头部的同时保持控制？",
+      "overview": "多个小关节分担活动，深浅层肌肉共同让头部稳定在躯干上方。",
+      "aliases": [
+        "头",
+        "颈",
+        "颈椎"
+      ],
+      "assertionIds": {
+        "name": "assertion:head-neck:name",
+        "question": "assertion:head-neck:question",
+        "overview": "assertion:head-neck:overview"
+      }
+    },
+    "shoulder": {
+      "name": "肩部",
+      "shortName": "肩",
+      "question": "肩关节活动范围很大，为什么仍能保持居中？",
+      "overview": "肩部以较少的骨性限制换取活动度，因此肌肉、肌腱与韧带必须共同控制。",
+      "aliases": [
+        "肩",
+        "上臂"
+      ],
+      "assertionIds": {
+        "name": "assertion:shoulder:name",
+        "question": "assertion:shoulder:question",
+        "overview": "assertion:shoulder:overview"
+      }
+    },
+    "elbow-forearm": {
+      "name": "肘与前臂",
+      "shortName": "肘部",
+      "question": "肘部如何通过屈伸和旋转来定位手？",
+      "overview": "一组相互连接的关节把铰链运动与前臂旋转结合起来，韧带负责引导对位。",
+      "aliases": [
+        "肘",
+        "前臂"
+      ],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:name",
+        "question": "assertion:elbow-forearm:question",
+        "overview": "assertion:elbow-forearm:overview"
+      }
+    },
+    "wrist-hand": {
+      "name": "腕与手",
+      "shortName": "手部",
+      "question": "手如何同时完成精细操作和有力抓握？",
+      "overview": "许多小关节带来适应性，长肌腱则把前臂的力量传到手指。",
+      "aliases": [
+        "腕",
+        "手",
+        "手指",
+        "抓握"
+      ],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:name",
+        "question": "assertion:wrist-hand:question",
+        "overview": "assertion:wrist-hand:overview"
+      }
+    },
+    "spine-trunk": {
+      "name": "脊柱与躯干",
+      "shortName": "脊柱",
+      "question": "躯干弯曲和转动时，脊柱如何保持稳定？",
+      "overview": "多个小节段共同分担运动与负荷，并由椎间结构、韧带和躯干肌群协同支持。",
+      "aliases": [
+        "脊柱",
+        "背",
+        "躯干",
+        "腰"
+      ],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:name",
+        "question": "assertion:spine-trunk:question",
+        "overview": "assertion:spine-trunk:overview"
+      }
+    },
+    "hip-pelvis": {
+      "name": "髋与骨盆",
+      "shortName": "髋部",
+      "question": "单腿站立时，髋部如何承载身体重量？",
+      "overview": "深球窝关节承受负荷，大肌群控制骨盆并推动身体前进。",
+      "aliases": [
+        "髋",
+        "骨盆",
+        "腹股沟"
+      ],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:name",
+        "question": "assertion:hip-pelvis:question",
+        "overview": "assertion:hip-pelvis:overview"
+      }
+    },
+    "knee": {
+      "name": "膝部",
+      "shortName": "膝",
+      "question": "膝关节为什么必须同时具备活动性和稳定性？",
+      "overview": "膝关节通过屈曲完成运动，同时依赖韧带与肌肉控制负荷下的平移和旋转。",
+      "aliases": [
+        "膝",
+        "膝盖"
+      ],
+      "assertionIds": {
+        "name": "assertion:knee:name",
+        "question": "assertion:knee:question",
+        "overview": "assertion:knee:overview"
+      }
+    },
+    "ankle-foot": {
+      "name": "踝与足",
+      "shortName": "足部",
+      "question": "一条很小的中足韧带为什么会影响整个步态？",
+      "overview": "足部先适应地面，再变成较硬的杠杆；中足对位是传递体重的关键。",
+      "aliases": [
+        "踝",
+        "足",
+        "中足",
+        "Lisfranc",
+        "足弓"
+      ],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:name",
+        "question": "assertion:ankle-foot:question",
+        "overview": "assertion:ankle-foot:overview"
+      }
+    }
+  },
+  "nodes": {
+    "head-neck:occiput": {
+      "name": "枕骨",
+      "summary": "颅底把头部重量传递到上颈椎。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:occiput:name",
+        "summary": "assertion:head-neck:occiput:summary"
+      }
+    },
+    "head-neck:atlas": {
+      "name": "寰椎（C1）",
+      "summary": "第一颈椎支撑颅骨，并允许精细的上颈部运动。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:atlas:name",
+        "summary": "assertion:head-neck:atlas:summary"
+      }
+    },
+    "head-neck:atlanto-occipital-joint": {
+      "name": "寰枕关节",
+      "summary": "枕骨与寰椎之间的成对关节引导小幅点头运动。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:atlanto-occipital-joint:name",
+        "summary": "assertion:head-neck:atlanto-occipital-joint:summary"
+      }
+    },
+    "head-neck:nuchal-ligament": {
+      "name": "项韧带",
+      "summary": "位于中线的弹性支持结构，帮助抵抗过度颈部屈曲。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:nuchal-ligament:name",
+        "summary": "assertion:head-neck:nuchal-ligament:summary"
+      }
+    },
+    "head-neck:sternocleidomastoid": {
+      "name": "胸锁乳突肌",
+      "summary": "这对肌肉帮助头部旋转和侧倾。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:sternocleidomastoid:name",
+        "summary": "assertion:head-neck:sternocleidomastoid:summary"
+      }
+    },
+    "head-neck:sternocleidomastoid-tendon": {
+      "name": "胸锁乳突肌腱",
+      "summary": "肌腱附着把胸锁乳突肌的力量传到颅骨与胸廓。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:sternocleidomastoid-tendon:name",
+        "summary": "assertion:head-neck:sternocleidomastoid-tendon:summary"
+      }
+    },
+    "head-neck:head-nod": {
+      "name": "点头",
+      "summary": "发生在上颈部的小幅运动，用来轻微抬头或低头。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:head-nod:name",
+        "summary": "assertion:head-neck:head-nod:summary",
+        "load": "assertion:head-neck:head-nod:load",
+        "caution": "assertion:head-neck:head-nod:caution"
+      },
+      "load": "头部重量在上颈关节前方形成较短力臂。",
+      "caution": "区域敏感时，大幅或快速终末活动可能增加牵拉。"
+    },
+    "head-neck:head-turn": {
+      "name": "转头",
+      "summary": "旋转由多个颈椎关节分担，而不是只发生在一个节段。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:head-turn:name",
+        "summary": "assertion:head-neck:head-turn:summary",
+        "load": "assertion:head-neck:head-turn:load",
+        "caution": "assertion:head-neck:head-turn:caution"
+      },
+      "load": "转头幅度越大，越多相邻关节和肌肉需要协调。",
+      "caution": "颈部受刺激时通常会暂时减少用力转动。"
+    },
+    "head-neck:comfortable-neck-motion": {
+      "name": "舒适范围颈部活动",
+      "summary": "在专业人员认为合适时，低强度活动可帮助恢复信心与协调。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:comfortable-neck-motion:name",
+        "summary": "assertion:head-neck:comfortable-neck-motion:summary"
+      }
+    },
+    "head-neck:balance-head": {
+      "name": "平衡头部",
+      "summary": "颈部在支撑头部的同时调整眼睛与内耳的位置，以帮助定向。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:balance-head:name",
+        "summary": "assertion:head-neck:balance-head:summary"
+      }
+    },
+    "head-neck:neck-strain": {
+      "name": "颈部拉伤",
+      "summary": "当负荷超过当前承受能力时，肌肉或肌腱组织可能受到刺激。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:neck-strain:name",
+        "summary": "assertion:head-neck:neck-strain:summary",
+        "mechanism": "assertion:head-neck:neck-strain:mechanism",
+        "recoveryRationale": "assertion:head-neck:neck-strain:recoveryRationale"
+      },
+      "mechanism": "突然加速或反复的不良负荷会挑战颈部主动稳定结构。",
+      "recoveryRationale": "恢复通常逐步重建舒适活动和负荷耐受，具体时间取决于个体与原因。"
+    },
+    "shoulder:scapula": {
+      "name": "肩胛骨",
+      "summary": "肩胛骨提供关节窝，并作为上肢运动的可移动基座。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:scapula:name",
+        "summary": "assertion:shoulder:scapula:summary"
+      }
+    },
+    "shoulder:humerus": {
+      "name": "肱骨",
+      "summary": "上臂骨的近端构成肩关节的球形部分。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:humerus:name",
+        "summary": "assertion:shoulder:humerus:summary"
+      }
+    },
+    "shoulder:glenohumeral-joint": {
+      "name": "盂肱关节",
+      "summary": "较浅的球窝关节使肩部能够向多个方向活动。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:glenohumeral-joint:name",
+        "summary": "assertion:shoulder:glenohumeral-joint:summary"
+      }
+    },
+    "shoulder:coracohumeral-ligament": {
+      "name": "喙肱韧带",
+      "summary": "被动稳定结构之一，帮助限制不必要的平移。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:coracohumeral-ligament:name",
+        "summary": "assertion:shoulder:coracohumeral-ligament:summary"
+      }
+    },
+    "shoulder:deltoid": {
+      "name": "三角肌",
+      "summary": "三角肌为抬起手臂提供重要力量。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:deltoid:name",
+        "summary": "assertion:shoulder:deltoid:summary"
+      }
+    },
+    "shoulder:rotator-cuff-tendons": {
+      "name": "肩袖肌腱",
+      "summary": "这些肌腱传递肩袖肌群力量，并帮助肱骨头保持居中。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:rotator-cuff-tendons:name",
+        "summary": "assertion:shoulder:rotator-cuff-tendons:summary"
+      }
+    },
+    "shoulder:arm-elevation": {
+      "name": "抬臂",
+      "summary": "肱骨与肩胛骨协同旋转，把手抬到头顶。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:arm-elevation:name",
+        "summary": "assertion:shoulder:arm-elevation:summary",
+        "load": "assertion:shoulder:arm-elevation:load",
+        "caution": "assertion:shoulder:arm-elevation:caution"
+      },
+      "load": "力臂变长或增加外部重量会提高肩部肌肉与肌腱需求。",
+      "caution": "肩部组织敏感时，可暂时减少重复重负荷过顶活动。"
+    },
+    "shoulder:external-rotation": {
+      "name": "外旋",
+      "summary": "手臂向外旋转时，肩袖协助控制肱骨头。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:external-rotation:name",
+        "summary": "assertion:shoulder:external-rotation:summary",
+        "load": "assertion:shoulder:external-rotation:load",
+        "caution": "assertion:shoulder:external-rotation:caution"
+      },
+      "load": "外旋与抬臂或阻力结合时，负荷会上升。",
+      "caution": "肩部敏感时，用力做到终末外旋可能引发不适。"
+    },
+    "shoulder:supported-arm-motion": {
+      "name": "支撑下手臂活动",
+      "summary": "在专业指导下，支撑且舒适的活动可在较大负荷前重新建立协调。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:supported-arm-motion:name",
+        "summary": "assertion:shoulder:supported-arm-motion:summary"
+      }
+    },
+    "shoulder:position-hand": {
+      "name": "定位手部",
+      "summary": "肩部的大范围活动让手能够在广阔空间中伸、放、推和拉。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:position-hand:name",
+        "summary": "assertion:shoulder:position-hand:summary"
+      }
+    },
+    "shoulder:rotator-cuff-overload": {
+      "name": "肩袖过载",
+      "summary": "当重复需求超过恢复和承受能力时，肩袖肌腱可能出现疼痛。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:rotator-cuff-overload:name",
+        "summary": "assertion:shoulder:rotator-cuff-overload:summary",
+        "mechanism": "assertion:shoulder:rotator-cuff-overload:mechanism",
+        "recoveryRationale": "assertion:shoulder:rotator-cuff-overload:recoveryRationale"
+      },
+      "mechanism": "高重复、突然负荷或力量分配不佳会增加肌腱需求。",
+      "recoveryRationale": "恢复通常先找回可耐受活动，再逐步恢复力量与任务能力，不采用统一时间线。"
+    },
+    "elbow-forearm:humerus": {
+      "name": "肱骨",
+      "summary": "肱骨远端的形状为肘关节屈伸和稳定提供关节面。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:humerus:name",
+        "summary": "assertion:elbow-forearm:humerus:summary"
+      }
+    },
+    "elbow-forearm:ulna": {
+      "name": "尺骨",
+      "summary": "尺骨与肱骨形成稳固铰链，并为前臂稳定结构提供附着。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:ulna:name",
+        "summary": "assertion:elbow-forearm:ulna:summary"
+      }
+    },
+    "elbow-forearm:humeroulnar-joint": {
+      "name": "肱尺关节",
+      "summary": "肘部主要铰链关节，引导屈曲和伸展。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:humeroulnar-joint:name",
+        "summary": "assertion:elbow-forearm:humeroulnar-joint:summary"
+      }
+    },
+    "elbow-forearm:ulnar-collateral-ligament": {
+      "name": "尺侧副韧带",
+      "summary": "这条韧带抵抗肘关节向内侧张开。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:ulnar-collateral-ligament:name",
+        "summary": "assertion:elbow-forearm:ulnar-collateral-ligament:summary"
+      }
+    },
+    "elbow-forearm:biceps-brachii": {
+      "name": "肱二头肌",
+      "summary": "肱二头肌使肘部屈曲，并帮助手掌向上旋转。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:biceps-brachii:name",
+        "summary": "assertion:elbow-forearm:biceps-brachii:summary"
+      }
+    },
+    "elbow-forearm:distal-biceps-tendon": {
+      "name": "肱二头肌远端肌腱",
+      "summary": "该肌腱把肱二头肌的力量传到前臂桡骨。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:distal-biceps-tendon:name",
+        "summary": "assertion:elbow-forearm:distal-biceps-tendon:summary"
+      }
+    },
+    "elbow-forearm:elbow-flexion": {
+      "name": "肘屈曲",
+      "summary": "弯曲肘部会缩短手与肩之间的距离。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:elbow-flexion:name",
+        "summary": "assertion:elbow-forearm:elbow-flexion:summary",
+        "load": "assertion:elbow-forearm:elbow-flexion:load",
+        "caution": "assertion:elbow-forearm:elbow-flexion:caution"
+      },
+      "load": "手中重量增加力臂并提高屈肌需求。",
+      "caution": "肘前方敏感时，可暂时避免突然的大力牵拉。"
+    },
+    "elbow-forearm:forearm-rotation": {
+      "name": "前臂旋转",
+      "summary": "桡骨围绕尺骨转动，使手掌改变朝向。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:forearm-rotation:name",
+        "summary": "assertion:elbow-forearm:forearm-rotation:summary",
+        "load": "assertion:elbow-forearm:forearm-rotation:load",
+        "caution": "assertion:elbow-forearm:forearm-rotation:caution"
+      },
+      "load": "抓握物体并旋转会提高前臂的综合需求。",
+      "caution": "带负荷的用力旋转可能刺激敏感的肘部或肌腱。"
+    },
+    "elbow-forearm:easy-elbow-motion": {
+      "name": "轻松肘部活动",
+      "summary": "在合适情况下，舒适的屈伸和旋转可在更大负荷前恢复活动范围。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:easy-elbow-motion:name",
+        "summary": "assertion:elbow-forearm:easy-elbow-motion:summary"
+      }
+    },
+    "elbow-forearm:place-hand": {
+      "name": "定位手部",
+      "summary": "肘部屈曲与前臂旋转让手适合进食、搬运和使用工具。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:place-hand:name",
+        "summary": "assertion:elbow-forearm:place-hand:summary"
+      }
+    },
+    "elbow-forearm:distal-biceps-irritation": {
+      "name": "肱二头肌远端肌腱损伤",
+      "summary": "突然牵拉负荷可能使远端肌腱受伤。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:distal-biceps-irritation:name",
+        "summary": "assertion:elbow-forearm:distal-biceps-irritation:summary",
+        "mechanism": "assertion:elbow-forearm:distal-biceps-irritation:mechanism",
+        "recoveryRationale": "assertion:elbow-forearm:distal-biceps-irritation:recoveryRationale"
+      },
+      "mechanism": "长力臂下的快速大力牵拉可能超过肌腱承受能力。",
+      "recoveryRationale": "经过专业评估后，恢复通常从舒适活动逐步过渡到任务相关牵拉。"
+    },
+    "wrist-hand:radius": {
+      "name": "桡骨",
+      "summary": "桡骨把来自手部的大部分负荷传向前臂。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:radius:name",
+        "summary": "assertion:wrist-hand:radius:summary"
+      }
+    },
+    "wrist-hand:scaphoid": {
+      "name": "舟骨",
+      "summary": "这块腕骨连接腕部近排与远排的运动。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:scaphoid:name",
+        "summary": "assertion:wrist-hand:scaphoid:summary"
+      }
+    },
+    "wrist-hand:radiocarpal-joint": {
+      "name": "桡腕关节",
+      "summary": "主要腕关节在活动度与负荷传递之间取得平衡。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:radiocarpal-joint:name",
+        "summary": "assertion:wrist-hand:radiocarpal-joint:summary"
+      }
+    },
+    "wrist-hand:scapholunate-ligament": {
+      "name": "舟月韧带",
+      "summary": "这条短韧带在腕部负荷下协调两块关键腕骨。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:scapholunate-ligament:name",
+        "summary": "assertion:wrist-hand:scapholunate-ligament:summary"
+      }
+    },
+    "wrist-hand:finger-flexors": {
+      "name": "指屈肌群",
+      "summary": "前臂肌群产生握拢手指所需的大部分力量。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:finger-flexors:name",
+        "summary": "assertion:wrist-hand:finger-flexors:summary"
+      }
+    },
+    "wrist-hand:flexor-tendons": {
+      "name": "指屈肌腱",
+      "summary": "长肌腱把前臂肌力经腕部传到手指。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:flexor-tendons:name",
+        "summary": "assertion:wrist-hand:flexor-tendons:summary"
+      }
+    },
+    "wrist-hand:power-grip": {
+      "name": "力量抓握",
+      "summary": "手指包裹物体时，腕部提供稳定基座。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:power-grip:name",
+        "summary": "assertion:wrist-hand:power-grip:summary",
+        "load": "assertion:wrist-hand:power-grip:load",
+        "caution": "assertion:wrist-hand:power-grip:caution"
+      },
+      "load": "物体重量、直径和腕部位置都会改变抓握需求。",
+      "caution": "腕或手指敏感时，可暂时减少持续用力抓握。"
+    },
+    "wrist-hand:wrist-extension": {
+      "name": "腕背伸",
+      "summary": "手背朝前臂移动，为抓握调整手的位置。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:wrist-extension:name",
+        "summary": "assertion:wrist-hand:wrist-extension:summary",
+        "load": "assertion:wrist-hand:wrist-extension:load",
+        "caution": "assertion:wrist-hand:wrist-extension:caution"
+      },
+      "load": "手掌承重会产生较大的背伸负荷。",
+      "caution": "腕扭伤后，终末范围承重可能引发不适。"
+    },
+    "wrist-hand:light-hand-use": {
+      "name": "轻负荷用手",
+      "summary": "在临床认为合适时，低负荷活动可在有力抓握前重建协调。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:light-hand-use:name",
+        "summary": "assertion:wrist-hand:light-hand-use:summary"
+      }
+    },
+    "wrist-hand:adaptable-grip": {
+      "name": "形成适应性抓握",
+      "summary": "腕部稳定时，手指可根据物体形状完成精细或有力抓握。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:adaptable-grip:name",
+        "summary": "assertion:wrist-hand:adaptable-grip:summary"
+      }
+    },
+    "wrist-hand:wrist-sprain": {
+      "name": "腕关节扭伤",
+      "summary": "关节被迫超过当前耐受范围时，腕部韧带可能受损。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:wrist-sprain:name",
+        "summary": "assertion:wrist-hand:wrist-sprain:summary",
+        "mechanism": "assertion:wrist-hand:wrist-sprain:mechanism",
+        "recoveryRationale": "assertion:wrist-hand:wrist-sprain:recoveryRationale"
+      },
+      "mechanism": "手掌撑地跌倒或突然扭转会快速加载腕部韧带。",
+      "recoveryRationale": "恢复取决于受伤结构，评估后通常从保护逐步过渡到活动和负荷耐受。"
+    },
+    "spine-trunk:lumbar-vertebra": {
+      "name": "腰椎",
+      "summary": "腰椎通过宽大的椎体与成对关节承受压缩负荷。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:lumbar-vertebra:summary"
+      }
+    },
+    "spine-trunk:sacrum": {
+      "name": "骶骨",
+      "summary": "骶骨把躯干负荷传向骨盆。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:sacrum:name",
+        "summary": "assertion:spine-trunk:sacrum:summary"
+      }
+    },
+    "spine-trunk:lumbar-facet-joint": {
+      "name": "腰椎小关节",
+      "summary": "小关节引导并限制相邻椎骨之间的运动。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:lumbar-facet-joint:name",
+        "summary": "assertion:spine-trunk:lumbar-facet-joint:summary"
+      }
+    },
+    "spine-trunk:anterior-longitudinal-ligament": {
+      "name": "前纵韧带",
+      "summary": "沿脊柱延伸的韧带帮助限制过度伸展。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:anterior-longitudinal-ligament:name",
+        "summary": "assertion:spine-trunk:anterior-longitudinal-ligament:summary"
+      }
+    },
+    "spine-trunk:multifidus": {
+      "name": "多裂肌",
+      "summary": "深层多裂肌帮助控制相邻脊柱节段之间的运动。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:multifidus:name",
+        "summary": "assertion:spine-trunk:multifidus:summary"
+      }
+    },
+    "spine-trunk:erector-spinae-tendon": {
+      "name": "竖脊肌腱膜",
+      "summary": "宽广的肌腱附着把伸肌力量沿躯干和骨盆传递。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:erector-spinae-tendon:name",
+        "summary": "assertion:spine-trunk:erector-spinae-tendon:summary"
+      }
+    },
+    "spine-trunk:trunk-bend": {
+      "name": "躯干弯曲",
+      "summary": "髋部与多个脊柱节段共同分担弯曲运动。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:trunk-bend:name",
+        "summary": "assertion:spine-trunk:trunk-bend:summary",
+        "load": "assertion:spine-trunk:trunk-bend:load",
+        "caution": "assertion:spine-trunk:trunk-bend:caution"
+      },
+      "load": "负重离身体越远，躯干需要控制的力矩越大。",
+      "caution": "背部急性敏感时，可暂时减少反复负重弯曲。"
+    },
+    "spine-trunk:trunk-rotation": {
+      "name": "躯干旋转",
+      "summary": "胸椎与髋部共同参与全身转动。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:trunk-rotation:name",
+        "summary": "assertion:spine-trunk:trunk-rotation:summary",
+        "load": "assertion:spine-trunk:trunk-rotation:load",
+        "caution": "assertion:spine-trunk:trunk-rotation:caution"
+      },
+      "load": "速度、幅度和外部重量都会改变旋转需求。",
+      "caution": "拉伤后快速负重扭转可能超过当前耐受。"
+    },
+    "spine-trunk:varied-comfortable-motion": {
+      "name": "多方向舒适活动",
+      "summary": "逐步增加多样活动可恢复信心和能力，不把某一种姿势视为绝对正确。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:varied-comfortable-motion:name",
+        "summary": "assertion:spine-trunk:varied-comfortable-motion:summary"
+      }
+    },
+    "spine-trunk:transfer-trunk-load": {
+      "name": "传递躯干负荷",
+      "summary": "脊柱支撑躯干，并在上身、骨盆和双腿之间分担力量。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:transfer-trunk-load:name",
+        "summary": "assertion:spine-trunk:transfer-trunk-load:summary"
+      }
+    },
+    "spine-trunk:low-back-strain": {
+      "name": "腰背部拉伤",
+      "summary": "不熟悉或过大的负荷可能使背部肌肉或结缔组织产生疼痛。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:low-back-strain:name",
+        "summary": "assertion:spine-trunk:low-back-strain:summary",
+        "mechanism": "assertion:spine-trunk:low-back-strain:mechanism",
+        "recoveryRationale": "assertion:spine-trunk:low-back-strain:recoveryRationale"
+      },
+      "mechanism": "单次过载或累积疲劳可能超过当前组织和运动能力。",
+      "recoveryRationale": "多数恢复方案会逐步恢复日常活动与任务负荷，但症状和原因需要个体评估。"
+    },
+    "hip-pelvis:pelvis": {
+      "name": "骨盆",
+      "summary": "骨盆形成较深的髋臼，并把躯干负荷传向双腿。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:pelvis:name",
+        "summary": "assertion:hip-pelvis:pelvis:summary"
+      }
+    },
+    "hip-pelvis:femur": {
+      "name": "股骨",
+      "summary": "股骨头构成髋关节球形部分并承受较大力量。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:femur:name",
+        "summary": "assertion:hip-pelvis:femur:summary"
+      }
+    },
+    "hip-pelvis:hip-joint": {
+      "name": "髋关节",
+      "summary": "深球窝关节兼具活动度与较强的骨性稳定。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:hip-joint:name",
+        "summary": "assertion:hip-pelvis:hip-joint:summary"
+      }
+    },
+    "hip-pelvis:iliofemoral-ligament": {
+      "name": "髂股韧带",
+      "summary": "强韧的前方韧带帮助限制过度髋伸展。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:iliofemoral-ligament:name",
+        "summary": "assertion:hip-pelvis:iliofemoral-ligament:summary"
+      }
+    },
+    "hip-pelvis:gluteus-medius": {
+      "name": "臀中肌",
+      "summary": "单腿站立时，臀中肌帮助骨盆保持水平。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:gluteus-medius:name",
+        "summary": "assertion:hip-pelvis:gluteus-medius:summary"
+      }
+    },
+    "hip-pelvis:gluteal-tendon": {
+      "name": "臀肌肌腱",
+      "summary": "肌腱把臀肌力量传到股骨大转子。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:gluteal-tendon:name",
+        "summary": "assertion:hip-pelvis:gluteal-tendon:summary"
+      }
+    },
+    "hip-pelvis:single-leg-stance": {
+      "name": "单腿站立",
+      "summary": "支撑侧髋部承托骨盆，另一条腿离开地面。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:single-leg-stance:name",
+        "summary": "assertion:hip-pelvis:single-leg-stance:summary",
+        "load": "assertion:hip-pelvis:single-leg-stance:load",
+        "caution": "assertion:hip-pelvis:single-leg-stance:caution"
+      },
+      "load": "体重形成转动力矩，需要髋外侧肌群抵消。",
+      "caution": "髋外侧组织敏感时，可调整长时间单腿负荷。"
+    },
+    "hip-pelvis:hip-extension": {
+      "name": "髋伸展",
+      "summary": "大腿向身体后方移动，推动步行与站起。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:hip-extension:name",
+        "summary": "assertion:hip-pelvis:hip-extension:summary",
+        "load": "assertion:hip-pelvis:hip-extension:load",
+        "caution": "assertion:hip-pelvis:hip-extension:caution"
+      },
+      "load": "速度更快或坡度更大会提高伸髋肌群需求。",
+      "caution": "疼痛髋部恢复耐受前，可减少高负荷伸展。"
+    },
+    "hip-pelvis:supported-hip-loading": {
+      "name": "支撑下髋部负荷",
+      "summary": "适当的支撑和可耐受负荷可在更长单腿任务前重建控制。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:supported-hip-loading:name",
+        "summary": "assertion:hip-pelvis:supported-hip-loading:summary"
+      }
+    },
+    "hip-pelvis:control-pelvis": {
+      "name": "控制骨盆",
+      "summary": "行走时，髋部肌群让躯干和骨盆保持在支撑腿上方。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:control-pelvis:name",
+        "summary": "assertion:hip-pelvis:control-pelvis:summary"
+      }
+    },
+    "hip-pelvis:gluteal-tendon-overload": {
+      "name": "髋部肌肉与肌腱拉伤",
+      "summary": "髋部肌肉或肌腱被过度牵拉或反复过用时，可能发生拉伤。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:gluteal-tendon-overload:name",
+        "summary": "assertion:hip-pelvis:gluteal-tendon-overload:summary",
+        "mechanism": "assertion:hip-pelvis:gluteal-tendon-overload:mechanism",
+        "recoveryRationale": "assertion:hip-pelvis:gluteal-tendon-overload:recoveryRationale"
+      },
+      "mechanism": "突然牵拉、跌倒、直接撞击或重复过用，都可能让髋部肌肉和肌腱负荷超过承受能力。",
+      "recoveryRationale": "恢复通常先重建舒适活动，再逐步恢复力量和任务能力；严重或持续症状需要评估。"
+    },
+    "knee:femur": {
+      "name": "股骨",
+      "summary": "圆形股骨髁在胫骨平台上滚动与滑动。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:femur:name",
+        "summary": "assertion:knee:femur:summary"
+      }
+    },
+    "knee:tibia": {
+      "name": "胫骨",
+      "summary": "胫骨平台把来自股骨的负荷传向小腿。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:tibia:name",
+        "summary": "assertion:knee:tibia:summary"
+      }
+    },
+    "knee:tibiofemoral-joint": {
+      "name": "胫股关节",
+      "summary": "膝部主要关节把铰链运动与小幅旋转、平移结合起来。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:tibiofemoral-joint:name",
+        "summary": "assertion:knee:tibiofemoral-joint:summary"
+      }
+    },
+    "knee:anterior-cruciate-ligament": {
+      "name": "前交叉韧带",
+      "summary": "前交叉韧带帮助限制胫骨向前平移和过度旋转。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:anterior-cruciate-ligament:name",
+        "summary": "assertion:knee:anterior-cruciate-ligament:summary"
+      }
+    },
+    "knee:quadriceps": {
+      "name": "股四头肌",
+      "summary": "股四头肌控制膝屈曲，并产生膝伸展力量。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:quadriceps:name",
+        "summary": "assertion:knee:quadriceps:summary"
+      }
+    },
+    "knee:patellar-tendon": {
+      "name": "髌腱",
+      "summary": "髌腱完成从股四头肌到胫骨的力量链。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:patellar-tendon:name",
+        "summary": "assertion:knee:patellar-tendon:summary"
+      }
+    },
+    "knee:squat": {
+      "name": "深蹲",
+      "summary": "髋、膝、踝共同屈曲，使身体下降和上升。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:squat:name",
+        "summary": "assertion:knee:squat:summary",
+        "load": "assertion:knee:squat:load",
+        "caution": "assertion:knee:squat:caution"
+      },
+      "load": "深度、速度、外部重量和膝关节力矩都会改变组织需求。",
+      "caution": "膝部肿胀或疼痛时，可调整深屈曲或重负荷动作。"
+    },
+    "knee:stair-descent": {
+      "name": "下楼梯",
+      "summary": "膝屈曲时，股四头肌控制身体向下移动。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:stair-descent:name",
+        "summary": "assertion:knee:stair-descent:summary",
+        "load": "assertion:knee:stair-descent:load",
+        "caution": "assertion:knee:stair-descent:caution"
+      },
+      "load": "台阶越高、下降越快，对控制性制动的需求越大。",
+      "caution": "膝部负荷耐受下降时，反复下楼可能引发不适。"
+    },
+    "knee:supported-knee-bend": {
+      "name": "支撑下屈膝",
+      "summary": "舒适且有支撑的屈膝可在更难任务前重新引入协调负荷。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:supported-knee-bend:name",
+        "summary": "assertion:knee:supported-knee-bend:summary"
+      }
+    },
+    "knee:control-lower-body-load": {
+      "name": "控制下肢负荷",
+      "summary": "膝关节改变腿长，并在落地、上下楼和起身时吸收或产生力量。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:control-lower-body-load:name",
+        "summary": "assertion:knee:control-lower-body-load:summary"
+      }
+    },
+    "knee:acl-sprain": {
+      "name": "前交叉韧带损伤",
+      "summary": "当膝部平移和旋转超过耐受范围时，前交叉韧带可能被拉伸或撕裂。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:acl-sprain:name",
+        "summary": "assertion:knee:acl-sprain:summary",
+        "mechanism": "assertion:knee:acl-sprain:mechanism",
+        "recoveryRationale": "assertion:knee:acl-sprain:recoveryRationale"
+      },
+      "mechanism": "快速减速、变向或外力会形成较高的复合负荷。",
+      "recoveryRationale": "恢复决策取决于损伤程度、伴随损伤、目标和临床评估，而不是统一时间线。"
+    },
+    "ankle-foot:intermediate-cuneiform": {
+      "name": "中间楔骨",
+      "summary": "这块楔形中足骨为第二跖骨形成凹入的基座。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:intermediate-cuneiform:name",
+        "summary": "assertion:ankle-foot:intermediate-cuneiform:summary"
+      }
+    },
+    "ankle-foot:second-metatarsal": {
+      "name": "第二跖骨",
+      "summary": "嵌入式基底帮助组织 Lisfranc 关节复合体和中央前足。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:second-metatarsal:name",
+        "summary": "assertion:ankle-foot:second-metatarsal:summary"
+      }
+    },
+    "ankle-foot:lisfranc-joint-complex": {
+      "name": "Lisfranc 关节复合体",
+      "summary": "跗跖关节把中足与前足长骨连接起来。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:lisfranc-joint-complex:name",
+        "summary": "assertion:ankle-foot:lisfranc-joint-complex:summary"
+      }
+    },
+    "ankle-foot:lisfranc-ligament": {
+      "name": "Lisfranc 韧带",
+      "summary": "强韧的斜行韧带连接内侧楔骨区域与第二跖骨基底，抵抗分离。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:lisfranc-ligament:name",
+        "summary": "assertion:ankle-foot:lisfranc-ligament:summary"
+      }
+    },
+    "ankle-foot:tibialis-posterior": {
+      "name": "胫骨后肌",
+      "summary": "这块深层小腿肌帮助控制足弓并使足底向内。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:tibialis-posterior:name",
+        "summary": "assertion:ankle-foot:tibialis-posterior:summary"
+      }
+    },
+    "ankle-foot:tibialis-posterior-tendon": {
+      "name": "胫骨后肌腱",
+      "summary": "肌腱绕过内踝后方，把力量分散到多块中足骨。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:tibialis-posterior-tendon:name",
+        "summary": "assertion:ankle-foot:tibialis-posterior-tendon:summary"
+      }
+    },
+    "ankle-foot:walking-push-off": {
+      "name": "步行与蹬离",
+      "summary": "身体向前时，足部从适应性平台变成更坚固的杠杆。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:walking-push-off:name",
+        "summary": "assertion:ankle-foot:walking-push-off:summary",
+        "load": "assertion:ankle-foot:walking-push-off:load",
+        "caution": "assertion:ankle-foot:walking-push-off:caution"
+      },
+      "load": "体重通过中足时，小腿与足部产生向前推进力。",
+      "caution": "疼痛足部着地扭转会产生较高中足负荷。"
+    },
+    "ankle-foot:weight-bearing": {
+      "name": "负重",
+      "summary": "中足关节保持对位时，足弓把体重从足跟分配到前足。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:weight-bearing:name",
+        "summary": "assertion:ankle-foot:weight-bearing:summary",
+        "load": "assertion:ankle-foot:weight-bearing:load",
+        "caution": "assertion:ankle-foot:weight-bearing:caution"
+      },
+      "load": "速度、地面、鞋具、负重和当前能力都会改变需求。",
+      "caution": "怀疑严重中足损伤时，不受保护的负重可能不合适。"
+    },
+    "ankle-foot:clinician-guided-loading": {
+      "name": "专业指导下的渐进负荷",
+      "summary": "严重中足损伤后，负荷应依据愈合和稳定性分阶段恢复，而不是套用统一日历。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:clinician-guided-loading:name",
+        "summary": "assertion:ankle-foot:clinician-guided-loading:summary"
+      }
+    },
+    "ankle-foot:transfer-body-weight": {
+      "name": "传递身体重量",
+      "summary": "中足在保持足弓形状的同时，把力量从后足传向前足。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:transfer-body-weight:name",
+        "summary": "assertion:ankle-foot:transfer-body-weight:summary"
+      }
+    },
+    "ankle-foot:lisfranc-injury": {
+      "name": "Lisfranc 损伤",
+      "summary": "扭伤或骨折脱位会破坏中足稳定关系，使负重变得困难。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:lisfranc-injury:name",
+        "summary": "assertion:ankle-foot:lisfranc-injury:summary",
+        "mechanism": "assertion:ankle-foot:lisfranc-injury:mechanism",
+        "recoveryRationale": "assertion:ankle-foot:lisfranc-injury:recoveryRationale"
+      },
+      "mechanism": "足部着地扭转或直接高能量外力可能使关节复合体分离或骨折。",
+      "recoveryRationale": "恢复先保护对位，再根据稳定性和愈合情况，在专业指导下逐步恢复活动、力量和负荷。"
+    },
+    "head-neck:axis": {
+      "name": "枢椎",
+      "summary": "枢椎是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:axis:name",
+        "summary": "assertion:head-neck:axis:summary"
+      }
+    },
+    "ankle-foot:calcaneus": {
+      "name": "跟骨",
+      "summary": "跟骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:calcaneus:name",
+        "summary": "assertion:ankle-foot:calcaneus:summary"
+      }
+    },
+    "wrist-hand:capitate": {
+      "name": "头状骨",
+      "summary": "头状骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:capitate:name",
+        "summary": "assertion:wrist-hand:capitate:summary"
+      }
+    },
+    "shoulder:clavicle": {
+      "name": "锁骨",
+      "summary": "锁骨是肩部的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:clavicle:name",
+        "summary": "assertion:shoulder:clavicle:summary"
+      }
+    },
+    "ankle-foot:cuboid-bone": {
+      "name": "骰骨",
+      "summary": "骰骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:cuboid-bone:name",
+        "summary": "assertion:ankle-foot:cuboid-bone:summary"
+      }
+    },
+    "ankle-foot:distal-phalanx-of-big-toe": {
+      "name": "拇趾远节趾骨",
+      "summary": "拇趾远节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:distal-phalanx-of-big-toe:name",
+        "summary": "assertion:ankle-foot:distal-phalanx-of-big-toe:summary"
+      }
+    },
+    "ankle-foot:distal-phalanx-of-fourth-toe": {
+      "name": "第4趾远节趾骨",
+      "summary": "第4趾远节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:distal-phalanx-of-fourth-toe:name",
+        "summary": "assertion:ankle-foot:distal-phalanx-of-fourth-toe:summary"
+      }
+    },
+    "wrist-hand:distal-phalanx-of-index-finger": {
+      "name": "食指远节指骨",
+      "summary": "食指远节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:distal-phalanx-of-index-finger:name",
+        "summary": "assertion:wrist-hand:distal-phalanx-of-index-finger:summary"
+      }
+    },
+    "wrist-hand:distal-phalanx-of-little-finger": {
+      "name": "小指远节指骨",
+      "summary": "小指远节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:distal-phalanx-of-little-finger:name",
+        "summary": "assertion:wrist-hand:distal-phalanx-of-little-finger:summary"
+      }
+    },
+    "ankle-foot:distal-phalanx-of-little-toe": {
+      "name": "小趾远节趾骨",
+      "summary": "小趾远节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:distal-phalanx-of-little-toe:name",
+        "summary": "assertion:ankle-foot:distal-phalanx-of-little-toe:summary"
+      }
+    },
+    "wrist-hand:distal-phalanx-of-middle-finger": {
+      "name": "中指远节指骨",
+      "summary": "中指远节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:distal-phalanx-of-middle-finger:name",
+        "summary": "assertion:wrist-hand:distal-phalanx-of-middle-finger:summary"
+      }
+    },
+    "wrist-hand:distal-phalanx-of-ring-finger": {
+      "name": "环指远节指骨",
+      "summary": "环指远节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:distal-phalanx-of-ring-finger:name",
+        "summary": "assertion:wrist-hand:distal-phalanx-of-ring-finger:summary"
+      }
+    },
+    "ankle-foot:distal-phalanx-of-second-toe": {
+      "name": "第2趾远节趾骨",
+      "summary": "第2趾远节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:distal-phalanx-of-second-toe:name",
+        "summary": "assertion:ankle-foot:distal-phalanx-of-second-toe:summary"
+      }
+    },
+    "ankle-foot:distal-phalanx-of-third-toe": {
+      "name": "第3趾远节趾骨",
+      "summary": "第3趾远节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:distal-phalanx-of-third-toe:name",
+        "summary": "assertion:ankle-foot:distal-phalanx-of-third-toe:summary"
+      }
+    },
+    "wrist-hand:distal-phalanx-of-thumb": {
+      "name": "拇指远节指骨",
+      "summary": "拇指远节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:distal-phalanx-of-thumb:name",
+        "summary": "assertion:wrist-hand:distal-phalanx-of-thumb:summary"
+      }
+    },
+    "spine-trunk:eighth-rib": {
+      "name": "第8肋",
+      "summary": "第8肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:eighth-rib:name",
+        "summary": "assertion:spine-trunk:eighth-rib:summary"
+      }
+    },
+    "spine-trunk:eighth-thoracic-vertebra": {
+      "name": "第8胸椎",
+      "summary": "第8胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:eighth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:eighth-thoracic-vertebra:summary"
+      }
+    },
+    "spine-trunk:eleventh-rib": {
+      "name": "第11肋",
+      "summary": "第11肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:eleventh-rib:name",
+        "summary": "assertion:spine-trunk:eleventh-rib:summary"
+      }
+    },
+    "spine-trunk:eleventh-thoracic-vertebra": {
+      "name": "第11胸椎",
+      "summary": "第11胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:eleventh-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:eleventh-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:ethmoid": {
+      "name": "筛骨",
+      "summary": "筛骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:ethmoid:name",
+        "summary": "assertion:head-neck:ethmoid:summary"
+      }
+    },
+    "knee:fibula": {
+      "name": "腓骨",
+      "summary": "腓骨是膝的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:fibula:name",
+        "summary": "assertion:knee:fibula:summary"
+      }
+    },
+    "head-neck:fifth-cervical-vertebra": {
+      "name": "第5颈椎",
+      "summary": "第5颈椎是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:fifth-cervical-vertebra:name",
+        "summary": "assertion:head-neck:fifth-cervical-vertebra:summary"
+      }
+    },
+    "spine-trunk:fifth-lumbar-vertebra": {
+      "name": "第5腰椎",
+      "summary": "第5腰椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fifth-lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:fifth-lumbar-vertebra:summary"
+      }
+    },
+    "wrist-hand:fifth-metacarpal-bone": {
+      "name": "第5掌骨",
+      "summary": "第5掌骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:fifth-metacarpal-bone:name",
+        "summary": "assertion:wrist-hand:fifth-metacarpal-bone:summary"
+      }
+    },
+    "ankle-foot:fifth-metatarsal-bone": {
+      "name": "第5跖骨",
+      "summary": "第5跖骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:fifth-metatarsal-bone:name",
+        "summary": "assertion:ankle-foot:fifth-metatarsal-bone:summary"
+      }
+    },
+    "spine-trunk:fifth-rib": {
+      "name": "第5肋",
+      "summary": "第5肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fifth-rib:name",
+        "summary": "assertion:spine-trunk:fifth-rib:summary"
+      }
+    },
+    "spine-trunk:fifth-thoracic-vertebra": {
+      "name": "第5胸椎",
+      "summary": "第5胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fifth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:fifth-thoracic-vertebra:summary"
+      }
+    },
+    "spine-trunk:first-lumbar-vertebra": {
+      "name": "第1腰椎",
+      "summary": "第1腰椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:first-lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:first-lumbar-vertebra:summary"
+      }
+    },
+    "wrist-hand:first-metacarpal-bone": {
+      "name": "第1掌骨",
+      "summary": "第1掌骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:first-metacarpal-bone:name",
+        "summary": "assertion:wrist-hand:first-metacarpal-bone:summary"
+      }
+    },
+    "ankle-foot:first-metatarsal-bone": {
+      "name": "第1跖骨",
+      "summary": "第1跖骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:first-metatarsal-bone:name",
+        "summary": "assertion:ankle-foot:first-metatarsal-bone:summary"
+      }
+    },
+    "spine-trunk:first-rib": {
+      "name": "第1肋",
+      "summary": "第1肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:first-rib:name",
+        "summary": "assertion:spine-trunk:first-rib:summary"
+      }
+    },
+    "spine-trunk:first-thoracic-vertebra": {
+      "name": "第1胸椎",
+      "summary": "第1胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:first-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:first-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:fourth-cervical-vertebra": {
+      "name": "第4颈椎",
+      "summary": "第4颈椎是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:fourth-cervical-vertebra:name",
+        "summary": "assertion:head-neck:fourth-cervical-vertebra:summary"
+      }
+    },
+    "spine-trunk:fourth-lumbar-vertebra": {
+      "name": "第4腰椎",
+      "summary": "第4腰椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fourth-lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:fourth-lumbar-vertebra:summary"
+      }
+    },
+    "wrist-hand:fourth-metacarpal-bone": {
+      "name": "第4掌骨",
+      "summary": "第4掌骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:fourth-metacarpal-bone:name",
+        "summary": "assertion:wrist-hand:fourth-metacarpal-bone:summary"
+      }
+    },
+    "ankle-foot:fourth-metatarsal-bone": {
+      "name": "第4跖骨",
+      "summary": "第4跖骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:fourth-metatarsal-bone:name",
+        "summary": "assertion:ankle-foot:fourth-metatarsal-bone:summary"
+      }
+    },
+    "spine-trunk:fourth-rib": {
+      "name": "第4肋",
+      "summary": "第4肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fourth-rib:name",
+        "summary": "assertion:spine-trunk:fourth-rib:summary"
+      }
+    },
+    "spine-trunk:fourth-thoracic-vertebra": {
+      "name": "第4胸椎",
+      "summary": "第4胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fourth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:fourth-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:frontal-bone": {
+      "name": "额骨",
+      "summary": "额骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:frontal-bone:name",
+        "summary": "assertion:head-neck:frontal-bone:summary"
+      }
+    },
+    "wrist-hand:hamate": {
+      "name": "钩骨",
+      "summary": "钩骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:hamate:name",
+        "summary": "assertion:wrist-hand:hamate:summary"
+      }
+    },
+    "hip-pelvis:hip-bone": {
+      "name": "髋骨",
+      "summary": "髋骨是髋与骨盆的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:hip-bone:name",
+        "summary": "assertion:hip-pelvis:hip-bone:summary"
+      }
+    },
+    "head-neck:hyoid-bone": {
+      "name": "舌骨",
+      "summary": "舌骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:hyoid-bone:name",
+        "summary": "assertion:head-neck:hyoid-bone:summary"
+      }
+    },
+    "head-neck:inferior-nasal-concha": {
+      "name": "下鼻甲",
+      "summary": "下鼻甲是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:inferior-nasal-concha:name",
+        "summary": "assertion:head-neck:inferior-nasal-concha:summary"
+      }
+    },
+    "head-neck:lacrimal-bone": {
+      "name": "泪骨",
+      "summary": "泪骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:lacrimal-bone:name",
+        "summary": "assertion:head-neck:lacrimal-bone:summary"
+      }
+    },
+    "ankle-foot:lateral-cuneiform-bone": {
+      "name": "外侧楔骨",
+      "summary": "外侧楔骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:lateral-cuneiform-bone:name",
+        "summary": "assertion:ankle-foot:lateral-cuneiform-bone:summary"
+      }
+    },
+    "wrist-hand:lunate": {
+      "name": "月骨",
+      "summary": "月骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:lunate:name",
+        "summary": "assertion:wrist-hand:lunate:summary"
+      }
+    },
+    "head-neck:mandible": {
+      "name": "下颌骨",
+      "summary": "下颌骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:mandible:name",
+        "summary": "assertion:head-neck:mandible:summary"
+      }
+    },
+    "head-neck:maxilla": {
+      "name": "上颌骨",
+      "summary": "上颌骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:maxilla:name",
+        "summary": "assertion:head-neck:maxilla:summary"
+      }
+    },
+    "ankle-foot:medial-cuneiform-bone": {
+      "name": "内侧楔骨",
+      "summary": "内侧楔骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:medial-cuneiform-bone:name",
+        "summary": "assertion:ankle-foot:medial-cuneiform-bone:summary"
+      }
+    },
+    "ankle-foot:middle-phalanx-of-fourth-toe": {
+      "name": "第4趾中节趾骨",
+      "summary": "第4趾中节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:middle-phalanx-of-fourth-toe:name",
+        "summary": "assertion:ankle-foot:middle-phalanx-of-fourth-toe:summary"
+      }
+    },
+    "wrist-hand:middle-phalanx-of-index-finger": {
+      "name": "食指中节指骨",
+      "summary": "食指中节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:middle-phalanx-of-index-finger:name",
+        "summary": "assertion:wrist-hand:middle-phalanx-of-index-finger:summary"
+      }
+    },
+    "wrist-hand:middle-phalanx-of-little-finger": {
+      "name": "小指中节指骨",
+      "summary": "小指中节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:middle-phalanx-of-little-finger:name",
+        "summary": "assertion:wrist-hand:middle-phalanx-of-little-finger:summary"
+      }
+    },
+    "ankle-foot:middle-phalanx-of-little-toe": {
+      "name": "小趾中节趾骨",
+      "summary": "小趾中节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:middle-phalanx-of-little-toe:name",
+        "summary": "assertion:ankle-foot:middle-phalanx-of-little-toe:summary"
+      }
+    },
+    "wrist-hand:middle-phalanx-of-middle-finger": {
+      "name": "中指中节指骨",
+      "summary": "中指中节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:middle-phalanx-of-middle-finger:name",
+        "summary": "assertion:wrist-hand:middle-phalanx-of-middle-finger:summary"
+      }
+    },
+    "wrist-hand:middle-phalanx-of-ring-finger": {
+      "name": "环指中节指骨",
+      "summary": "环指中节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:middle-phalanx-of-ring-finger:name",
+        "summary": "assertion:wrist-hand:middle-phalanx-of-ring-finger:summary"
+      }
+    },
+    "ankle-foot:middle-phalanx-of-second-toe": {
+      "name": "第2趾中节趾骨",
+      "summary": "第2趾中节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:middle-phalanx-of-second-toe:name",
+        "summary": "assertion:ankle-foot:middle-phalanx-of-second-toe:summary"
+      }
+    },
+    "ankle-foot:middle-phalanx-of-third-toe": {
+      "name": "第3趾中节趾骨",
+      "summary": "第3趾中节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:middle-phalanx-of-third-toe:name",
+        "summary": "assertion:ankle-foot:middle-phalanx-of-third-toe:summary"
+      }
+    },
+    "head-neck:nasal-bone": {
+      "name": "鼻骨",
+      "summary": "鼻骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:nasal-bone:name",
+        "summary": "assertion:head-neck:nasal-bone:summary"
+      }
+    },
+    "ankle-foot:navicular-bone-of-foot": {
+      "name": "足舟骨",
+      "summary": "足舟骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:navicular-bone-of-foot:name",
+        "summary": "assertion:ankle-foot:navicular-bone-of-foot:summary"
+      }
+    },
+    "spine-trunk:ninth-rib": {
+      "name": "第9肋",
+      "summary": "第9肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:ninth-rib:name",
+        "summary": "assertion:spine-trunk:ninth-rib:summary"
+      }
+    },
+    "spine-trunk:ninth-thoracic-vertebra": {
+      "name": "第9胸椎",
+      "summary": "第9胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:ninth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:ninth-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:palatine-bone": {
+      "name": "腭骨",
+      "summary": "腭骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:palatine-bone:name",
+        "summary": "assertion:head-neck:palatine-bone:summary"
+      }
+    },
+    "head-neck:parietal-bone": {
+      "name": "顶骨",
+      "summary": "顶骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:parietal-bone:name",
+        "summary": "assertion:head-neck:parietal-bone:summary"
+      }
+    },
+    "knee:patella": {
+      "name": "髌骨",
+      "summary": "髌骨是膝的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:patella:name",
+        "summary": "assertion:knee:patella:summary"
+      }
+    },
+    "wrist-hand:pisiform": {
+      "name": "豌豆骨",
+      "summary": "豌豆骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:pisiform:name",
+        "summary": "assertion:wrist-hand:pisiform:summary"
+      }
+    },
+    "ankle-foot:proximal-phalanx-of-big-toe": {
+      "name": "拇趾近节趾骨",
+      "summary": "拇趾近节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:proximal-phalanx-of-big-toe:name",
+        "summary": "assertion:ankle-foot:proximal-phalanx-of-big-toe:summary"
+      }
+    },
+    "ankle-foot:proximal-phalanx-of-fourth-toe": {
+      "name": "第4趾近节趾骨",
+      "summary": "第4趾近节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:proximal-phalanx-of-fourth-toe:name",
+        "summary": "assertion:ankle-foot:proximal-phalanx-of-fourth-toe:summary"
+      }
+    },
+    "wrist-hand:proximal-phalanx-of-index-finger": {
+      "name": "食指近节指骨",
+      "summary": "食指近节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:proximal-phalanx-of-index-finger:name",
+        "summary": "assertion:wrist-hand:proximal-phalanx-of-index-finger:summary"
+      }
+    },
+    "wrist-hand:proximal-phalanx-of-little-finger": {
+      "name": "小指近节指骨",
+      "summary": "小指近节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:proximal-phalanx-of-little-finger:name",
+        "summary": "assertion:wrist-hand:proximal-phalanx-of-little-finger:summary"
+      }
+    },
+    "ankle-foot:proximal-phalanx-of-little-toe": {
+      "name": "小趾近节趾骨",
+      "summary": "小趾近节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:proximal-phalanx-of-little-toe:name",
+        "summary": "assertion:ankle-foot:proximal-phalanx-of-little-toe:summary"
+      }
+    },
+    "wrist-hand:proximal-phalanx-of-middle-finger": {
+      "name": "中指近节指骨",
+      "summary": "中指近节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:proximal-phalanx-of-middle-finger:name",
+        "summary": "assertion:wrist-hand:proximal-phalanx-of-middle-finger:summary"
+      }
+    },
+    "wrist-hand:proximal-phalanx-of-ring-finger": {
+      "name": "环指近节指骨",
+      "summary": "环指近节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:proximal-phalanx-of-ring-finger:name",
+        "summary": "assertion:wrist-hand:proximal-phalanx-of-ring-finger:summary"
+      }
+    },
+    "ankle-foot:proximal-phalanx-of-second-toe": {
+      "name": "第2趾近节趾骨",
+      "summary": "第2趾近节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:proximal-phalanx-of-second-toe:name",
+        "summary": "assertion:ankle-foot:proximal-phalanx-of-second-toe:summary"
+      }
+    },
+    "ankle-foot:proximal-phalanx-of-third-toe": {
+      "name": "第3趾近节趾骨",
+      "summary": "第3趾近节趾骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:proximal-phalanx-of-third-toe:name",
+        "summary": "assertion:ankle-foot:proximal-phalanx-of-third-toe:summary"
+      }
+    },
+    "wrist-hand:proximal-phalanx-of-thumb": {
+      "name": "拇指近节指骨",
+      "summary": "拇指近节指骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:proximal-phalanx-of-thumb:name",
+        "summary": "assertion:wrist-hand:proximal-phalanx-of-thumb:summary"
+      }
+    },
+    "spine-trunk:second-lumbar-vertebra": {
+      "name": "第2腰椎",
+      "summary": "第2腰椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:second-lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:second-lumbar-vertebra:summary"
+      }
+    },
+    "wrist-hand:second-metacarpal-bone": {
+      "name": "第2掌骨",
+      "summary": "第2掌骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:second-metacarpal-bone:name",
+        "summary": "assertion:wrist-hand:second-metacarpal-bone:summary"
+      }
+    },
+    "spine-trunk:second-rib": {
+      "name": "第2肋",
+      "summary": "第2肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:second-rib:name",
+        "summary": "assertion:spine-trunk:second-rib:summary"
+      }
+    },
+    "spine-trunk:second-thoracic-vertebra": {
+      "name": "第2胸椎",
+      "summary": "第2胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:second-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:second-thoracic-vertebra:summary"
+      }
+    },
+    "ankle-foot:sesamoid-bone-of-foot": {
+      "name": "足籽骨",
+      "summary": "足籽骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:sesamoid-bone-of-foot:name",
+        "summary": "assertion:ankle-foot:sesamoid-bone-of-foot:summary"
+      }
+    },
+    "head-neck:seventh-cervical-vertebra": {
+      "name": "第7颈椎",
+      "summary": "第7颈椎是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:seventh-cervical-vertebra:name",
+        "summary": "assertion:head-neck:seventh-cervical-vertebra:summary"
+      }
+    },
+    "spine-trunk:seventh-rib": {
+      "name": "第7肋",
+      "summary": "第7肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:seventh-rib:name",
+        "summary": "assertion:spine-trunk:seventh-rib:summary"
+      }
+    },
+    "spine-trunk:seventh-thoracic-vertebra": {
+      "name": "第7胸椎",
+      "summary": "第7胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:seventh-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:seventh-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:sixth-cervical-vertebra": {
+      "name": "第6颈椎",
+      "summary": "第6颈椎是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:sixth-cervical-vertebra:name",
+        "summary": "assertion:head-neck:sixth-cervical-vertebra:summary"
+      }
+    },
+    "spine-trunk:sixth-rib": {
+      "name": "第6肋",
+      "summary": "第6肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:sixth-rib:name",
+        "summary": "assertion:spine-trunk:sixth-rib:summary"
+      }
+    },
+    "spine-trunk:sixth-thoracic-vertebra": {
+      "name": "第6胸椎",
+      "summary": "第6胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:sixth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:sixth-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:sphenoid-bone": {
+      "name": "蝶骨",
+      "summary": "蝶骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:sphenoid-bone:name",
+        "summary": "assertion:head-neck:sphenoid-bone:summary"
+      }
+    },
+    "ankle-foot:talus": {
+      "name": "距骨",
+      "summary": "距骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:talus:name",
+        "summary": "assertion:ankle-foot:talus:summary"
+      }
+    },
+    "head-neck:temporal-bone": {
+      "name": "颞骨",
+      "summary": "颞骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:temporal-bone:name",
+        "summary": "assertion:head-neck:temporal-bone:summary"
+      }
+    },
+    "spine-trunk:tenth-rib": {
+      "name": "第10肋",
+      "summary": "第10肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:tenth-rib:name",
+        "summary": "assertion:spine-trunk:tenth-rib:summary"
+      }
+    },
+    "spine-trunk:tenth-thoracic-vertebra": {
+      "name": "第10胸椎",
+      "summary": "第10胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:tenth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:tenth-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:third-cervical-vertebra": {
+      "name": "第3颈椎",
+      "summary": "第3颈椎是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:third-cervical-vertebra:name",
+        "summary": "assertion:head-neck:third-cervical-vertebra:summary"
+      }
+    },
+    "spine-trunk:third-lumbar-vertebra": {
+      "name": "第3腰椎",
+      "summary": "第3腰椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:third-lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:third-lumbar-vertebra:summary"
+      }
+    },
+    "wrist-hand:third-metacarpal-bone": {
+      "name": "第3掌骨",
+      "summary": "第3掌骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:third-metacarpal-bone:name",
+        "summary": "assertion:wrist-hand:third-metacarpal-bone:summary"
+      }
+    },
+    "ankle-foot:third-metatarsal-bone": {
+      "name": "第3跖骨",
+      "summary": "第3跖骨是踝与足的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:third-metatarsal-bone:name",
+        "summary": "assertion:ankle-foot:third-metatarsal-bone:summary"
+      }
+    },
+    "spine-trunk:third-rib": {
+      "name": "第3肋",
+      "summary": "第3肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:third-rib:name",
+        "summary": "assertion:spine-trunk:third-rib:summary"
+      }
+    },
+    "spine-trunk:third-thoracic-vertebra": {
+      "name": "第3胸椎",
+      "summary": "第3胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:third-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:third-thoracic-vertebra:summary"
+      }
+    },
+    "wrist-hand:trapezium": {
+      "name": "大多角骨",
+      "summary": "大多角骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:trapezium:name",
+        "summary": "assertion:wrist-hand:trapezium:summary"
+      }
+    },
+    "wrist-hand:trapezoid": {
+      "name": "小多角骨",
+      "summary": "小多角骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:trapezoid:name",
+        "summary": "assertion:wrist-hand:trapezoid:summary"
+      }
+    },
+    "wrist-hand:triquetral": {
+      "name": "三角骨",
+      "summary": "三角骨是腕与手的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:triquetral:name",
+        "summary": "assertion:wrist-hand:triquetral:summary"
+      }
+    },
+    "spine-trunk:twelfth-rib": {
+      "name": "第12肋",
+      "summary": "第12肋是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:twelfth-rib:name",
+        "summary": "assertion:spine-trunk:twelfth-rib:summary"
+      }
+    },
+    "spine-trunk:twelfth-thoracic-vertebra": {
+      "name": "第12胸椎",
+      "summary": "第12胸椎是脊柱与躯干的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:twelfth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:twelfth-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:vomer": {
+      "name": "犁骨",
+      "summary": "犁骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:vomer:name",
+        "summary": "assertion:head-neck:vomer:summary"
+      }
+    },
+    "head-neck:zygomatic-bone": {
+      "name": "颧骨",
+      "summary": "颧骨是头颈的一块骨。身份与网格转录自 BodyParts3D 数据集。",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:zygomatic-bone:name",
+        "summary": "assertion:head-neck:zygomatic-bone:summary"
+      }
+    }
+  }
+}

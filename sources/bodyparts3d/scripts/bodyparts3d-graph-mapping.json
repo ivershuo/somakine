@@ -1,0 +1,1637 @@
+{
+  "schemaVersion": 1,
+  "sourceVersion": "4.0",
+  "entries": [
+    {
+      "nodeId": "head-neck:occiput",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA52735",
+          "representationId": "BP9177"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:atlas",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA12519",
+          "representationId": "BP8831"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:atlanto-occipital-joint",
+      "mode": "context",
+      "contextRelationship": "boundary-bones",
+      "contextNodeIds": [
+        "head-neck:occiput",
+        "head-neck:atlas"
+      ]
+    },
+    {
+      "nodeId": "head-neck:nuchal-ligament",
+      "mode": "context",
+      "contextRelationship": "attachment-region",
+      "contextNodeIds": [
+        "head-neck:occiput",
+        "head-neck:atlas"
+      ]
+    },
+    {
+      "nodeId": "head-neck:sternocleidomastoid",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13407",
+          "representationId": "BP4908"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:sternocleidomastoid-tendon",
+      "mode": "context",
+      "contextRelationship": "containing-muscle-organ",
+      "contextNodeIds": [
+        "head-neck:sternocleidomastoid"
+      ]
+    },
+    {
+      "nodeId": "shoulder:scapula",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13394",
+          "representationId": "BP9102"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:humerus",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13303",
+          "representationId": "BP9192"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:glenohumeral-joint",
+      "mode": "context",
+      "contextRelationship": "boundary-bones",
+      "contextNodeIds": [
+        "shoulder:scapula",
+        "shoulder:humerus"
+      ]
+    },
+    {
+      "nodeId": "shoulder:coracohumeral-ligament",
+      "mode": "context",
+      "contextRelationship": "attachment-region",
+      "contextNodeIds": [
+        "shoulder:scapula",
+        "shoulder:humerus"
+      ]
+    },
+    {
+      "nodeId": "shoulder:deltoid",
+      "mode": "compound",
+      "reviewReason": "The official zone of deltoid representation resolves all bilateral clavicular, acromial, and spinal deltoid element meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA34676",
+          "representationId": "BP8153"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:rotator-cuff-tendons",
+      "mode": "context",
+      "contextRelationship": "attachment-region",
+      "contextNodeIds": [
+        "shoulder:scapula",
+        "shoulder:humerus"
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:humerus",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13303",
+          "representationId": "BP9192"
+        }
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:ulna",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23466",
+          "representationId": "BP8234"
+        }
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:humeroulnar-joint",
+      "mode": "context",
+      "contextRelationship": "boundary-bones",
+      "contextNodeIds": [
+        "elbow-forearm:humerus",
+        "elbow-forearm:ulna"
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:ulnar-collateral-ligament",
+      "mode": "context",
+      "contextRelationship": "attachment-region",
+      "contextNodeIds": [
+        "elbow-forearm:humerus",
+        "elbow-forearm:ulna"
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:biceps-brachii",
+      "mode": "compound",
+      "reviewReason": "The official short-head and long-head representations supply the complete bilateral component set for biceps brachii.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA37682",
+          "representationId": "BP9154"
+        },
+        {
+          "tree": "isa",
+          "fmaId": "FMA37683",
+          "representationId": "BP8817"
+        }
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:distal-biceps-tendon",
+      "mode": "context",
+      "contextRelationship": "containing-muscle-organ",
+      "contextNodeIds": [
+        "elbow-forearm:biceps-brachii"
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:radius",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23463",
+          "representationId": "BP8465"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:scaphoid",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23709",
+          "representationId": "BP8123"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:radiocarpal-joint",
+      "mode": "context",
+      "contextRelationship": "boundary-bones",
+      "contextNodeIds": [
+        "wrist-hand:radius",
+        "wrist-hand:scaphoid"
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:scapholunate-ligament",
+      "mode": "context",
+      "contextRelationship": "regional-bony-frame",
+      "contextNodeIds": [
+        "wrist-hand:scaphoid",
+        "wrist-hand:radius"
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:finger-flexors",
+      "mode": "compound",
+      "reviewReason": "The official flexor digitorum superficialis and profundus representations supply the bilateral primary finger-flexor component meshes; they remain visual components rather than target identity.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38469",
+          "representationId": "BP8285"
+        },
+        {
+          "tree": "isa",
+          "fmaId": "FMA38478",
+          "representationId": "BP7827"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:flexor-tendons",
+      "mode": "context",
+      "contextRelationship": "containing-muscle-organs",
+      "contextNodeIds": [
+        "wrist-hand:finger-flexors"
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:lumbar-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9921",
+          "representationId": "BP8134"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:sacrum",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA16202",
+          "representationId": "BP9174"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:lumbar-facet-joint",
+      "mode": "context",
+      "contextRelationship": "regional-bony-frame",
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:anterior-longitudinal-ligament",
+      "mode": "context",
+      "contextRelationship": "attachment-region",
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:multifidus",
+      "mode": "context",
+      "contextRelationship": "regional-bony-frame",
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:erector-spinae-tendon",
+      "mode": "context",
+      "contextRelationship": "regional-bony-frame",
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:pelvis",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "partof",
+          "fmaId": "FMA16580",
+          "representationId": "BP9951"
+        }
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:femur",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9611",
+          "representationId": "BP8921"
+        }
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:hip-joint",
+      "mode": "context",
+      "contextRelationship": "boundary-bones",
+      "contextNodeIds": [
+        "hip-pelvis:pelvis",
+        "hip-pelvis:femur"
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:iliofemoral-ligament",
+      "mode": "context",
+      "contextRelationship": "attachment-region",
+      "contextNodeIds": [
+        "hip-pelvis:pelvis",
+        "hip-pelvis:femur"
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:gluteus-medius",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22315",
+          "representationId": "BP9214"
+        }
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:gluteal-tendon",
+      "mode": "context",
+      "contextRelationship": "containing-muscle-organ",
+      "contextNodeIds": [
+        "hip-pelvis:gluteus-medius"
+      ]
+    },
+    {
+      "nodeId": "knee:femur",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9611",
+          "representationId": "BP8921"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:tibia",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24476",
+          "representationId": "BP8032"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:tibiofemoral-joint",
+      "mode": "context",
+      "contextRelationship": "boundary-bones",
+      "contextNodeIds": [
+        "knee:femur",
+        "knee:tibia"
+      ]
+    },
+    {
+      "nodeId": "knee:anterior-cruciate-ligament",
+      "mode": "context",
+      "contextRelationship": "attachment-region",
+      "contextNodeIds": [
+        "knee:femur",
+        "knee:tibia"
+      ]
+    },
+    {
+      "nodeId": "knee:quadriceps",
+      "mode": "compound",
+      "reviewReason": "The official zone of quadriceps femoris representation resolves the complete bilateral rectus femoris and three vastus element-mesh groups.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22429",
+          "representationId": "BP8096"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:patellar-tendon",
+      "mode": "context",
+      "contextRelationship": "muscle-and-attachment-region",
+      "contextNodeIds": [
+        "knee:quadriceps",
+        "knee:tibia"
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:intermediate-cuneiform",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24519",
+          "representationId": "BP8521"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:second-metatarsal",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24503",
+          "representationId": "BP8628"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:lisfranc-joint-complex",
+      "mode": "context",
+      "contextRelationship": "boundary-bones",
+      "contextNodeIds": [
+        "ankle-foot:intermediate-cuneiform",
+        "ankle-foot:second-metatarsal"
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:lisfranc-ligament",
+      "mode": "context",
+      "contextRelationship": "attachment-region",
+      "contextNodeIds": [
+        "ankle-foot:intermediate-cuneiform",
+        "ankle-foot:second-metatarsal"
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:tibialis-posterior",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA51099",
+          "representationId": "BP9160"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:tibialis-posterior-tendon",
+      "mode": "context",
+      "contextRelationship": "containing-muscle-organ",
+      "contextNodeIds": [
+        "ankle-foot:tibialis-posterior"
+      ]
+    },
+    {
+      "nodeId": "head-neck:axis",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA12520",
+          "representationId": "BP8459"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:calcaneus",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24496",
+          "representationId": "BP8534"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:capitate",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23727",
+          "representationId": "BP7960"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:clavicle",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13321",
+          "representationId": "BP8842"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:cuboid-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24527",
+          "representationId": "BP8539"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:distal-phalanx-of-big-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32627",
+          "representationId": "BP9248"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:distal-phalanx-of-fourth-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32630",
+          "representationId": "BP8790"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:distal-phalanx-of-index-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23946",
+          "representationId": "BP8296"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:distal-phalanx-of-little-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23949",
+          "representationId": "BP8638"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:distal-phalanx-of-little-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32631",
+          "representationId": "BP8696"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:distal-phalanx-of-middle-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23947",
+          "representationId": "BP8484"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:distal-phalanx-of-ring-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23948",
+          "representationId": "BP7962"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:distal-phalanx-of-second-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32628",
+          "representationId": "BP8109"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:distal-phalanx-of-third-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32629",
+          "representationId": "BP7956"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:distal-phalanx-of-thumb",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23945",
+          "representationId": "BP8437"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:eighth-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA8120",
+          "representationId": "BP8709"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:eighth-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9991",
+          "representationId": "BP9221"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:eleventh-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA8499",
+          "representationId": "BP8952"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:eleventh-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA10059",
+          "representationId": "BP8043"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:ethmoid",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA52740",
+          "representationId": "BP8991"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:fibula",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24479",
+          "representationId": "BP8010"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:fifth-cervical-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA12523",
+          "representationId": "BP8835"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:fifth-lumbar-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13076",
+          "representationId": "BP8280"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:fifth-metacarpal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23903",
+          "representationId": "BP8001"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:fifth-metatarsal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24506",
+          "representationId": "BP7913"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:fifth-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA7776",
+          "representationId": "BP8480"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:fifth-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9922",
+          "representationId": "BP8643"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:first-lumbar-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13072",
+          "representationId": "BP8948"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:first-metacarpal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23899",
+          "representationId": "BP8548"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:first-metatarsal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24502",
+          "representationId": "BP8161"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:first-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA7597",
+          "representationId": "BP8342"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:first-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9165",
+          "representationId": "BP8981"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:fourth-cervical-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA12522",
+          "representationId": "BP8003"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:fourth-lumbar-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13075",
+          "representationId": "BP8133"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:fourth-metacarpal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23902",
+          "representationId": "BP8445"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:fourth-metatarsal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24505",
+          "representationId": "BP8512"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:fourth-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA7749",
+          "representationId": "BP8082"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:fourth-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9248",
+          "representationId": "BP9156"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:frontal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA52734",
+          "representationId": "BP8209"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:hamate",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23730",
+          "representationId": "BP8884"
+        }
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:hip-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA16585",
+          "representationId": "BP8769"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:hyoid-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA52749",
+          "representationId": "BP8836"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:inferior-nasal-concha",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA54736",
+          "representationId": "BP8414"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:lacrimal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA52741",
+          "representationId": "BP8104"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:lateral-cuneiform-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24520",
+          "representationId": "BP8348"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:lunate",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23712",
+          "representationId": "BP8494"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:mandible",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA52748",
+          "representationId": "BP8107"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:maxilla",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9711",
+          "representationId": "BP8310"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:medial-cuneiform-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24518",
+          "representationId": "BP8775"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:middle-phalanx-of-fourth-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32625",
+          "representationId": "BP8577"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:middle-phalanx-of-index-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23933",
+          "representationId": "BP8524"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:middle-phalanx-of-little-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23936",
+          "representationId": "BP8492"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:middle-phalanx-of-little-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA230984",
+          "representationId": "BP9036"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:middle-phalanx-of-middle-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23934",
+          "representationId": "BP8457"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:middle-phalanx-of-ring-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23935",
+          "representationId": "BP8452"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:middle-phalanx-of-second-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32623",
+          "representationId": "BP7874"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:middle-phalanx-of-third-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32624",
+          "representationId": "BP7749"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:nasal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA52745",
+          "representationId": "BP8559"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:navicular-bone-of-foot",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24499",
+          "representationId": "BP8600"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:ninth-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA8337",
+          "representationId": "BP8439"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:ninth-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA10014",
+          "representationId": "BP8178"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:palatine-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA52746",
+          "representationId": "BP7931"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:parietal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9613",
+          "representationId": "BP9058"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:patella",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24485",
+          "representationId": "BP8379"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:pisiform",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23718",
+          "representationId": "BP8771"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:proximal-phalanx-of-big-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA43252",
+          "representationId": "BP8654"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:proximal-phalanx-of-fourth-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32620",
+          "representationId": "BP8282"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:proximal-phalanx-of-index-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23919",
+          "representationId": "BP8329"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:proximal-phalanx-of-little-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23922",
+          "representationId": "BP8101"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:proximal-phalanx-of-little-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32621",
+          "representationId": "BP8418"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:proximal-phalanx-of-middle-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23920",
+          "representationId": "BP8865"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:proximal-phalanx-of-ring-finger",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23921",
+          "representationId": "BP7937"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:proximal-phalanx-of-second-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32618",
+          "representationId": "BP9089"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:proximal-phalanx-of-third-toe",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32619",
+          "representationId": "BP8763"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:proximal-phalanx-of-thumb",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23918",
+          "representationId": "BP7898"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:second-lumbar-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13073",
+          "representationId": "BP8995"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:second-metacarpal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23900",
+          "representationId": "BP8220"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:second-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA7620",
+          "representationId": "BP8997"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:second-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9187",
+          "representationId": "BP8475"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:sesamoid-bone-of-foot",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA45096",
+          "representationId": "BP8273"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:seventh-cervical-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA12525",
+          "representationId": "BP7979"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:seventh-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA7830",
+          "representationId": "BP8212"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:seventh-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9968",
+          "representationId": "BP8840"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:sixth-cervical-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA12524",
+          "representationId": "BP7845"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:sixth-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA8147",
+          "representationId": "BP8882"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:sixth-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9945",
+          "representationId": "BP8303"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:sphenoid-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA52736",
+          "representationId": "BP8498"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:talus",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9708",
+          "representationId": "BP8034"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:temporal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA52737",
+          "representationId": "BP7992"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:tenth-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA8418",
+          "representationId": "BP8408"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:tenth-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA10037",
+          "representationId": "BP8412"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:third-cervical-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA12521",
+          "representationId": "BP9108"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:third-lumbar-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13074",
+          "representationId": "BP8227"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:third-metacarpal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23901",
+          "representationId": "BP8630"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:third-metatarsal-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA24504",
+          "representationId": "BP8803"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:third-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA7638",
+          "representationId": "BP8358"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:third-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9209",
+          "representationId": "BP8726"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:trapezium",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23721",
+          "representationId": "BP8567"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:trapezoid",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23724",
+          "representationId": "BP7881"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:triquetral",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA23715",
+          "representationId": "BP8308"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:twelfth-rib",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA8515",
+          "representationId": "BP9062"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:twelfth-thoracic-vertebra",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA10081",
+          "representationId": "BP9250"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:vomer",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9710",
+          "representationId": "BP8776"
+        }
+      ]
+    },
+    {
+      "nodeId": "head-neck:zygomatic-bone",
+      "mode": "direct",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA52747",
+          "representationId": "BP8496"
+        }
+      ]
+    }
+  ]
+}

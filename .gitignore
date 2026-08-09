@@ -13,3 +13,11 @@ coverage/
 .hallmark/
 *.tgz
 *.tar.gz
+
+# BodyParts3D source pipeline — large/regenerable artifacts under sources/bodyparts3d/.
+# Upstream raw bytes (~200 MB) are SHA-256-verified locally by `data:fetch`, never committed.
+sources/bodyparts3d/data/upstream/**/files/
+# Derived GLBs + manifest are regenerated from upstream + anatomy + mapping by `data:build`.
+sources/bodyparts3d/data/derived/
+# Coverage generator staging dir.
+sources/bodyparts3d/scripts/.coverage-stage/

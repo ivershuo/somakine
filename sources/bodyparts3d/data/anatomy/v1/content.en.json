@@ -1,0 +1,2039 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "ui": {
+    "nav.home": "Home",
+    "nav.atlas": "Explore",
+    "nav.ask": "Ask",
+    "nav.sources": "Sources",
+    "status.review": "Clinical review pending",
+    "home.eyebrow": "Human movement, made legible",
+    "home.title": "Understand your body in motion.",
+    "home.lede": "Follow the connected path from structure to function, load, injury, and recovery.",
+    "home.start": "Explore the atlas",
+    "home.ask": "Ask a movement question",
+    "home.regions": "Eight regions. One connected body.",
+    "atlas.eyebrow": "Whole-body atlas",
+    "atlas.title": "Start with a region, then follow the movement.",
+    "atlas.search": "Search structures, movements, and injuries",
+    "atlas.searchPlaceholder": "Try “knee stability” or “Lisfranc”",
+    "atlas.categories": "Anatomy layers",
+    "region.movement": "Movements",
+    "region.structures": "Structures sharing the work",
+    "region.path": "Featured learning path",
+    "region.injury": "Related injury",
+    "detail.connections": "Connected concepts",
+    "detail.provenance": "Sources & review",
+    "detail.load": "How load changes",
+    "detail.caution": "When sensitive",
+    "detail.mechanism": "How this can happen",
+    "detail.recovery": "Why recovery is staged",
+    "ask.eyebrow": "Graph-grounded guide",
+    "ask.title": "Ask how movement works.",
+    "ask.lede": "Answers come from the same anatomy graph as the atlas. This first release does not diagnose conditions.",
+    "ask.label": "Your question",
+    "ask.placeholder": "What keeps the knee stable?",
+    "ask.submit": "Build an explanation",
+    "ask.privacy": "Sent only to this site. Never logged, stored, or shared with a model.",
+    "ask.examples": "Try an example",
+    "sources.eyebrow": "Traceable by design",
+    "sources.title": "Know where every layer comes from.",
+    "sources.lede": "Anatomy data, clinical references, and visual assets have different evidence and license roles.",
+    "sources.used": "Used in this release",
+    "sources.policy": "Registered for future import",
+    "sources.license": "License",
+    "sources.evidence": "Evidence role",
+    "sources.attribution": "Attribution",
+    "search.results": "Search results",
+    "search.empty": "No supported graph entry matched that query.",
+    "common.learnMore": "Open topic",
+    "common.region": "Body region",
+    "common.type": "Type",
+    "common.review": "Review status",
+    "common.education": "Education, not diagnosis.",
+    "common.notFound": "We could not find that atlas page.",
+    "common.backAtlas": "Back to the atlas"
+  },
+  "regions": {
+    "head-neck": {
+      "name": "Head & neck",
+      "shortName": "Neck",
+      "question": "How does the neck move the head without losing control?",
+      "overview": "Small joints share motion while deep and surface muscles keep the head balanced over the trunk.",
+      "aliases": [
+        "head",
+        "neck",
+        "cervical"
+      ],
+      "assertionIds": {
+        "name": "assertion:head-neck:name",
+        "question": "assertion:head-neck:question",
+        "overview": "assertion:head-neck:overview"
+      }
+    },
+    "shoulder": {
+      "name": "Shoulder",
+      "shortName": "Shoulder",
+      "question": "Why can the shoulder reach so far, yet still stay centered?",
+      "overview": "The shoulder trades bony constraint for mobility, so muscles, tendons, and ligaments must share control.",
+      "aliases": [
+        "shoulder",
+        "arm"
+      ],
+      "assertionIds": {
+        "name": "assertion:shoulder:name",
+        "question": "assertion:shoulder:question",
+        "overview": "assertion:shoulder:overview"
+      }
+    },
+    "elbow-forearm": {
+      "name": "Elbow & forearm",
+      "shortName": "Elbow",
+      "question": "How does the elbow position the hand with both bending and rotation?",
+      "overview": "A linked set of joints combines hinge motion with forearm rotation while ligaments guide alignment.",
+      "aliases": [
+        "elbow",
+        "forearm"
+      ],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:name",
+        "question": "assertion:elbow-forearm:question",
+        "overview": "assertion:elbow-forearm:overview"
+      }
+    },
+    "wrist-hand": {
+      "name": "Wrist & hand",
+      "shortName": "Hand",
+      "question": "How does the hand become both a precise tool and a strong grip?",
+      "overview": "Many small joints create adaptability while long tendons transmit force from the forearm to the fingers.",
+      "aliases": [
+        "wrist",
+        "hand",
+        "finger",
+        "grip"
+      ],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:name",
+        "question": "assertion:wrist-hand:question",
+        "overview": "assertion:wrist-hand:overview"
+      }
+    },
+    "spine-trunk": {
+      "name": "Spine & trunk",
+      "shortName": "Spine",
+      "question": "How does the spine stay stable while the trunk bends and turns?",
+      "overview": "Many small segments share motion and load, supported by discs, ligaments, and coordinated trunk muscles.",
+      "aliases": [
+        "spine",
+        "back",
+        "trunk",
+        "low back"
+      ],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:name",
+        "question": "assertion:spine-trunk:question",
+        "overview": "assertion:spine-trunk:overview"
+      }
+    },
+    "hip-pelvis": {
+      "name": "Hip & pelvis",
+      "shortName": "Hip",
+      "question": "How does the hip carry body weight on a single leg?",
+      "overview": "A deep ball-and-socket joint carries load while large muscles control the pelvis and propel the body.",
+      "aliases": [
+        "hip",
+        "pelvis",
+        "groin"
+      ],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:name",
+        "question": "assertion:hip-pelvis:question",
+        "overview": "assertion:hip-pelvis:overview"
+      }
+    },
+    "knee": {
+      "name": "Knee",
+      "shortName": "Knee",
+      "question": "Why must the knee be mobile and stable at the same time?",
+      "overview": "The knee bends for movement but depends on ligaments and muscles to control translation and rotation under load.",
+      "aliases": [
+        "knee",
+        "kneecap"
+      ],
+      "assertionIds": {
+        "name": "assertion:knee:name",
+        "question": "assertion:knee:question",
+        "overview": "assertion:knee:overview"
+      }
+    },
+    "ankle-foot": {
+      "name": "Ankle & foot",
+      "shortName": "Foot",
+      "question": "Why can a small midfoot ligament affect the whole step?",
+      "overview": "The foot adapts to the ground, then stiffens into a lever. Midfoot alignment is central to transferring body weight.",
+      "aliases": [
+        "ankle",
+        "foot",
+        "midfoot",
+        "lisfranc",
+        "arch"
+      ],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:name",
+        "question": "assertion:ankle-foot:question",
+        "overview": "assertion:ankle-foot:overview"
+      }
+    }
+  },
+  "nodes": {
+    "head-neck:occiput": {
+      "name": "Occiput",
+      "summary": "The skull base transfers the weight of the head into the upper neck.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:occiput:name",
+        "summary": "assertion:head-neck:occiput:summary"
+      }
+    },
+    "head-neck:atlas": {
+      "name": "Atlas (C1)",
+      "summary": "The first cervical vertebra supports the skull and allows precise upper-neck motion.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:atlas:name",
+        "summary": "assertion:head-neck:atlas:summary"
+      }
+    },
+    "head-neck:atlanto-occipital-joint": {
+      "name": "Atlanto-occipital joint",
+      "summary": "Paired joints between the occiput and atlas guide a small nodding motion.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:atlanto-occipital-joint:name",
+        "summary": "assertion:head-neck:atlanto-occipital-joint:summary"
+      }
+    },
+    "head-neck:nuchal-ligament": {
+      "name": "Nuchal ligament",
+      "summary": "A midline elastic support that helps resist excessive neck flexion.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:nuchal-ligament:name",
+        "summary": "assertion:head-neck:nuchal-ligament:summary"
+      }
+    },
+    "head-neck:sternocleidomastoid": {
+      "name": "Sternocleidomastoid",
+      "summary": "This paired muscle helps turn and tilt the head.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:sternocleidomastoid:name",
+        "summary": "assertion:head-neck:sternocleidomastoid:summary"
+      }
+    },
+    "head-neck:sternocleidomastoid-tendon": {
+      "name": "SCM tendon",
+      "summary": "Tendinous attachments transfer sternocleidomastoid force to the skull and chest.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:sternocleidomastoid-tendon:name",
+        "summary": "assertion:head-neck:sternocleidomastoid-tendon:summary"
+      }
+    },
+    "head-neck:head-nod": {
+      "name": "Head nod",
+      "summary": "A small upper-neck motion used to look slightly up or down.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:head-nod:name",
+        "summary": "assertion:head-neck:head-nod:summary",
+        "load": "assertion:head-neck:head-nod:load",
+        "caution": "assertion:head-neck:head-nod:caution"
+      },
+      "load": "The head's weight creates a short lever in front of the upper-neck joints.",
+      "caution": "Large or fast end-range motion can increase strain when the area is already sensitive."
+    },
+    "head-neck:head-turn": {
+      "name": "Head turn",
+      "summary": "Rotation is shared across several cervical joints rather than occurring at one level.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:head-turn:name",
+        "summary": "assertion:head-neck:head-turn:summary",
+        "load": "assertion:head-neck:head-turn:load",
+        "caution": "assertion:head-neck:head-turn:caution"
+      },
+      "load": "The farther the head turns, the more neighboring joints and muscles must coordinate.",
+      "caution": "Forceful turning is commonly reduced while an irritated neck settles."
+    },
+    "head-neck:comfortable-neck-motion": {
+      "name": "Comfortable neck motion",
+      "summary": "Low-effort motion can help restore confidence and coordination when a clinician considers it appropriate.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:comfortable-neck-motion:name",
+        "summary": "assertion:head-neck:comfortable-neck-motion:summary"
+      }
+    },
+    "head-neck:balance-head": {
+      "name": "Balance the head",
+      "summary": "The neck places the eyes and inner ear for orientation while keeping the head supported.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:balance-head:name",
+        "summary": "assertion:head-neck:balance-head:summary"
+      }
+    },
+    "head-neck:neck-strain": {
+      "name": "Neck strain",
+      "summary": "Muscle or tendon tissue can become irritated when load exceeds current capacity.",
+      "aliases": [
+        "whiplash",
+        "stiff neck"
+      ],
+      "assertionIds": {
+        "name": "assertion:head-neck:neck-strain:name",
+        "summary": "assertion:head-neck:neck-strain:summary",
+        "mechanism": "assertion:head-neck:neck-strain:mechanism",
+        "recoveryRationale": "assertion:head-neck:neck-strain:recoveryRationale"
+      },
+      "mechanism": "A sudden acceleration or repeated awkward load can challenge the neck's active supports.",
+      "recoveryRationale": "Recovery usually rebuilds comfortable motion and load tolerance gradually; exact timing depends on the person and cause."
+    },
+    "shoulder:scapula": {
+      "name": "Scapula",
+      "summary": "The shoulder blade provides the socket and a mobile base for arm movement.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:scapula:name",
+        "summary": "assertion:shoulder:scapula:summary"
+      }
+    },
+    "shoulder:humerus": {
+      "name": "Humerus",
+      "summary": "The upper-arm bone forms the ball of the shoulder joint.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:humerus:name",
+        "summary": "assertion:shoulder:humerus:summary"
+      }
+    },
+    "shoulder:glenohumeral-joint": {
+      "name": "Glenohumeral joint",
+      "summary": "A shallow ball-and-socket joint that allows motion in many directions.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:glenohumeral-joint:name",
+        "summary": "assertion:shoulder:glenohumeral-joint:summary"
+      }
+    },
+    "shoulder:coracohumeral-ligament": {
+      "name": "Coracohumeral ligament",
+      "summary": "One of the passive restraints that helps limit unwanted translation.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:coracohumeral-ligament:name",
+        "summary": "assertion:shoulder:coracohumeral-ligament:summary"
+      }
+    },
+    "shoulder:deltoid": {
+      "name": "Deltoid",
+      "summary": "The deltoid provides much of the force for lifting the arm.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:deltoid:name",
+        "summary": "assertion:shoulder:deltoid:summary"
+      }
+    },
+    "shoulder:rotator-cuff-tendons": {
+      "name": "Rotator cuff tendons",
+      "summary": "These tendons transmit cuff-muscle force and help keep the humeral head centered.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:rotator-cuff-tendons:name",
+        "summary": "assertion:shoulder:rotator-cuff-tendons:summary"
+      }
+    },
+    "shoulder:arm-elevation": {
+      "name": "Arm elevation",
+      "summary": "The humerus and scapula rotate together to lift the hand overhead.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:arm-elevation:name",
+        "summary": "assertion:shoulder:arm-elevation:summary",
+        "load": "assertion:shoulder:arm-elevation:load",
+        "caution": "assertion:shoulder:arm-elevation:caution"
+      },
+      "load": "Longer lever arms and external weight increase the demand on shoulder muscles and tendons.",
+      "caution": "Repeated heavy overhead load may be limited when shoulder tissues are irritated."
+    },
+    "shoulder:external-rotation": {
+      "name": "External rotation",
+      "summary": "The arm rotates outward while the cuff controls the humeral head.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:external-rotation:name",
+        "summary": "assertion:shoulder:external-rotation:summary",
+        "load": "assertion:shoulder:external-rotation:load",
+        "caution": "assertion:shoulder:external-rotation:caution"
+      },
+      "load": "Load rises when rotation is combined with elevation or resistance.",
+      "caution": "Forceful end-range rotation may be provocative for a sensitive shoulder."
+    },
+    "shoulder:supported-arm-motion": {
+      "name": "Supported arm motion",
+      "summary": "Supported, comfortable movement can reintroduce coordination before higher loads when professionally appropriate.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:supported-arm-motion:name",
+        "summary": "assertion:shoulder:supported-arm-motion:summary"
+      }
+    },
+    "shoulder:position-hand": {
+      "name": "Position the hand",
+      "summary": "Large shoulder motion lets the hand reach, place, push, and pull across a wide workspace.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:position-hand:name",
+        "summary": "assertion:shoulder:position-hand:summary"
+      }
+    },
+    "shoulder:rotator-cuff-overload": {
+      "name": "Rotator cuff overload",
+      "summary": "A cuff tendon may become painful when repeated demand outpaces recovery and capacity.",
+      "aliases": [
+        "rotator cuff",
+        "shoulder pain"
+      ],
+      "assertionIds": {
+        "name": "assertion:shoulder:rotator-cuff-overload:name",
+        "summary": "assertion:shoulder:rotator-cuff-overload:summary",
+        "mechanism": "assertion:shoulder:rotator-cuff-overload:mechanism",
+        "recoveryRationale": "assertion:shoulder:rotator-cuff-overload:recoveryRationale"
+      },
+      "mechanism": "High repetition, sudden load, or poor load distribution can increase tendon demand.",
+      "recoveryRationale": "Recovery generally restores tolerable motion, then strength and task capacity without relying on a single universal timeline."
+    },
+    "elbow-forearm:humerus": {
+      "name": "Humerus",
+      "summary": "The distal humerus provides shaped surfaces for elbow bending and stability.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:humerus:name",
+        "summary": "assertion:elbow-forearm:humerus:summary"
+      }
+    },
+    "elbow-forearm:ulna": {
+      "name": "Ulna",
+      "summary": "The ulna forms a strong hinge with the humerus and anchors forearm stabilizers.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:ulna:name",
+        "summary": "assertion:elbow-forearm:ulna:summary"
+      }
+    },
+    "elbow-forearm:humeroulnar-joint": {
+      "name": "Humeroulnar joint",
+      "summary": "The main elbow hinge guides flexion and extension.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:humeroulnar-joint:name",
+        "summary": "assertion:elbow-forearm:humeroulnar-joint:summary"
+      }
+    },
+    "elbow-forearm:ulnar-collateral-ligament": {
+      "name": "Ulnar collateral ligament",
+      "summary": "This ligament resists the elbow opening toward its inner side.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:ulnar-collateral-ligament:name",
+        "summary": "assertion:elbow-forearm:ulnar-collateral-ligament:summary"
+      }
+    },
+    "elbow-forearm:biceps-brachii": {
+      "name": "Biceps brachii",
+      "summary": "The biceps bends the elbow and helps turn the palm upward.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:biceps-brachii:name",
+        "summary": "assertion:elbow-forearm:biceps-brachii:summary"
+      }
+    },
+    "elbow-forearm:distal-biceps-tendon": {
+      "name": "Distal biceps tendon",
+      "summary": "The tendon transfers biceps force to the radius in the forearm.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:distal-biceps-tendon:name",
+        "summary": "assertion:elbow-forearm:distal-biceps-tendon:summary"
+      }
+    },
+    "elbow-forearm:elbow-flexion": {
+      "name": "Elbow flexion",
+      "summary": "Bending the elbow shortens the distance between hand and shoulder.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:elbow-flexion:name",
+        "summary": "assertion:elbow-forearm:elbow-flexion:summary",
+        "load": "assertion:elbow-forearm:elbow-flexion:load",
+        "caution": "assertion:elbow-forearm:elbow-flexion:caution"
+      },
+      "load": "A weight in the hand creates a longer lever and increases flexor demand.",
+      "caution": "Sudden heavy pulling may be avoided when the front of the elbow is irritated."
+    },
+    "elbow-forearm:forearm-rotation": {
+      "name": "Forearm rotation",
+      "summary": "The radius turns around the ulna to rotate the palm.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:forearm-rotation:name",
+        "summary": "assertion:elbow-forearm:forearm-rotation:summary",
+        "load": "assertion:elbow-forearm:forearm-rotation:load",
+        "caution": "assertion:elbow-forearm:forearm-rotation:caution"
+      },
+      "load": "Gripping an object while rotating increases combined demand across the forearm.",
+      "caution": "Forceful loaded rotation can aggravate a sensitive elbow or tendon."
+    },
+    "elbow-forearm:easy-elbow-motion": {
+      "name": "Easy elbow motion",
+      "summary": "Comfortable bending and rotation can help re-establish range before heavier tasks if appropriate.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:easy-elbow-motion:name",
+        "summary": "assertion:elbow-forearm:easy-elbow-motion:summary"
+      }
+    },
+    "elbow-forearm:place-hand": {
+      "name": "Place the hand",
+      "summary": "Elbow bending and forearm rotation orient the hand for eating, carrying, and tool use.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:place-hand:name",
+        "summary": "assertion:elbow-forearm:place-hand:summary"
+      }
+    },
+    "elbow-forearm:distal-biceps-irritation": {
+      "name": "Distal biceps tendon injury",
+      "summary": "The distal tendon can be injured when a sudden pulling load forces the elbow straight.",
+      "aliases": [
+        "distal biceps injury",
+        "biceps tendon injury"
+      ],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:distal-biceps-irritation:name",
+        "summary": "assertion:elbow-forearm:distal-biceps-irritation:summary",
+        "mechanism": "assertion:elbow-forearm:distal-biceps-irritation:mechanism",
+        "recoveryRationale": "assertion:elbow-forearm:distal-biceps-irritation:recoveryRationale"
+      },
+      "mechanism": "A rapid high-force pull can exceed tendon capacity, especially at a long lever.",
+      "recoveryRationale": "Recovery is usually a graded return from comfortable motion toward task-specific pulling after professional assessment."
+    },
+    "wrist-hand:radius": {
+      "name": "Radius",
+      "summary": "The radius carries much of the load from the hand into the forearm.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:radius:name",
+        "summary": "assertion:wrist-hand:radius:summary"
+      }
+    },
+    "wrist-hand:scaphoid": {
+      "name": "Scaphoid",
+      "summary": "This carpal bone links motion between the wrist's two rows.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:scaphoid:name",
+        "summary": "assertion:wrist-hand:scaphoid:summary"
+      }
+    },
+    "wrist-hand:radiocarpal-joint": {
+      "name": "Radiocarpal joint",
+      "summary": "The main wrist joint balances mobility with load transfer.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:radiocarpal-joint:name",
+        "summary": "assertion:wrist-hand:radiocarpal-joint:summary"
+      }
+    },
+    "wrist-hand:scapholunate-ligament": {
+      "name": "Scapholunate ligament",
+      "summary": "A short ligament coordinates two key carpal bones during wrist loading.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:scapholunate-ligament:name",
+        "summary": "assertion:wrist-hand:scapholunate-ligament:summary"
+      }
+    },
+    "wrist-hand:finger-flexors": {
+      "name": "Finger flexors",
+      "summary": "Forearm muscles generate much of the force used to close the hand.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:finger-flexors:name",
+        "summary": "assertion:wrist-hand:finger-flexors:summary"
+      }
+    },
+    "wrist-hand:flexor-tendons": {
+      "name": "Finger flexor tendons",
+      "summary": "Long tendons deliver forearm-muscle force through the wrist into the fingers.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:flexor-tendons:name",
+        "summary": "assertion:wrist-hand:flexor-tendons:summary"
+      }
+    },
+    "wrist-hand:power-grip": {
+      "name": "Power grip",
+      "summary": "The fingers wrap around an object while the wrist provides a stable base.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:power-grip:name",
+        "summary": "assertion:wrist-hand:power-grip:summary",
+        "load": "assertion:wrist-hand:power-grip:load",
+        "caution": "assertion:wrist-hand:power-grip:caution"
+      },
+      "load": "Grip demand rises with object weight, diameter, and wrist position.",
+      "caution": "Sustained forceful grip may be reduced when wrist or finger tissues are sensitive."
+    },
+    "wrist-hand:wrist-extension": {
+      "name": "Wrist extension",
+      "summary": "The back of the hand moves toward the forearm to position the hand for gripping.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:wrist-extension:name",
+        "summary": "assertion:wrist-hand:wrist-extension:summary",
+        "load": "assertion:wrist-hand:wrist-extension:load",
+        "caution": "assertion:wrist-hand:wrist-extension:caution"
+      },
+      "load": "Weight through the palm can create substantial extension load.",
+      "caution": "End-range weight bearing can be provocative after a wrist sprain."
+    },
+    "wrist-hand:light-hand-use": {
+      "name": "Light hand use",
+      "summary": "Low-load hand motion can rebuild coordination before forceful grip when clinically appropriate.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:light-hand-use:name",
+        "summary": "assertion:wrist-hand:light-hand-use:summary"
+      }
+    },
+    "wrist-hand:adaptable-grip": {
+      "name": "Create an adaptable grip",
+      "summary": "The wrist stabilizes while the fingers shape around objects for precision or force.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:adaptable-grip:name",
+        "summary": "assertion:wrist-hand:adaptable-grip:summary"
+      }
+    },
+    "wrist-hand:wrist-sprain": {
+      "name": "Wrist sprain",
+      "summary": "A wrist ligament can be stressed when a joint is forced beyond its current tolerance.",
+      "aliases": [
+        "sprained wrist",
+        "scapholunate"
+      ],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:wrist-sprain:name",
+        "summary": "assertion:wrist-hand:wrist-sprain:summary",
+        "mechanism": "assertion:wrist-hand:wrist-sprain:mechanism",
+        "recoveryRationale": "assertion:wrist-hand:wrist-sprain:recoveryRationale"
+      },
+      "mechanism": "A fall onto the hand or a sudden twist can rapidly load carpal ligaments.",
+      "recoveryRationale": "Recovery depends on the injured structure and often progresses from protection to motion and then load tolerance after assessment."
+    },
+    "spine-trunk:lumbar-vertebra": {
+      "name": "Lumbar vertebra",
+      "summary": "A lumbar vertebra carries compressive load through a broad body and paired joints.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:lumbar-vertebra:summary"
+      }
+    },
+    "spine-trunk:sacrum": {
+      "name": "Sacrum",
+      "summary": "The sacrum transfers trunk load into the pelvis.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:sacrum:name",
+        "summary": "assertion:spine-trunk:sacrum:summary"
+      }
+    },
+    "spine-trunk:lumbar-facet-joint": {
+      "name": "Lumbar facet joint",
+      "summary": "Facet joints guide and limit motion between neighboring vertebrae.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:lumbar-facet-joint:name",
+        "summary": "assertion:spine-trunk:lumbar-facet-joint:summary"
+      }
+    },
+    "spine-trunk:anterior-longitudinal-ligament": {
+      "name": "Anterior longitudinal ligament",
+      "summary": "A long spinal ligament helps restrain excessive extension.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:anterior-longitudinal-ligament:name",
+        "summary": "assertion:spine-trunk:anterior-longitudinal-ligament:summary"
+      }
+    },
+    "spine-trunk:multifidus": {
+      "name": "Multifidus",
+      "summary": "Deep multifidus muscles help control motion between individual spinal segments.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:multifidus:name",
+        "summary": "assertion:spine-trunk:multifidus:summary"
+      }
+    },
+    "spine-trunk:erector-spinae-tendon": {
+      "name": "Erector spinae tendon",
+      "summary": "Broad tendinous attachments transfer extensor-muscle force along the trunk and pelvis.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:erector-spinae-tendon:name",
+        "summary": "assertion:spine-trunk:erector-spinae-tendon:summary"
+      }
+    },
+    "spine-trunk:trunk-bend": {
+      "name": "Trunk bending",
+      "summary": "Motion is shared across the hips and multiple spinal segments.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:trunk-bend:name",
+        "summary": "assertion:spine-trunk:trunk-bend:summary",
+        "load": "assertion:spine-trunk:trunk-bend:load",
+        "caution": "assertion:spine-trunk:trunk-bend:caution"
+      },
+      "load": "A load held farther from the body increases the moment the trunk must control.",
+      "caution": "Repeated loaded bending may be limited when back tissues are acutely sensitive."
+    },
+    "spine-trunk:trunk-rotation": {
+      "name": "Trunk rotation",
+      "summary": "The thoracic spine and hips contribute much of a whole-body turn.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:trunk-rotation:name",
+        "summary": "assertion:spine-trunk:trunk-rotation:summary",
+        "load": "assertion:spine-trunk:trunk-rotation:load",
+        "caution": "assertion:spine-trunk:trunk-rotation:caution"
+      },
+      "load": "Speed, range, and external load all change rotational demand.",
+      "caution": "Fast loaded twisting can exceed current tolerance after a strain."
+    },
+    "spine-trunk:varied-comfortable-motion": {
+      "name": "Varied comfortable motion",
+      "summary": "Gradually varied movement can restore confidence and capacity without treating one posture as universally correct.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:varied-comfortable-motion:name",
+        "summary": "assertion:spine-trunk:varied-comfortable-motion:summary"
+      }
+    },
+    "spine-trunk:transfer-trunk-load": {
+      "name": "Transfer trunk load",
+      "summary": "The spine supports the trunk while sharing force between the upper body, pelvis, and legs.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:transfer-trunk-load:name",
+        "summary": "assertion:spine-trunk:transfer-trunk-load:summary"
+      }
+    },
+    "spine-trunk:low-back-strain": {
+      "name": "Low-back strain",
+      "summary": "Back muscles or connective tissues can become painful after an unfamiliar or excessive demand.",
+      "aliases": [
+        "back strain",
+        "back pain"
+      ],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:low-back-strain:name",
+        "summary": "assertion:spine-trunk:low-back-strain:summary",
+        "mechanism": "assertion:spine-trunk:low-back-strain:mechanism",
+        "recoveryRationale": "assertion:spine-trunk:low-back-strain:recoveryRationale"
+      },
+      "mechanism": "A single overload or accumulated fatigue can exceed current tissue and movement capacity.",
+      "recoveryRationale": "Most recovery plans gradually restore daily movement and task load, but symptoms and causes require individual assessment."
+    },
+    "hip-pelvis:pelvis": {
+      "name": "Pelvis",
+      "summary": "The pelvis forms a deep socket and transfers trunk load toward each leg.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:pelvis:name",
+        "summary": "assertion:hip-pelvis:pelvis:summary"
+      }
+    },
+    "hip-pelvis:femur": {
+      "name": "Femur",
+      "summary": "The femoral head forms the ball of the hip joint and carries large forces.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:femur:name",
+        "summary": "assertion:hip-pelvis:femur:summary"
+      }
+    },
+    "hip-pelvis:hip-joint": {
+      "name": "Hip joint",
+      "summary": "A deep ball-and-socket joint combines mobility with substantial bony stability.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:hip-joint:name",
+        "summary": "assertion:hip-pelvis:hip-joint:summary"
+      }
+    },
+    "hip-pelvis:iliofemoral-ligament": {
+      "name": "Iliofemoral ligament",
+      "summary": "A strong front ligament helps resist excessive hip extension.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:iliofemoral-ligament:name",
+        "summary": "assertion:hip-pelvis:iliofemoral-ligament:summary"
+      }
+    },
+    "hip-pelvis:gluteus-medius": {
+      "name": "Gluteus medius",
+      "summary": "This muscle helps keep the pelvis level when standing on one leg.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:gluteus-medius:name",
+        "summary": "assertion:hip-pelvis:gluteus-medius:summary"
+      }
+    },
+    "hip-pelvis:gluteal-tendon": {
+      "name": "Gluteal tendon",
+      "summary": "The tendon transfers gluteal muscle force onto the greater trochanter.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:gluteal-tendon:name",
+        "summary": "assertion:hip-pelvis:gluteal-tendon:summary"
+      }
+    },
+    "hip-pelvis:single-leg-stance": {
+      "name": "Single-leg stance",
+      "summary": "The stance hip supports the pelvis while the opposite leg leaves the ground.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:single-leg-stance:name",
+        "summary": "assertion:hip-pelvis:single-leg-stance:summary",
+        "load": "assertion:hip-pelvis:single-leg-stance:load",
+        "caution": "assertion:hip-pelvis:single-leg-stance:caution"
+      },
+      "load": "Body weight creates a turning moment that the side-hip muscles must counter.",
+      "caution": "Long periods of high side-hip compression may be modified when gluteal tendons are sensitive."
+    },
+    "hip-pelvis:hip-extension": {
+      "name": "Hip extension",
+      "summary": "The thigh moves behind the body to help propel walking and rising.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:hip-extension:name",
+        "summary": "assertion:hip-pelvis:hip-extension:summary",
+        "load": "assertion:hip-pelvis:hip-extension:load",
+        "caution": "assertion:hip-pelvis:hip-extension:caution"
+      },
+      "load": "Faster movement and steeper inclines increase extensor demand.",
+      "caution": "High-load extension may be reduced until a painful hip tolerates it."
+    },
+    "hip-pelvis:supported-hip-loading": {
+      "name": "Supported hip loading",
+      "summary": "Supported, tolerable loading can rebuild control before longer single-leg tasks when appropriate.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:supported-hip-loading:name",
+        "summary": "assertion:hip-pelvis:supported-hip-loading:summary"
+      }
+    },
+    "hip-pelvis:control-pelvis": {
+      "name": "Control the pelvis",
+      "summary": "Hip muscles keep the trunk and pelvis organized over the stance leg during walking.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:control-pelvis:name",
+        "summary": "assertion:hip-pelvis:control-pelvis:summary"
+      }
+    },
+    "hip-pelvis:gluteal-tendon-overload": {
+      "name": "Hip muscle-tendon strain",
+      "summary": "Hip muscle or tendon tissue can be overstretched or torn when demand exceeds capacity.",
+      "aliases": [
+        "hip strain",
+        "hip muscle strain"
+      ],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:gluteal-tendon-overload:name",
+        "summary": "assertion:hip-pelvis:gluteal-tendon-overload:summary",
+        "mechanism": "assertion:hip-pelvis:gluteal-tendon-overload:mechanism",
+        "recoveryRationale": "assertion:hip-pelvis:gluteal-tendon-overload:recoveryRationale"
+      },
+      "mechanism": "A sudden stretch, fall, direct blow, or repeated overuse can load hip muscles and tendons beyond capacity.",
+      "recoveryRationale": "Recovery typically restores comfortable motion, then strength and task capacity, with assessment for severe or persistent symptoms."
+    },
+    "knee:femur": {
+      "name": "Femur",
+      "summary": "Rounded femoral condyles roll and glide over the top of the tibia.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:femur:name",
+        "summary": "assertion:knee:femur:summary"
+      }
+    },
+    "knee:tibia": {
+      "name": "Tibia",
+      "summary": "The tibial plateau carries load from the femur into the lower leg.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:tibia:name",
+        "summary": "assertion:knee:tibia:summary"
+      }
+    },
+    "knee:tibiofemoral-joint": {
+      "name": "Tibiofemoral joint",
+      "summary": "The main knee joint combines hinge motion with small rotation and translation.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:tibiofemoral-joint:name",
+        "summary": "assertion:knee:tibiofemoral-joint:summary"
+      }
+    },
+    "knee:anterior-cruciate-ligament": {
+      "name": "Anterior cruciate ligament",
+      "summary": "The ACL helps restrain forward tibial translation and excessive rotation.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:anterior-cruciate-ligament:name",
+        "summary": "assertion:knee:anterior-cruciate-ligament:summary"
+      }
+    },
+    "knee:quadriceps": {
+      "name": "Quadriceps",
+      "summary": "The quadriceps control knee bending and generate knee extension.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:quadriceps:name",
+        "summary": "assertion:knee:quadriceps:summary"
+      }
+    },
+    "knee:patellar-tendon": {
+      "name": "Patellar tendon",
+      "summary": "The patellar tendon completes the force chain from quadriceps to tibia.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:patellar-tendon:name",
+        "summary": "assertion:knee:patellar-tendon:summary"
+      }
+    },
+    "knee:squat": {
+      "name": "Squat",
+      "summary": "The hip, knee, and ankle bend together to lower and raise the body.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:squat:name",
+        "summary": "assertion:knee:squat:summary",
+        "load": "assertion:knee:squat:load",
+        "caution": "assertion:knee:squat:caution"
+      },
+      "load": "Depth, speed, external weight, and knee moment change tissue demand.",
+      "caution": "Deep or heavily loaded bending may be modified when a knee is swollen or painful."
+    },
+    "knee:stair-descent": {
+      "name": "Stair descent",
+      "summary": "The quadriceps control the body's downward movement while the knee bends.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:stair-descent:name",
+        "summary": "assertion:knee:stair-descent:summary",
+        "load": "assertion:knee:stair-descent:load",
+        "caution": "assertion:knee:stair-descent:caution"
+      },
+      "load": "Higher steps and faster descent increase the demand for controlled braking.",
+      "caution": "Repeated descent may be provocative when knee load tolerance is reduced."
+    },
+    "knee:supported-knee-bend": {
+      "name": "Supported knee bend",
+      "summary": "A supported, comfortable bend can reintroduce coordinated load before harder tasks if appropriate.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:supported-knee-bend:name",
+        "summary": "assertion:knee:supported-knee-bend:summary"
+      }
+    },
+    "knee:control-lower-body-load": {
+      "name": "Control lower-body load",
+      "summary": "The knee changes leg length and absorbs or produces force during landing, stairs, and rising.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:control-lower-body-load:name",
+        "summary": "assertion:knee:control-lower-body-load:summary"
+      }
+    },
+    "knee:acl-sprain": {
+      "name": "ACL sprain",
+      "summary": "The ACL can be stretched or torn when knee translation and rotation exceed its tolerance.",
+      "aliases": [
+        "acl",
+        "unstable knee"
+      ],
+      "assertionIds": {
+        "name": "assertion:knee:acl-sprain:name",
+        "summary": "assertion:knee:acl-sprain:summary",
+        "mechanism": "assertion:knee:acl-sprain:mechanism",
+        "recoveryRationale": "assertion:knee:acl-sprain:recoveryRationale"
+      },
+      "mechanism": "Rapid deceleration, pivoting, or an external force can create a high combined load.",
+      "recoveryRationale": "Recovery decisions depend on injury severity, associated damage, goals, and clinical assessment rather than one standard timeline."
+    },
+    "ankle-foot:intermediate-cuneiform": {
+      "name": "Intermediate cuneiform",
+      "summary": "This wedge-shaped midfoot bone forms a recessed base for the second metatarsal.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:intermediate-cuneiform:name",
+        "summary": "assertion:ankle-foot:intermediate-cuneiform:summary"
+      }
+    },
+    "ankle-foot:second-metatarsal": {
+      "name": "Second metatarsal",
+      "summary": "Its keyed-in base helps organize the Lisfranc joint complex and central forefoot.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:second-metatarsal:name",
+        "summary": "assertion:ankle-foot:second-metatarsal:summary"
+      }
+    },
+    "ankle-foot:lisfranc-joint-complex": {
+      "name": "Lisfranc joint complex",
+      "summary": "The tarsometatarsal joints link the midfoot to the long bones of the forefoot.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:lisfranc-joint-complex:name",
+        "summary": "assertion:ankle-foot:lisfranc-joint-complex:summary"
+      }
+    },
+    "ankle-foot:lisfranc-ligament": {
+      "name": "Lisfranc ligament",
+      "summary": "A strong oblique ligament links the medial cuneiform region to the second metatarsal base and resists separation.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:lisfranc-ligament:name",
+        "summary": "assertion:ankle-foot:lisfranc-ligament:summary"
+      }
+    },
+    "ankle-foot:tibialis-posterior": {
+      "name": "Tibialis posterior",
+      "summary": "This deep calf muscle helps control the arch and turn the sole inward.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:tibialis-posterior:name",
+        "summary": "assertion:ankle-foot:tibialis-posterior:summary"
+      }
+    },
+    "ankle-foot:tibialis-posterior-tendon": {
+      "name": "Tibialis posterior tendon",
+      "summary": "The tendon passes behind the inner ankle and spreads force into several midfoot bones.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:tibialis-posterior-tendon:name",
+        "summary": "assertion:ankle-foot:tibialis-posterior-tendon:summary"
+      }
+    },
+    "ankle-foot:walking-push-off": {
+      "name": "Walking & push-off",
+      "summary": "The foot changes from an adaptable platform into a firmer lever as the body moves forward.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:walking-push-off:name",
+        "summary": "assertion:ankle-foot:walking-push-off:summary",
+        "load": "assertion:ankle-foot:walking-push-off:load",
+        "caution": "assertion:ankle-foot:walking-push-off:caution"
+      },
+      "load": "Body weight crosses the midfoot while the calf and foot create forward propulsion.",
+      "caution": "Twisting on a planted, painful foot can create high midfoot demand."
+    },
+    "ankle-foot:weight-bearing": {
+      "name": "Weight bearing",
+      "summary": "The arch distributes body weight from heel toward the forefoot while the midfoot joints remain aligned.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:weight-bearing:name",
+        "summary": "assertion:ankle-foot:weight-bearing:summary",
+        "load": "assertion:ankle-foot:weight-bearing:load",
+        "caution": "assertion:ankle-foot:weight-bearing:caution"
+      },
+      "load": "Demand changes with speed, surface, footwear, carried weight, and current tissue capacity.",
+      "caution": "Unprotected loading may be inappropriate when a significant midfoot injury is suspected."
+    },
+    "ankle-foot:clinician-guided-loading": {
+      "name": "Clinician-guided progressive loading",
+      "summary": "After significant midfoot injury, loading is reintroduced in stages chosen from healing and stability—not a generic calendar.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:clinician-guided-loading:name",
+        "summary": "assertion:ankle-foot:clinician-guided-loading:summary"
+      }
+    },
+    "ankle-foot:transfer-body-weight": {
+      "name": "Transfer body weight",
+      "summary": "The midfoot preserves arch shape while transferring force from the hindfoot into the forefoot.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:transfer-body-weight:name",
+        "summary": "assertion:ankle-foot:transfer-body-weight:summary"
+      }
+    },
+    "ankle-foot:lisfranc-injury": {
+      "name": "Lisfranc injury",
+      "summary": "A sprain or fracture-dislocation can disrupt the midfoot's stabilizing relationships and make weight bearing difficult.",
+      "aliases": [
+        "lisfranc injury",
+        "midfoot injury",
+        "midfoot unstable"
+      ],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:lisfranc-injury:name",
+        "summary": "assertion:ankle-foot:lisfranc-injury:summary",
+        "mechanism": "assertion:ankle-foot:lisfranc-injury:mechanism",
+        "recoveryRationale": "assertion:ankle-foot:lisfranc-injury:recoveryRationale"
+      },
+      "mechanism": "A twist on a planted foot or a direct high-energy force can separate or fracture parts of the joint complex.",
+      "recoveryRationale": "Recovery protects alignment first, then restores motion, strength, and loading only as stability and healing allow under professional guidance."
+    },
+    "head-neck:axis": {
+      "name": "Axis",
+      "summary": "Axis is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:axis:name",
+        "summary": "assertion:head-neck:axis:summary"
+      }
+    },
+    "ankle-foot:calcaneus": {
+      "name": "Calcaneus",
+      "summary": "Calcaneus is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:calcaneus:name",
+        "summary": "assertion:ankle-foot:calcaneus:summary"
+      }
+    },
+    "wrist-hand:capitate": {
+      "name": "Capitate",
+      "summary": "Capitate is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:capitate:name",
+        "summary": "assertion:wrist-hand:capitate:summary"
+      }
+    },
+    "shoulder:clavicle": {
+      "name": "Clavicle",
+      "summary": "Clavicle is a bone of the shoulder region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:clavicle:name",
+        "summary": "assertion:shoulder:clavicle:summary"
+      }
+    },
+    "ankle-foot:cuboid-bone": {
+      "name": "Cuboid Bone",
+      "summary": "Cuboid Bone is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:cuboid-bone:name",
+        "summary": "assertion:ankle-foot:cuboid-bone:summary"
+      }
+    },
+    "ankle-foot:distal-phalanx-of-big-toe": {
+      "name": "Distal Phalanx Of Big Toe",
+      "summary": "Distal Phalanx Of Big Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:distal-phalanx-of-big-toe:name",
+        "summary": "assertion:ankle-foot:distal-phalanx-of-big-toe:summary"
+      }
+    },
+    "ankle-foot:distal-phalanx-of-fourth-toe": {
+      "name": "Distal Phalanx Of Fourth Toe",
+      "summary": "Distal Phalanx Of Fourth Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:distal-phalanx-of-fourth-toe:name",
+        "summary": "assertion:ankle-foot:distal-phalanx-of-fourth-toe:summary"
+      }
+    },
+    "wrist-hand:distal-phalanx-of-index-finger": {
+      "name": "Distal Phalanx Of Index Finger",
+      "summary": "Distal Phalanx Of Index Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:distal-phalanx-of-index-finger:name",
+        "summary": "assertion:wrist-hand:distal-phalanx-of-index-finger:summary"
+      }
+    },
+    "wrist-hand:distal-phalanx-of-little-finger": {
+      "name": "Distal Phalanx Of Little Finger",
+      "summary": "Distal Phalanx Of Little Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:distal-phalanx-of-little-finger:name",
+        "summary": "assertion:wrist-hand:distal-phalanx-of-little-finger:summary"
+      }
+    },
+    "ankle-foot:distal-phalanx-of-little-toe": {
+      "name": "Distal Phalanx Of Little Toe",
+      "summary": "Distal Phalanx Of Little Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:distal-phalanx-of-little-toe:name",
+        "summary": "assertion:ankle-foot:distal-phalanx-of-little-toe:summary"
+      }
+    },
+    "wrist-hand:distal-phalanx-of-middle-finger": {
+      "name": "Distal Phalanx Of Middle Finger",
+      "summary": "Distal Phalanx Of Middle Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:distal-phalanx-of-middle-finger:name",
+        "summary": "assertion:wrist-hand:distal-phalanx-of-middle-finger:summary"
+      }
+    },
+    "wrist-hand:distal-phalanx-of-ring-finger": {
+      "name": "Distal Phalanx Of Ring Finger",
+      "summary": "Distal Phalanx Of Ring Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:distal-phalanx-of-ring-finger:name",
+        "summary": "assertion:wrist-hand:distal-phalanx-of-ring-finger:summary"
+      }
+    },
+    "ankle-foot:distal-phalanx-of-second-toe": {
+      "name": "Distal Phalanx Of Second Toe",
+      "summary": "Distal Phalanx Of Second Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:distal-phalanx-of-second-toe:name",
+        "summary": "assertion:ankle-foot:distal-phalanx-of-second-toe:summary"
+      }
+    },
+    "ankle-foot:distal-phalanx-of-third-toe": {
+      "name": "Distal Phalanx Of Third Toe",
+      "summary": "Distal Phalanx Of Third Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:distal-phalanx-of-third-toe:name",
+        "summary": "assertion:ankle-foot:distal-phalanx-of-third-toe:summary"
+      }
+    },
+    "wrist-hand:distal-phalanx-of-thumb": {
+      "name": "Distal Phalanx Of Thumb",
+      "summary": "Distal Phalanx Of Thumb is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:distal-phalanx-of-thumb:name",
+        "summary": "assertion:wrist-hand:distal-phalanx-of-thumb:summary"
+      }
+    },
+    "spine-trunk:eighth-rib": {
+      "name": "Eighth Rib",
+      "summary": "Eighth Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:eighth-rib:name",
+        "summary": "assertion:spine-trunk:eighth-rib:summary"
+      }
+    },
+    "spine-trunk:eighth-thoracic-vertebra": {
+      "name": "Eighth Thoracic Vertebra",
+      "summary": "Eighth Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:eighth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:eighth-thoracic-vertebra:summary"
+      }
+    },
+    "spine-trunk:eleventh-rib": {
+      "name": "Eleventh Rib",
+      "summary": "Eleventh Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:eleventh-rib:name",
+        "summary": "assertion:spine-trunk:eleventh-rib:summary"
+      }
+    },
+    "spine-trunk:eleventh-thoracic-vertebra": {
+      "name": "Eleventh Thoracic Vertebra",
+      "summary": "Eleventh Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:eleventh-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:eleventh-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:ethmoid": {
+      "name": "Ethmoid",
+      "summary": "Ethmoid is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:ethmoid:name",
+        "summary": "assertion:head-neck:ethmoid:summary"
+      }
+    },
+    "knee:fibula": {
+      "name": "Fibula",
+      "summary": "Fibula is a bone of the knee region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:fibula:name",
+        "summary": "assertion:knee:fibula:summary"
+      }
+    },
+    "head-neck:fifth-cervical-vertebra": {
+      "name": "Fifth Cervical Vertebra",
+      "summary": "Fifth Cervical Vertebra is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:fifth-cervical-vertebra:name",
+        "summary": "assertion:head-neck:fifth-cervical-vertebra:summary"
+      }
+    },
+    "spine-trunk:fifth-lumbar-vertebra": {
+      "name": "Fifth Lumbar Vertebra",
+      "summary": "Fifth Lumbar Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fifth-lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:fifth-lumbar-vertebra:summary"
+      }
+    },
+    "wrist-hand:fifth-metacarpal-bone": {
+      "name": "Fifth Metacarpal Bone",
+      "summary": "Fifth Metacarpal Bone is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:fifth-metacarpal-bone:name",
+        "summary": "assertion:wrist-hand:fifth-metacarpal-bone:summary"
+      }
+    },
+    "ankle-foot:fifth-metatarsal-bone": {
+      "name": "Fifth Metatarsal Bone",
+      "summary": "Fifth Metatarsal Bone is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:fifth-metatarsal-bone:name",
+        "summary": "assertion:ankle-foot:fifth-metatarsal-bone:summary"
+      }
+    },
+    "spine-trunk:fifth-rib": {
+      "name": "Fifth Rib",
+      "summary": "Fifth Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fifth-rib:name",
+        "summary": "assertion:spine-trunk:fifth-rib:summary"
+      }
+    },
+    "spine-trunk:fifth-thoracic-vertebra": {
+      "name": "Fifth Thoracic Vertebra",
+      "summary": "Fifth Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fifth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:fifth-thoracic-vertebra:summary"
+      }
+    },
+    "spine-trunk:first-lumbar-vertebra": {
+      "name": "First Lumbar Vertebra",
+      "summary": "First Lumbar Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:first-lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:first-lumbar-vertebra:summary"
+      }
+    },
+    "wrist-hand:first-metacarpal-bone": {
+      "name": "First Metacarpal Bone",
+      "summary": "First Metacarpal Bone is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:first-metacarpal-bone:name",
+        "summary": "assertion:wrist-hand:first-metacarpal-bone:summary"
+      }
+    },
+    "ankle-foot:first-metatarsal-bone": {
+      "name": "First Metatarsal Bone",
+      "summary": "First Metatarsal Bone is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:first-metatarsal-bone:name",
+        "summary": "assertion:ankle-foot:first-metatarsal-bone:summary"
+      }
+    },
+    "spine-trunk:first-rib": {
+      "name": "First Rib",
+      "summary": "First Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:first-rib:name",
+        "summary": "assertion:spine-trunk:first-rib:summary"
+      }
+    },
+    "spine-trunk:first-thoracic-vertebra": {
+      "name": "First Thoracic Vertebra",
+      "summary": "First Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:first-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:first-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:fourth-cervical-vertebra": {
+      "name": "Fourth Cervical Vertebra",
+      "summary": "Fourth Cervical Vertebra is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:fourth-cervical-vertebra:name",
+        "summary": "assertion:head-neck:fourth-cervical-vertebra:summary"
+      }
+    },
+    "spine-trunk:fourth-lumbar-vertebra": {
+      "name": "Fourth Lumbar Vertebra",
+      "summary": "Fourth Lumbar Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fourth-lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:fourth-lumbar-vertebra:summary"
+      }
+    },
+    "wrist-hand:fourth-metacarpal-bone": {
+      "name": "Fourth Metacarpal Bone",
+      "summary": "Fourth Metacarpal Bone is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:fourth-metacarpal-bone:name",
+        "summary": "assertion:wrist-hand:fourth-metacarpal-bone:summary"
+      }
+    },
+    "ankle-foot:fourth-metatarsal-bone": {
+      "name": "Fourth Metatarsal Bone",
+      "summary": "Fourth Metatarsal Bone is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:fourth-metatarsal-bone:name",
+        "summary": "assertion:ankle-foot:fourth-metatarsal-bone:summary"
+      }
+    },
+    "spine-trunk:fourth-rib": {
+      "name": "Fourth Rib",
+      "summary": "Fourth Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fourth-rib:name",
+        "summary": "assertion:spine-trunk:fourth-rib:summary"
+      }
+    },
+    "spine-trunk:fourth-thoracic-vertebra": {
+      "name": "Fourth Thoracic Vertebra",
+      "summary": "Fourth Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:fourth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:fourth-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:frontal-bone": {
+      "name": "Frontal Bone",
+      "summary": "Frontal Bone is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:frontal-bone:name",
+        "summary": "assertion:head-neck:frontal-bone:summary"
+      }
+    },
+    "wrist-hand:hamate": {
+      "name": "Hamate",
+      "summary": "Hamate is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:hamate:name",
+        "summary": "assertion:wrist-hand:hamate:summary"
+      }
+    },
+    "hip-pelvis:hip-bone": {
+      "name": "Hip Bone",
+      "summary": "Hip Bone is a bone of the hip and pelvis region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:hip-bone:name",
+        "summary": "assertion:hip-pelvis:hip-bone:summary"
+      }
+    },
+    "head-neck:hyoid-bone": {
+      "name": "Hyoid Bone",
+      "summary": "Hyoid Bone is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:hyoid-bone:name",
+        "summary": "assertion:head-neck:hyoid-bone:summary"
+      }
+    },
+    "head-neck:inferior-nasal-concha": {
+      "name": "Inferior Nasal Concha",
+      "summary": "Inferior Nasal Concha is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:inferior-nasal-concha:name",
+        "summary": "assertion:head-neck:inferior-nasal-concha:summary"
+      }
+    },
+    "head-neck:lacrimal-bone": {
+      "name": "Lacrimal Bone",
+      "summary": "Lacrimal Bone is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:lacrimal-bone:name",
+        "summary": "assertion:head-neck:lacrimal-bone:summary"
+      }
+    },
+    "ankle-foot:lateral-cuneiform-bone": {
+      "name": "Lateral Cuneiform Bone",
+      "summary": "Lateral Cuneiform Bone is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:lateral-cuneiform-bone:name",
+        "summary": "assertion:ankle-foot:lateral-cuneiform-bone:summary"
+      }
+    },
+    "wrist-hand:lunate": {
+      "name": "Lunate",
+      "summary": "Lunate is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:lunate:name",
+        "summary": "assertion:wrist-hand:lunate:summary"
+      }
+    },
+    "head-neck:mandible": {
+      "name": "Mandible",
+      "summary": "Mandible is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:mandible:name",
+        "summary": "assertion:head-neck:mandible:summary"
+      }
+    },
+    "head-neck:maxilla": {
+      "name": "Maxilla",
+      "summary": "Maxilla is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:maxilla:name",
+        "summary": "assertion:head-neck:maxilla:summary"
+      }
+    },
+    "ankle-foot:medial-cuneiform-bone": {
+      "name": "Medial Cuneiform Bone",
+      "summary": "Medial Cuneiform Bone is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:medial-cuneiform-bone:name",
+        "summary": "assertion:ankle-foot:medial-cuneiform-bone:summary"
+      }
+    },
+    "ankle-foot:middle-phalanx-of-fourth-toe": {
+      "name": "Middle Phalanx Of Fourth Toe",
+      "summary": "Middle Phalanx Of Fourth Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:middle-phalanx-of-fourth-toe:name",
+        "summary": "assertion:ankle-foot:middle-phalanx-of-fourth-toe:summary"
+      }
+    },
+    "wrist-hand:middle-phalanx-of-index-finger": {
+      "name": "Middle Phalanx Of Index Finger",
+      "summary": "Middle Phalanx Of Index Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:middle-phalanx-of-index-finger:name",
+        "summary": "assertion:wrist-hand:middle-phalanx-of-index-finger:summary"
+      }
+    },
+    "wrist-hand:middle-phalanx-of-little-finger": {
+      "name": "Middle Phalanx Of Little Finger",
+      "summary": "Middle Phalanx Of Little Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:middle-phalanx-of-little-finger:name",
+        "summary": "assertion:wrist-hand:middle-phalanx-of-little-finger:summary"
+      }
+    },
+    "ankle-foot:middle-phalanx-of-little-toe": {
+      "name": "Middle Phalanx Of Little Toe",
+      "summary": "Middle Phalanx Of Little Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:middle-phalanx-of-little-toe:name",
+        "summary": "assertion:ankle-foot:middle-phalanx-of-little-toe:summary"
+      }
+    },
+    "wrist-hand:middle-phalanx-of-middle-finger": {
+      "name": "Middle Phalanx Of Middle Finger",
+      "summary": "Middle Phalanx Of Middle Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:middle-phalanx-of-middle-finger:name",
+        "summary": "assertion:wrist-hand:middle-phalanx-of-middle-finger:summary"
+      }
+    },
+    "wrist-hand:middle-phalanx-of-ring-finger": {
+      "name": "Middle Phalanx Of Ring Finger",
+      "summary": "Middle Phalanx Of Ring Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:middle-phalanx-of-ring-finger:name",
+        "summary": "assertion:wrist-hand:middle-phalanx-of-ring-finger:summary"
+      }
+    },
+    "ankle-foot:middle-phalanx-of-second-toe": {
+      "name": "Middle Phalanx Of Second Toe",
+      "summary": "Middle Phalanx Of Second Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:middle-phalanx-of-second-toe:name",
+        "summary": "assertion:ankle-foot:middle-phalanx-of-second-toe:summary"
+      }
+    },
+    "ankle-foot:middle-phalanx-of-third-toe": {
+      "name": "Middle Phalanx Of Third Toe",
+      "summary": "Middle Phalanx Of Third Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:middle-phalanx-of-third-toe:name",
+        "summary": "assertion:ankle-foot:middle-phalanx-of-third-toe:summary"
+      }
+    },
+    "head-neck:nasal-bone": {
+      "name": "Nasal Bone",
+      "summary": "Nasal Bone is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:nasal-bone:name",
+        "summary": "assertion:head-neck:nasal-bone:summary"
+      }
+    },
+    "ankle-foot:navicular-bone-of-foot": {
+      "name": "Navicular Bone Of Foot",
+      "summary": "Navicular Bone Of Foot is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:navicular-bone-of-foot:name",
+        "summary": "assertion:ankle-foot:navicular-bone-of-foot:summary"
+      }
+    },
+    "spine-trunk:ninth-rib": {
+      "name": "Ninth Rib",
+      "summary": "Ninth Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:ninth-rib:name",
+        "summary": "assertion:spine-trunk:ninth-rib:summary"
+      }
+    },
+    "spine-trunk:ninth-thoracic-vertebra": {
+      "name": "Ninth Thoracic Vertebra",
+      "summary": "Ninth Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:ninth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:ninth-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:palatine-bone": {
+      "name": "Palatine Bone",
+      "summary": "Palatine Bone is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:palatine-bone:name",
+        "summary": "assertion:head-neck:palatine-bone:summary"
+      }
+    },
+    "head-neck:parietal-bone": {
+      "name": "Parietal Bone",
+      "summary": "Parietal Bone is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:parietal-bone:name",
+        "summary": "assertion:head-neck:parietal-bone:summary"
+      }
+    },
+    "knee:patella": {
+      "name": "Patella",
+      "summary": "Patella is a bone of the knee region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:patella:name",
+        "summary": "assertion:knee:patella:summary"
+      }
+    },
+    "wrist-hand:pisiform": {
+      "name": "Pisiform",
+      "summary": "Pisiform is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:pisiform:name",
+        "summary": "assertion:wrist-hand:pisiform:summary"
+      }
+    },
+    "ankle-foot:proximal-phalanx-of-big-toe": {
+      "name": "Proximal Phalanx Of Big Toe",
+      "summary": "Proximal Phalanx Of Big Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:proximal-phalanx-of-big-toe:name",
+        "summary": "assertion:ankle-foot:proximal-phalanx-of-big-toe:summary"
+      }
+    },
+    "ankle-foot:proximal-phalanx-of-fourth-toe": {
+      "name": "Proximal Phalanx Of Fourth Toe",
+      "summary": "Proximal Phalanx Of Fourth Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:proximal-phalanx-of-fourth-toe:name",
+        "summary": "assertion:ankle-foot:proximal-phalanx-of-fourth-toe:summary"
+      }
+    },
+    "wrist-hand:proximal-phalanx-of-index-finger": {
+      "name": "Proximal Phalanx Of Index Finger",
+      "summary": "Proximal Phalanx Of Index Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:proximal-phalanx-of-index-finger:name",
+        "summary": "assertion:wrist-hand:proximal-phalanx-of-index-finger:summary"
+      }
+    },
+    "wrist-hand:proximal-phalanx-of-little-finger": {
+      "name": "Proximal Phalanx Of Little Finger",
+      "summary": "Proximal Phalanx Of Little Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:proximal-phalanx-of-little-finger:name",
+        "summary": "assertion:wrist-hand:proximal-phalanx-of-little-finger:summary"
+      }
+    },
+    "ankle-foot:proximal-phalanx-of-little-toe": {
+      "name": "Proximal Phalanx Of Little Toe",
+      "summary": "Proximal Phalanx Of Little Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:proximal-phalanx-of-little-toe:name",
+        "summary": "assertion:ankle-foot:proximal-phalanx-of-little-toe:summary"
+      }
+    },
+    "wrist-hand:proximal-phalanx-of-middle-finger": {
+      "name": "Proximal Phalanx Of Middle Finger",
+      "summary": "Proximal Phalanx Of Middle Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:proximal-phalanx-of-middle-finger:name",
+        "summary": "assertion:wrist-hand:proximal-phalanx-of-middle-finger:summary"
+      }
+    },
+    "wrist-hand:proximal-phalanx-of-ring-finger": {
+      "name": "Proximal Phalanx Of Ring Finger",
+      "summary": "Proximal Phalanx Of Ring Finger is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:proximal-phalanx-of-ring-finger:name",
+        "summary": "assertion:wrist-hand:proximal-phalanx-of-ring-finger:summary"
+      }
+    },
+    "ankle-foot:proximal-phalanx-of-second-toe": {
+      "name": "Proximal Phalanx Of Second Toe",
+      "summary": "Proximal Phalanx Of Second Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:proximal-phalanx-of-second-toe:name",
+        "summary": "assertion:ankle-foot:proximal-phalanx-of-second-toe:summary"
+      }
+    },
+    "ankle-foot:proximal-phalanx-of-third-toe": {
+      "name": "Proximal Phalanx Of Third Toe",
+      "summary": "Proximal Phalanx Of Third Toe is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:proximal-phalanx-of-third-toe:name",
+        "summary": "assertion:ankle-foot:proximal-phalanx-of-third-toe:summary"
+      }
+    },
+    "wrist-hand:proximal-phalanx-of-thumb": {
+      "name": "Proximal Phalanx Of Thumb",
+      "summary": "Proximal Phalanx Of Thumb is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:proximal-phalanx-of-thumb:name",
+        "summary": "assertion:wrist-hand:proximal-phalanx-of-thumb:summary"
+      }
+    },
+    "spine-trunk:second-lumbar-vertebra": {
+      "name": "Second Lumbar Vertebra",
+      "summary": "Second Lumbar Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:second-lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:second-lumbar-vertebra:summary"
+      }
+    },
+    "wrist-hand:second-metacarpal-bone": {
+      "name": "Second Metacarpal Bone",
+      "summary": "Second Metacarpal Bone is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:second-metacarpal-bone:name",
+        "summary": "assertion:wrist-hand:second-metacarpal-bone:summary"
+      }
+    },
+    "spine-trunk:second-rib": {
+      "name": "Second Rib",
+      "summary": "Second Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:second-rib:name",
+        "summary": "assertion:spine-trunk:second-rib:summary"
+      }
+    },
+    "spine-trunk:second-thoracic-vertebra": {
+      "name": "Second Thoracic Vertebra",
+      "summary": "Second Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:second-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:second-thoracic-vertebra:summary"
+      }
+    },
+    "ankle-foot:sesamoid-bone-of-foot": {
+      "name": "Sesamoid Bone Of Foot",
+      "summary": "Sesamoid Bone Of Foot is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:sesamoid-bone-of-foot:name",
+        "summary": "assertion:ankle-foot:sesamoid-bone-of-foot:summary"
+      }
+    },
+    "head-neck:seventh-cervical-vertebra": {
+      "name": "Seventh Cervical Vertebra",
+      "summary": "Seventh Cervical Vertebra is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:seventh-cervical-vertebra:name",
+        "summary": "assertion:head-neck:seventh-cervical-vertebra:summary"
+      }
+    },
+    "spine-trunk:seventh-rib": {
+      "name": "Seventh Rib",
+      "summary": "Seventh Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:seventh-rib:name",
+        "summary": "assertion:spine-trunk:seventh-rib:summary"
+      }
+    },
+    "spine-trunk:seventh-thoracic-vertebra": {
+      "name": "Seventh Thoracic Vertebra",
+      "summary": "Seventh Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:seventh-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:seventh-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:sixth-cervical-vertebra": {
+      "name": "Sixth Cervical Vertebra",
+      "summary": "Sixth Cervical Vertebra is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:sixth-cervical-vertebra:name",
+        "summary": "assertion:head-neck:sixth-cervical-vertebra:summary"
+      }
+    },
+    "spine-trunk:sixth-rib": {
+      "name": "Sixth Rib",
+      "summary": "Sixth Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:sixth-rib:name",
+        "summary": "assertion:spine-trunk:sixth-rib:summary"
+      }
+    },
+    "spine-trunk:sixth-thoracic-vertebra": {
+      "name": "Sixth Thoracic Vertebra",
+      "summary": "Sixth Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:sixth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:sixth-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:sphenoid-bone": {
+      "name": "Sphenoid Bone",
+      "summary": "Sphenoid Bone is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:sphenoid-bone:name",
+        "summary": "assertion:head-neck:sphenoid-bone:summary"
+      }
+    },
+    "ankle-foot:talus": {
+      "name": "Talus",
+      "summary": "Talus is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:talus:name",
+        "summary": "assertion:ankle-foot:talus:summary"
+      }
+    },
+    "head-neck:temporal-bone": {
+      "name": "Temporal Bone",
+      "summary": "Temporal Bone is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:temporal-bone:name",
+        "summary": "assertion:head-neck:temporal-bone:summary"
+      }
+    },
+    "spine-trunk:tenth-rib": {
+      "name": "Tenth Rib",
+      "summary": "Tenth Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:tenth-rib:name",
+        "summary": "assertion:spine-trunk:tenth-rib:summary"
+      }
+    },
+    "spine-trunk:tenth-thoracic-vertebra": {
+      "name": "Tenth Thoracic Vertebra",
+      "summary": "Tenth Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:tenth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:tenth-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:third-cervical-vertebra": {
+      "name": "Third Cervical Vertebra",
+      "summary": "Third Cervical Vertebra is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:third-cervical-vertebra:name",
+        "summary": "assertion:head-neck:third-cervical-vertebra:summary"
+      }
+    },
+    "spine-trunk:third-lumbar-vertebra": {
+      "name": "Third Lumbar Vertebra",
+      "summary": "Third Lumbar Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:third-lumbar-vertebra:name",
+        "summary": "assertion:spine-trunk:third-lumbar-vertebra:summary"
+      }
+    },
+    "wrist-hand:third-metacarpal-bone": {
+      "name": "Third Metacarpal Bone",
+      "summary": "Third Metacarpal Bone is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:third-metacarpal-bone:name",
+        "summary": "assertion:wrist-hand:third-metacarpal-bone:summary"
+      }
+    },
+    "ankle-foot:third-metatarsal-bone": {
+      "name": "Third Metatarsal Bone",
+      "summary": "Third Metatarsal Bone is a bone of the ankle and foot region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:third-metatarsal-bone:name",
+        "summary": "assertion:ankle-foot:third-metatarsal-bone:summary"
+      }
+    },
+    "spine-trunk:third-rib": {
+      "name": "Third Rib",
+      "summary": "Third Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:third-rib:name",
+        "summary": "assertion:spine-trunk:third-rib:summary"
+      }
+    },
+    "spine-trunk:third-thoracic-vertebra": {
+      "name": "Third Thoracic Vertebra",
+      "summary": "Third Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:third-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:third-thoracic-vertebra:summary"
+      }
+    },
+    "wrist-hand:trapezium": {
+      "name": "Trapezium",
+      "summary": "Trapezium is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:trapezium:name",
+        "summary": "assertion:wrist-hand:trapezium:summary"
+      }
+    },
+    "wrist-hand:trapezoid": {
+      "name": "Trapezoid",
+      "summary": "Trapezoid is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:trapezoid:name",
+        "summary": "assertion:wrist-hand:trapezoid:summary"
+      }
+    },
+    "wrist-hand:triquetral": {
+      "name": "Triquetral",
+      "summary": "Triquetral is a bone of the wrist and hand region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:triquetral:name",
+        "summary": "assertion:wrist-hand:triquetral:summary"
+      }
+    },
+    "spine-trunk:twelfth-rib": {
+      "name": "Twelfth Rib",
+      "summary": "Twelfth Rib is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:twelfth-rib:name",
+        "summary": "assertion:spine-trunk:twelfth-rib:summary"
+      }
+    },
+    "spine-trunk:twelfth-thoracic-vertebra": {
+      "name": "Twelfth Thoracic Vertebra",
+      "summary": "Twelfth Thoracic Vertebra is a bone of the spine and trunk region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:twelfth-thoracic-vertebra:name",
+        "summary": "assertion:spine-trunk:twelfth-thoracic-vertebra:summary"
+      }
+    },
+    "head-neck:vomer": {
+      "name": "Vomer",
+      "summary": "Vomer is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:vomer:name",
+        "summary": "assertion:head-neck:vomer:summary"
+      }
+    },
+    "head-neck:zygomatic-bone": {
+      "name": "Zygomatic Bone",
+      "summary": "Zygomatic Bone is a bone of the head and neck region. Identity and mesh are transcribed from the BodyParts3D dataset.",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:head-neck:zygomatic-bone:name",
+        "summary": "assertion:head-neck:zygomatic-bone:summary"
+      }
+    }
+  }
+}

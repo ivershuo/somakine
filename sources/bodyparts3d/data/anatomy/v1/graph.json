@@ -1,0 +1,4323 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "1.0.0",
+  "regions": [
+    {
+      "id": "head-neck",
+      "slug": "head-neck",
+      "index": "01",
+      "map": {
+        "x": 153,
+        "y": 57,
+        "labelX": 57,
+        "labelY": 48,
+        "side": "left"
+      },
+      "featuredMovementId": "head-neck:head-nod"
+    },
+    {
+      "id": "shoulder",
+      "slug": "shoulder",
+      "index": "02",
+      "map": {
+        "x": 116,
+        "y": 111,
+        "labelX": 57,
+        "labelY": 102,
+        "side": "left"
+      },
+      "featuredMovementId": "shoulder:arm-elevation"
+    },
+    {
+      "id": "elbow-forearm",
+      "slug": "elbow-forearm",
+      "index": "03",
+      "map": {
+        "x": 99,
+        "y": 180,
+        "labelX": 57,
+        "labelY": 177,
+        "side": "left"
+      },
+      "featuredMovementId": "elbow-forearm:elbow-flexion"
+    },
+    {
+      "id": "wrist-hand",
+      "slug": "wrist-hand",
+      "index": "04",
+      "map": {
+        "x": 80,
+        "y": 249,
+        "labelX": 57,
+        "labelY": 251,
+        "side": "left"
+      },
+      "featuredMovementId": "wrist-hand:power-grip"
+    },
+    {
+      "id": "spine-trunk",
+      "slug": "spine-trunk",
+      "index": "05",
+      "map": {
+        "x": 151,
+        "y": 193,
+        "labelX": 230,
+        "labelY": 181,
+        "side": "right"
+      },
+      "featuredMovementId": "spine-trunk:trunk-bend"
+    },
+    {
+      "id": "hip-pelvis",
+      "slug": "hip-pelvis",
+      "index": "06",
+      "map": {
+        "x": 177,
+        "y": 263,
+        "labelX": 233,
+        "labelY": 256,
+        "side": "right"
+      },
+      "featuredMovementId": "hip-pelvis:single-leg-stance"
+    },
+    {
+      "id": "knee",
+      "slug": "knee",
+      "index": "07",
+      "map": {
+        "x": 177,
+        "y": 365,
+        "labelX": 233,
+        "labelY": 363,
+        "side": "right"
+      },
+      "featuredMovementId": "knee:squat"
+    },
+    {
+      "id": "ankle-foot",
+      "slug": "ankle-foot",
+      "index": "08",
+      "map": {
+        "x": 177,
+        "y": 469,
+        "labelX": 233,
+        "labelY": 467,
+        "side": "right"
+      },
+      "featuredMovementId": "ankle-foot:walking-push-off"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "head-neck:occiput",
+      "slug": "head-neck-occiput",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA52735",
+        "bodyParts3D": "BP9177"
+      }
+    },
+    {
+      "id": "head-neck:atlas",
+      "slug": "head-neck-atlas",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA12519",
+        "bodyParts3D": "BP8831"
+      }
+    },
+    {
+      "id": "head-neck:atlanto-occipital-joint",
+      "slug": "head-neck-atlanto-occipital-joint",
+      "regionId": "head-neck",
+      "type": "joint",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "head-neck:nuchal-ligament",
+      "slug": "head-neck-nuchal-ligament",
+      "regionId": "head-neck",
+      "type": "ligament",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "head-neck:sternocleidomastoid",
+      "slug": "head-neck-sternocleidomastoid",
+      "regionId": "head-neck",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {
+        "fma": "FMA13407",
+        "bodyParts3D": "BP4908"
+      }
+    },
+    {
+      "id": "head-neck:sternocleidomastoid-tendon",
+      "slug": "head-neck-sternocleidomastoid-tendon",
+      "regionId": "head-neck",
+      "type": "tendon",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "head-neck:head-nod",
+      "slug": "head-neck-head-nod",
+      "regionId": "head-neck",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "head-neck:head-turn",
+      "slug": "head-neck-head-turn",
+      "regionId": "head-neck",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "head-neck:comfortable-neck-motion",
+      "slug": "head-neck-comfortable-neck-motion",
+      "regionId": "head-neck",
+      "type": "movement",
+      "role": "recovery",
+      "externalIds": {}
+    },
+    {
+      "id": "head-neck:balance-head",
+      "slug": "head-neck-balance-head",
+      "regionId": "head-neck",
+      "type": "function",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "head-neck:neck-strain",
+      "slug": "head-neck-neck-strain",
+      "regionId": "head-neck",
+      "type": "injury",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:scapula",
+      "slug": "shoulder-scapula",
+      "regionId": "shoulder",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA13394",
+        "bodyParts3D": "BP9102"
+      }
+    },
+    {
+      "id": "shoulder:humerus",
+      "slug": "shoulder-humerus",
+      "regionId": "shoulder",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA13303",
+        "bodyParts3D": "BP9192"
+      }
+    },
+    {
+      "id": "shoulder:glenohumeral-joint",
+      "slug": "shoulder-glenohumeral-joint",
+      "regionId": "shoulder",
+      "type": "joint",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:coracohumeral-ligament",
+      "slug": "shoulder-coracohumeral-ligament",
+      "regionId": "shoulder",
+      "type": "ligament",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:deltoid",
+      "slug": "shoulder-deltoid",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:rotator-cuff-tendons",
+      "slug": "shoulder-rotator-cuff-tendons",
+      "regionId": "shoulder",
+      "type": "tendon",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:arm-elevation",
+      "slug": "shoulder-arm-elevation",
+      "regionId": "shoulder",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:external-rotation",
+      "slug": "shoulder-external-rotation",
+      "regionId": "shoulder",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:supported-arm-motion",
+      "slug": "shoulder-supported-arm-motion",
+      "regionId": "shoulder",
+      "type": "movement",
+      "role": "recovery",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:position-hand",
+      "slug": "shoulder-position-hand",
+      "regionId": "shoulder",
+      "type": "function",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:rotator-cuff-overload",
+      "slug": "shoulder-rotator-cuff-overload",
+      "regionId": "shoulder",
+      "type": "injury",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:humerus",
+      "slug": "elbow-forearm-humerus",
+      "regionId": "elbow-forearm",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA13303",
+        "bodyParts3D": "BP9192"
+      }
+    },
+    {
+      "id": "elbow-forearm:ulna",
+      "slug": "elbow-forearm-ulna",
+      "regionId": "elbow-forearm",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23466",
+        "bodyParts3D": "BP8234"
+      }
+    },
+    {
+      "id": "elbow-forearm:humeroulnar-joint",
+      "slug": "elbow-forearm-humeroulnar-joint",
+      "regionId": "elbow-forearm",
+      "type": "joint",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:ulnar-collateral-ligament",
+      "slug": "elbow-forearm-ulnar-collateral-ligament",
+      "regionId": "elbow-forearm",
+      "type": "ligament",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:biceps-brachii",
+      "slug": "elbow-forearm-biceps-brachii",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:distal-biceps-tendon",
+      "slug": "elbow-forearm-distal-biceps-tendon",
+      "regionId": "elbow-forearm",
+      "type": "tendon",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:elbow-flexion",
+      "slug": "elbow-forearm-elbow-flexion",
+      "regionId": "elbow-forearm",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:forearm-rotation",
+      "slug": "elbow-forearm-forearm-rotation",
+      "regionId": "elbow-forearm",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:easy-elbow-motion",
+      "slug": "elbow-forearm-easy-elbow-motion",
+      "regionId": "elbow-forearm",
+      "type": "movement",
+      "role": "recovery",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:place-hand",
+      "slug": "elbow-forearm-place-hand",
+      "regionId": "elbow-forearm",
+      "type": "function",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:distal-biceps-irritation",
+      "slug": "elbow-forearm-distal-biceps-irritation",
+      "regionId": "elbow-forearm",
+      "type": "injury",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:radius",
+      "slug": "wrist-hand-radius",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23463",
+        "bodyParts3D": "BP8465"
+      }
+    },
+    {
+      "id": "wrist-hand:scaphoid",
+      "slug": "wrist-hand-scaphoid",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23709",
+        "bodyParts3D": "BP8123"
+      }
+    },
+    {
+      "id": "wrist-hand:radiocarpal-joint",
+      "slug": "wrist-hand-radiocarpal-joint",
+      "regionId": "wrist-hand",
+      "type": "joint",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:scapholunate-ligament",
+      "slug": "wrist-hand-scapholunate-ligament",
+      "regionId": "wrist-hand",
+      "type": "ligament",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:finger-flexors",
+      "slug": "wrist-hand-finger-flexors",
+      "regionId": "wrist-hand",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:flexor-tendons",
+      "slug": "wrist-hand-flexor-tendons",
+      "regionId": "wrist-hand",
+      "type": "tendon",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:power-grip",
+      "slug": "wrist-hand-power-grip",
+      "regionId": "wrist-hand",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:wrist-extension",
+      "slug": "wrist-hand-wrist-extension",
+      "regionId": "wrist-hand",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:light-hand-use",
+      "slug": "wrist-hand-light-hand-use",
+      "regionId": "wrist-hand",
+      "type": "movement",
+      "role": "recovery",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:adaptable-grip",
+      "slug": "wrist-hand-adaptable-grip",
+      "regionId": "wrist-hand",
+      "type": "function",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:wrist-sprain",
+      "slug": "wrist-hand-wrist-sprain",
+      "regionId": "wrist-hand",
+      "type": "injury",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "spine-trunk:lumbar-vertebra",
+      "slug": "spine-trunk-lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9921",
+        "bodyParts3D": "BP8134"
+      }
+    },
+    {
+      "id": "spine-trunk:sacrum",
+      "slug": "spine-trunk-sacrum",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA16202",
+        "bodyParts3D": "BP9174"
+      }
+    },
+    {
+      "id": "spine-trunk:lumbar-facet-joint",
+      "slug": "spine-trunk-lumbar-facet-joint",
+      "regionId": "spine-trunk",
+      "type": "joint",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "spine-trunk:anterior-longitudinal-ligament",
+      "slug": "spine-trunk-anterior-longitudinal-ligament",
+      "regionId": "spine-trunk",
+      "type": "ligament",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "spine-trunk:multifidus",
+      "slug": "spine-trunk-multifidus",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "spine-trunk:erector-spinae-tendon",
+      "slug": "spine-trunk-erector-spinae-tendon",
+      "regionId": "spine-trunk",
+      "type": "tendon",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "spine-trunk:trunk-bend",
+      "slug": "spine-trunk-trunk-bend",
+      "regionId": "spine-trunk",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "spine-trunk:trunk-rotation",
+      "slug": "spine-trunk-trunk-rotation",
+      "regionId": "spine-trunk",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "spine-trunk:varied-comfortable-motion",
+      "slug": "spine-trunk-varied-comfortable-motion",
+      "regionId": "spine-trunk",
+      "type": "movement",
+      "role": "recovery",
+      "externalIds": {}
+    },
+    {
+      "id": "spine-trunk:transfer-trunk-load",
+      "slug": "spine-trunk-transfer-trunk-load",
+      "regionId": "spine-trunk",
+      "type": "function",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "spine-trunk:low-back-strain",
+      "slug": "spine-trunk-low-back-strain",
+      "regionId": "spine-trunk",
+      "type": "injury",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:pelvis",
+      "slug": "hip-pelvis-pelvis",
+      "regionId": "hip-pelvis",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA16580",
+        "bodyParts3D": "BP9951"
+      }
+    },
+    {
+      "id": "hip-pelvis:femur",
+      "slug": "hip-pelvis-femur",
+      "regionId": "hip-pelvis",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9611",
+        "bodyParts3D": "BP8921"
+      }
+    },
+    {
+      "id": "hip-pelvis:hip-joint",
+      "slug": "hip-pelvis-hip-joint",
+      "regionId": "hip-pelvis",
+      "type": "joint",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:iliofemoral-ligament",
+      "slug": "hip-pelvis-iliofemoral-ligament",
+      "regionId": "hip-pelvis",
+      "type": "ligament",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:gluteus-medius",
+      "slug": "hip-pelvis-gluteus-medius",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {
+        "fma": "FMA22315",
+        "bodyParts3D": "BP9214"
+      }
+    },
+    {
+      "id": "hip-pelvis:gluteal-tendon",
+      "slug": "hip-pelvis-gluteal-tendon",
+      "regionId": "hip-pelvis",
+      "type": "tendon",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:single-leg-stance",
+      "slug": "hip-pelvis-single-leg-stance",
+      "regionId": "hip-pelvis",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:hip-extension",
+      "slug": "hip-pelvis-hip-extension",
+      "regionId": "hip-pelvis",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:supported-hip-loading",
+      "slug": "hip-pelvis-supported-hip-loading",
+      "regionId": "hip-pelvis",
+      "type": "movement",
+      "role": "recovery",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:control-pelvis",
+      "slug": "hip-pelvis-control-pelvis",
+      "regionId": "hip-pelvis",
+      "type": "function",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:gluteal-tendon-overload",
+      "slug": "hip-pelvis-gluteal-tendon-overload",
+      "regionId": "hip-pelvis",
+      "type": "injury",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "knee:femur",
+      "slug": "knee-femur",
+      "regionId": "knee",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9611",
+        "bodyParts3D": "BP8921"
+      }
+    },
+    {
+      "id": "knee:tibia",
+      "slug": "knee-tibia",
+      "regionId": "knee",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24476",
+        "bodyParts3D": "BP8032"
+      }
+    },
+    {
+      "id": "knee:tibiofemoral-joint",
+      "slug": "knee-tibiofemoral-joint",
+      "regionId": "knee",
+      "type": "joint",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "knee:anterior-cruciate-ligament",
+      "slug": "knee-anterior-cruciate-ligament",
+      "regionId": "knee",
+      "type": "ligament",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "knee:quadriceps",
+      "slug": "knee-quadriceps",
+      "regionId": "knee",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "knee:patellar-tendon",
+      "slug": "knee-patellar-tendon",
+      "regionId": "knee",
+      "type": "tendon",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "knee:squat",
+      "slug": "knee-squat",
+      "regionId": "knee",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "knee:stair-descent",
+      "slug": "knee-stair-descent",
+      "regionId": "knee",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "knee:supported-knee-bend",
+      "slug": "knee-supported-knee-bend",
+      "regionId": "knee",
+      "type": "movement",
+      "role": "recovery",
+      "externalIds": {}
+    },
+    {
+      "id": "knee:control-lower-body-load",
+      "slug": "knee-control-lower-body-load",
+      "regionId": "knee",
+      "type": "function",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "knee:acl-sprain",
+      "slug": "knee-acl-sprain",
+      "regionId": "knee",
+      "type": "injury",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:intermediate-cuneiform",
+      "slug": "ankle-foot-intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24519",
+        "bodyParts3D": "BP8521"
+      }
+    },
+    {
+      "id": "ankle-foot:second-metatarsal",
+      "slug": "ankle-foot-second-metatarsal",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24503",
+        "bodyParts3D": "BP8628"
+      }
+    },
+    {
+      "id": "ankle-foot:lisfranc-joint-complex",
+      "slug": "ankle-foot-lisfranc-joint-complex",
+      "regionId": "ankle-foot",
+      "type": "joint",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:lisfranc-ligament",
+      "slug": "ankle-foot-lisfranc-ligament",
+      "regionId": "ankle-foot",
+      "type": "ligament",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:tibialis-posterior",
+      "slug": "ankle-foot-tibialis-posterior",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {
+        "fma": "FMA51099",
+        "bodyParts3D": "BP9160"
+      }
+    },
+    {
+      "id": "ankle-foot:tibialis-posterior-tendon",
+      "slug": "ankle-foot-tibialis-posterior-tendon",
+      "regionId": "ankle-foot",
+      "type": "tendon",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:walking-push-off",
+      "slug": "ankle-foot-walking-push-off",
+      "regionId": "ankle-foot",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:weight-bearing",
+      "slug": "ankle-foot-weight-bearing",
+      "regionId": "ankle-foot",
+      "type": "movement",
+      "role": "primary",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:clinician-guided-loading",
+      "slug": "ankle-foot-clinician-guided-loading",
+      "regionId": "ankle-foot",
+      "type": "movement",
+      "role": "recovery",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:transfer-body-weight",
+      "slug": "ankle-foot-transfer-body-weight",
+      "regionId": "ankle-foot",
+      "type": "function",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:lisfranc-injury",
+      "slug": "ankle-foot-lisfranc-injury",
+      "regionId": "ankle-foot",
+      "type": "injury",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "head-neck:axis",
+      "slug": "head-neck-axis",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA12520",
+        "bodyParts3D": "BP8459"
+      }
+    },
+    {
+      "id": "ankle-foot:calcaneus",
+      "slug": "ankle-foot-calcaneus",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24496",
+        "bodyParts3D": "BP8534"
+      }
+    },
+    {
+      "id": "wrist-hand:capitate",
+      "slug": "wrist-hand-capitate",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23727",
+        "bodyParts3D": "BP7960"
+      }
+    },
+    {
+      "id": "shoulder:clavicle",
+      "slug": "shoulder-clavicle",
+      "regionId": "shoulder",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA13321",
+        "bodyParts3D": "BP8842"
+      }
+    },
+    {
+      "id": "ankle-foot:cuboid-bone",
+      "slug": "ankle-foot-cuboid-bone",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24527",
+        "bodyParts3D": "BP8539"
+      }
+    },
+    {
+      "id": "ankle-foot:distal-phalanx-of-big-toe",
+      "slug": "ankle-foot-distal-phalanx-of-big-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32627",
+        "bodyParts3D": "BP9248"
+      }
+    },
+    {
+      "id": "ankle-foot:distal-phalanx-of-fourth-toe",
+      "slug": "ankle-foot-distal-phalanx-of-fourth-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32630",
+        "bodyParts3D": "BP8790"
+      }
+    },
+    {
+      "id": "wrist-hand:distal-phalanx-of-index-finger",
+      "slug": "wrist-hand-distal-phalanx-of-index-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23946",
+        "bodyParts3D": "BP8296"
+      }
+    },
+    {
+      "id": "wrist-hand:distal-phalanx-of-little-finger",
+      "slug": "wrist-hand-distal-phalanx-of-little-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23949",
+        "bodyParts3D": "BP8638"
+      }
+    },
+    {
+      "id": "ankle-foot:distal-phalanx-of-little-toe",
+      "slug": "ankle-foot-distal-phalanx-of-little-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32631",
+        "bodyParts3D": "BP8696"
+      }
+    },
+    {
+      "id": "wrist-hand:distal-phalanx-of-middle-finger",
+      "slug": "wrist-hand-distal-phalanx-of-middle-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23947",
+        "bodyParts3D": "BP8484"
+      }
+    },
+    {
+      "id": "wrist-hand:distal-phalanx-of-ring-finger",
+      "slug": "wrist-hand-distal-phalanx-of-ring-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23948",
+        "bodyParts3D": "BP7962"
+      }
+    },
+    {
+      "id": "ankle-foot:distal-phalanx-of-second-toe",
+      "slug": "ankle-foot-distal-phalanx-of-second-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32628",
+        "bodyParts3D": "BP8109"
+      }
+    },
+    {
+      "id": "ankle-foot:distal-phalanx-of-third-toe",
+      "slug": "ankle-foot-distal-phalanx-of-third-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32629",
+        "bodyParts3D": "BP7956"
+      }
+    },
+    {
+      "id": "wrist-hand:distal-phalanx-of-thumb",
+      "slug": "wrist-hand-distal-phalanx-of-thumb",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23945",
+        "bodyParts3D": "BP8437"
+      }
+    },
+    {
+      "id": "spine-trunk:eighth-rib",
+      "slug": "spine-trunk-eighth-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA8120",
+        "bodyParts3D": "BP8709"
+      }
+    },
+    {
+      "id": "spine-trunk:eighth-thoracic-vertebra",
+      "slug": "spine-trunk-eighth-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9991",
+        "bodyParts3D": "BP9221"
+      }
+    },
+    {
+      "id": "spine-trunk:eleventh-rib",
+      "slug": "spine-trunk-eleventh-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA8499",
+        "bodyParts3D": "BP8952"
+      }
+    },
+    {
+      "id": "spine-trunk:eleventh-thoracic-vertebra",
+      "slug": "spine-trunk-eleventh-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA10059",
+        "bodyParts3D": "BP8043"
+      }
+    },
+    {
+      "id": "head-neck:ethmoid",
+      "slug": "head-neck-ethmoid",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA52740",
+        "bodyParts3D": "BP8991"
+      }
+    },
+    {
+      "id": "knee:fibula",
+      "slug": "knee-fibula",
+      "regionId": "knee",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24479",
+        "bodyParts3D": "BP8010"
+      }
+    },
+    {
+      "id": "head-neck:fifth-cervical-vertebra",
+      "slug": "head-neck-fifth-cervical-vertebra",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA12523",
+        "bodyParts3D": "BP8835"
+      }
+    },
+    {
+      "id": "spine-trunk:fifth-lumbar-vertebra",
+      "slug": "spine-trunk-fifth-lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA13076",
+        "bodyParts3D": "BP8280"
+      }
+    },
+    {
+      "id": "wrist-hand:fifth-metacarpal-bone",
+      "slug": "wrist-hand-fifth-metacarpal-bone",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23903",
+        "bodyParts3D": "BP8001"
+      }
+    },
+    {
+      "id": "ankle-foot:fifth-metatarsal-bone",
+      "slug": "ankle-foot-fifth-metatarsal-bone",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24506",
+        "bodyParts3D": "BP7913"
+      }
+    },
+    {
+      "id": "spine-trunk:fifth-rib",
+      "slug": "spine-trunk-fifth-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA7776",
+        "bodyParts3D": "BP8480"
+      }
+    },
+    {
+      "id": "spine-trunk:fifth-thoracic-vertebra",
+      "slug": "spine-trunk-fifth-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9922",
+        "bodyParts3D": "BP8643"
+      }
+    },
+    {
+      "id": "spine-trunk:first-lumbar-vertebra",
+      "slug": "spine-trunk-first-lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA13072",
+        "bodyParts3D": "BP8948"
+      }
+    },
+    {
+      "id": "wrist-hand:first-metacarpal-bone",
+      "slug": "wrist-hand-first-metacarpal-bone",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23899",
+        "bodyParts3D": "BP8548"
+      }
+    },
+    {
+      "id": "ankle-foot:first-metatarsal-bone",
+      "slug": "ankle-foot-first-metatarsal-bone",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24502",
+        "bodyParts3D": "BP8161"
+      }
+    },
+    {
+      "id": "spine-trunk:first-rib",
+      "slug": "spine-trunk-first-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA7597",
+        "bodyParts3D": "BP8342"
+      }
+    },
+    {
+      "id": "spine-trunk:first-thoracic-vertebra",
+      "slug": "spine-trunk-first-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9165",
+        "bodyParts3D": "BP8981"
+      }
+    },
+    {
+      "id": "head-neck:fourth-cervical-vertebra",
+      "slug": "head-neck-fourth-cervical-vertebra",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA12522",
+        "bodyParts3D": "BP8003"
+      }
+    },
+    {
+      "id": "spine-trunk:fourth-lumbar-vertebra",
+      "slug": "spine-trunk-fourth-lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA13075",
+        "bodyParts3D": "BP8133"
+      }
+    },
+    {
+      "id": "wrist-hand:fourth-metacarpal-bone",
+      "slug": "wrist-hand-fourth-metacarpal-bone",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23902",
+        "bodyParts3D": "BP8445"
+      }
+    },
+    {
+      "id": "ankle-foot:fourth-metatarsal-bone",
+      "slug": "ankle-foot-fourth-metatarsal-bone",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24505",
+        "bodyParts3D": "BP8512"
+      }
+    },
+    {
+      "id": "spine-trunk:fourth-rib",
+      "slug": "spine-trunk-fourth-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA7749",
+        "bodyParts3D": "BP8082"
+      }
+    },
+    {
+      "id": "spine-trunk:fourth-thoracic-vertebra",
+      "slug": "spine-trunk-fourth-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9248",
+        "bodyParts3D": "BP9156"
+      }
+    },
+    {
+      "id": "head-neck:frontal-bone",
+      "slug": "head-neck-frontal-bone",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA52734",
+        "bodyParts3D": "BP8209"
+      }
+    },
+    {
+      "id": "wrist-hand:hamate",
+      "slug": "wrist-hand-hamate",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23730",
+        "bodyParts3D": "BP8884"
+      }
+    },
+    {
+      "id": "hip-pelvis:hip-bone",
+      "slug": "hip-pelvis-hip-bone",
+      "regionId": "hip-pelvis",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA16585",
+        "bodyParts3D": "BP8769"
+      }
+    },
+    {
+      "id": "head-neck:hyoid-bone",
+      "slug": "head-neck-hyoid-bone",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA52749",
+        "bodyParts3D": "BP8836"
+      }
+    },
+    {
+      "id": "head-neck:inferior-nasal-concha",
+      "slug": "head-neck-inferior-nasal-concha",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA54736",
+        "bodyParts3D": "BP8414"
+      }
+    },
+    {
+      "id": "head-neck:lacrimal-bone",
+      "slug": "head-neck-lacrimal-bone",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA52741",
+        "bodyParts3D": "BP8104"
+      }
+    },
+    {
+      "id": "ankle-foot:lateral-cuneiform-bone",
+      "slug": "ankle-foot-lateral-cuneiform-bone",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24520",
+        "bodyParts3D": "BP8348"
+      }
+    },
+    {
+      "id": "wrist-hand:lunate",
+      "slug": "wrist-hand-lunate",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23712",
+        "bodyParts3D": "BP8494"
+      }
+    },
+    {
+      "id": "head-neck:mandible",
+      "slug": "head-neck-mandible",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA52748",
+        "bodyParts3D": "BP8107"
+      }
+    },
+    {
+      "id": "head-neck:maxilla",
+      "slug": "head-neck-maxilla",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9711",
+        "bodyParts3D": "BP8310"
+      }
+    },
+    {
+      "id": "ankle-foot:medial-cuneiform-bone",
+      "slug": "ankle-foot-medial-cuneiform-bone",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24518",
+        "bodyParts3D": "BP8775"
+      }
+    },
+    {
+      "id": "ankle-foot:middle-phalanx-of-fourth-toe",
+      "slug": "ankle-foot-middle-phalanx-of-fourth-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32625",
+        "bodyParts3D": "BP8577"
+      }
+    },
+    {
+      "id": "wrist-hand:middle-phalanx-of-index-finger",
+      "slug": "wrist-hand-middle-phalanx-of-index-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23933",
+        "bodyParts3D": "BP8524"
+      }
+    },
+    {
+      "id": "wrist-hand:middle-phalanx-of-little-finger",
+      "slug": "wrist-hand-middle-phalanx-of-little-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23936",
+        "bodyParts3D": "BP8492"
+      }
+    },
+    {
+      "id": "ankle-foot:middle-phalanx-of-little-toe",
+      "slug": "ankle-foot-middle-phalanx-of-little-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA230984",
+        "bodyParts3D": "BP9036"
+      }
+    },
+    {
+      "id": "wrist-hand:middle-phalanx-of-middle-finger",
+      "slug": "wrist-hand-middle-phalanx-of-middle-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23934",
+        "bodyParts3D": "BP8457"
+      }
+    },
+    {
+      "id": "wrist-hand:middle-phalanx-of-ring-finger",
+      "slug": "wrist-hand-middle-phalanx-of-ring-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23935",
+        "bodyParts3D": "BP8452"
+      }
+    },
+    {
+      "id": "ankle-foot:middle-phalanx-of-second-toe",
+      "slug": "ankle-foot-middle-phalanx-of-second-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32623",
+        "bodyParts3D": "BP7874"
+      }
+    },
+    {
+      "id": "ankle-foot:middle-phalanx-of-third-toe",
+      "slug": "ankle-foot-middle-phalanx-of-third-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32624",
+        "bodyParts3D": "BP7749"
+      }
+    },
+    {
+      "id": "head-neck:nasal-bone",
+      "slug": "head-neck-nasal-bone",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA52745",
+        "bodyParts3D": "BP8559"
+      }
+    },
+    {
+      "id": "ankle-foot:navicular-bone-of-foot",
+      "slug": "ankle-foot-navicular-bone-of-foot",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24499",
+        "bodyParts3D": "BP8600"
+      }
+    },
+    {
+      "id": "spine-trunk:ninth-rib",
+      "slug": "spine-trunk-ninth-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA8337",
+        "bodyParts3D": "BP8439"
+      }
+    },
+    {
+      "id": "spine-trunk:ninth-thoracic-vertebra",
+      "slug": "spine-trunk-ninth-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA10014",
+        "bodyParts3D": "BP8178"
+      }
+    },
+    {
+      "id": "head-neck:palatine-bone",
+      "slug": "head-neck-palatine-bone",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA52746",
+        "bodyParts3D": "BP7931"
+      }
+    },
+    {
+      "id": "head-neck:parietal-bone",
+      "slug": "head-neck-parietal-bone",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9613",
+        "bodyParts3D": "BP9058"
+      }
+    },
+    {
+      "id": "knee:patella",
+      "slug": "knee-patella",
+      "regionId": "knee",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24485",
+        "bodyParts3D": "BP8379"
+      }
+    },
+    {
+      "id": "wrist-hand:pisiform",
+      "slug": "wrist-hand-pisiform",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23718",
+        "bodyParts3D": "BP8771"
+      }
+    },
+    {
+      "id": "ankle-foot:proximal-phalanx-of-big-toe",
+      "slug": "ankle-foot-proximal-phalanx-of-big-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA43252",
+        "bodyParts3D": "BP8654"
+      }
+    },
+    {
+      "id": "ankle-foot:proximal-phalanx-of-fourth-toe",
+      "slug": "ankle-foot-proximal-phalanx-of-fourth-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32620",
+        "bodyParts3D": "BP8282"
+      }
+    },
+    {
+      "id": "wrist-hand:proximal-phalanx-of-index-finger",
+      "slug": "wrist-hand-proximal-phalanx-of-index-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23919",
+        "bodyParts3D": "BP8329"
+      }
+    },
+    {
+      "id": "wrist-hand:proximal-phalanx-of-little-finger",
+      "slug": "wrist-hand-proximal-phalanx-of-little-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23922",
+        "bodyParts3D": "BP8101"
+      }
+    },
+    {
+      "id": "ankle-foot:proximal-phalanx-of-little-toe",
+      "slug": "ankle-foot-proximal-phalanx-of-little-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32621",
+        "bodyParts3D": "BP8418"
+      }
+    },
+    {
+      "id": "wrist-hand:proximal-phalanx-of-middle-finger",
+      "slug": "wrist-hand-proximal-phalanx-of-middle-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23920",
+        "bodyParts3D": "BP8865"
+      }
+    },
+    {
+      "id": "wrist-hand:proximal-phalanx-of-ring-finger",
+      "slug": "wrist-hand-proximal-phalanx-of-ring-finger",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23921",
+        "bodyParts3D": "BP7937"
+      }
+    },
+    {
+      "id": "ankle-foot:proximal-phalanx-of-second-toe",
+      "slug": "ankle-foot-proximal-phalanx-of-second-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32618",
+        "bodyParts3D": "BP9089"
+      }
+    },
+    {
+      "id": "ankle-foot:proximal-phalanx-of-third-toe",
+      "slug": "ankle-foot-proximal-phalanx-of-third-toe",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA32619",
+        "bodyParts3D": "BP8763"
+      }
+    },
+    {
+      "id": "wrist-hand:proximal-phalanx-of-thumb",
+      "slug": "wrist-hand-proximal-phalanx-of-thumb",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23918",
+        "bodyParts3D": "BP7898"
+      }
+    },
+    {
+      "id": "spine-trunk:second-lumbar-vertebra",
+      "slug": "spine-trunk-second-lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA13073",
+        "bodyParts3D": "BP8995"
+      }
+    },
+    {
+      "id": "wrist-hand:second-metacarpal-bone",
+      "slug": "wrist-hand-second-metacarpal-bone",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23900",
+        "bodyParts3D": "BP8220"
+      }
+    },
+    {
+      "id": "spine-trunk:second-rib",
+      "slug": "spine-trunk-second-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA7620",
+        "bodyParts3D": "BP8997"
+      }
+    },
+    {
+      "id": "spine-trunk:second-thoracic-vertebra",
+      "slug": "spine-trunk-second-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9187",
+        "bodyParts3D": "BP8475"
+      }
+    },
+    {
+      "id": "ankle-foot:sesamoid-bone-of-foot",
+      "slug": "ankle-foot-sesamoid-bone-of-foot",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA45096",
+        "bodyParts3D": "BP8273"
+      }
+    },
+    {
+      "id": "head-neck:seventh-cervical-vertebra",
+      "slug": "head-neck-seventh-cervical-vertebra",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA12525",
+        "bodyParts3D": "BP7979"
+      }
+    },
+    {
+      "id": "spine-trunk:seventh-rib",
+      "slug": "spine-trunk-seventh-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA7830",
+        "bodyParts3D": "BP8212"
+      }
+    },
+    {
+      "id": "spine-trunk:seventh-thoracic-vertebra",
+      "slug": "spine-trunk-seventh-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9968",
+        "bodyParts3D": "BP8840"
+      }
+    },
+    {
+      "id": "head-neck:sixth-cervical-vertebra",
+      "slug": "head-neck-sixth-cervical-vertebra",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA12524",
+        "bodyParts3D": "BP7845"
+      }
+    },
+    {
+      "id": "spine-trunk:sixth-rib",
+      "slug": "spine-trunk-sixth-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA8147",
+        "bodyParts3D": "BP8882"
+      }
+    },
+    {
+      "id": "spine-trunk:sixth-thoracic-vertebra",
+      "slug": "spine-trunk-sixth-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9945",
+        "bodyParts3D": "BP8303"
+      }
+    },
+    {
+      "id": "head-neck:sphenoid-bone",
+      "slug": "head-neck-sphenoid-bone",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA52736",
+        "bodyParts3D": "BP8498"
+      }
+    },
+    {
+      "id": "ankle-foot:talus",
+      "slug": "ankle-foot-talus",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9708",
+        "bodyParts3D": "BP8034"
+      }
+    },
+    {
+      "id": "head-neck:temporal-bone",
+      "slug": "head-neck-temporal-bone",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA52737",
+        "bodyParts3D": "BP7992"
+      }
+    },
+    {
+      "id": "spine-trunk:tenth-rib",
+      "slug": "spine-trunk-tenth-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA8418",
+        "bodyParts3D": "BP8408"
+      }
+    },
+    {
+      "id": "spine-trunk:tenth-thoracic-vertebra",
+      "slug": "spine-trunk-tenth-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA10037",
+        "bodyParts3D": "BP8412"
+      }
+    },
+    {
+      "id": "head-neck:third-cervical-vertebra",
+      "slug": "head-neck-third-cervical-vertebra",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA12521",
+        "bodyParts3D": "BP9108"
+      }
+    },
+    {
+      "id": "spine-trunk:third-lumbar-vertebra",
+      "slug": "spine-trunk-third-lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA13074",
+        "bodyParts3D": "BP8227"
+      }
+    },
+    {
+      "id": "wrist-hand:third-metacarpal-bone",
+      "slug": "wrist-hand-third-metacarpal-bone",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23901",
+        "bodyParts3D": "BP8630"
+      }
+    },
+    {
+      "id": "ankle-foot:third-metatarsal-bone",
+      "slug": "ankle-foot-third-metatarsal-bone",
+      "regionId": "ankle-foot",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA24504",
+        "bodyParts3D": "BP8803"
+      }
+    },
+    {
+      "id": "spine-trunk:third-rib",
+      "slug": "spine-trunk-third-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA7638",
+        "bodyParts3D": "BP8358"
+      }
+    },
+    {
+      "id": "spine-trunk:third-thoracic-vertebra",
+      "slug": "spine-trunk-third-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9209",
+        "bodyParts3D": "BP8726"
+      }
+    },
+    {
+      "id": "wrist-hand:trapezium",
+      "slug": "wrist-hand-trapezium",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23721",
+        "bodyParts3D": "BP8567"
+      }
+    },
+    {
+      "id": "wrist-hand:trapezoid",
+      "slug": "wrist-hand-trapezoid",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23724",
+        "bodyParts3D": "BP7881"
+      }
+    },
+    {
+      "id": "wrist-hand:triquetral",
+      "slug": "wrist-hand-triquetral",
+      "regionId": "wrist-hand",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA23715",
+        "bodyParts3D": "BP8308"
+      }
+    },
+    {
+      "id": "spine-trunk:twelfth-rib",
+      "slug": "spine-trunk-twelfth-rib",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA8515",
+        "bodyParts3D": "BP9062"
+      }
+    },
+    {
+      "id": "spine-trunk:twelfth-thoracic-vertebra",
+      "slug": "spine-trunk-twelfth-thoracic-vertebra",
+      "regionId": "spine-trunk",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA10081",
+        "bodyParts3D": "BP9250"
+      }
+    },
+    {
+      "id": "head-neck:vomer",
+      "slug": "head-neck-vomer",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA9710",
+        "bodyParts3D": "BP8776"
+      }
+    },
+    {
+      "id": "head-neck:zygomatic-bone",
+      "slug": "head-neck-zygomatic-bone",
+      "regionId": "head-neck",
+      "type": "bone",
+      "role": "anchor",
+      "externalIds": {
+        "fma": "FMA52747",
+        "bodyParts3D": "BP8496"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "head-neck:occiput|articulates_with|head-neck:atlas",
+      "regionId": "head-neck",
+      "source": "head-neck:occiput",
+      "type": "articulates_with",
+      "target": "head-neck:atlas",
+      "assertionId": "assertion:head-neck:occiput:articulates_with:head-neck:atlas:relationship"
+    },
+    {
+      "id": "head-neck:nuchal-ligament|stabilizes|head-neck:atlanto-occipital-joint",
+      "regionId": "head-neck",
+      "source": "head-neck:nuchal-ligament",
+      "type": "stabilizes",
+      "target": "head-neck:atlanto-occipital-joint",
+      "assertionId": "assertion:head-neck:nuchal-ligament:stabilizes:head-neck:atlanto-occipital-joint:relationship"
+    },
+    {
+      "id": "head-neck:sternocleidomastoid|crosses|head-neck:atlanto-occipital-joint",
+      "regionId": "head-neck",
+      "source": "head-neck:sternocleidomastoid",
+      "type": "crosses",
+      "target": "head-neck:atlanto-occipital-joint",
+      "assertionId": "assertion:head-neck:sternocleidomastoid:crosses:head-neck:atlanto-occipital-joint:relationship"
+    },
+    {
+      "id": "head-neck:sternocleidomastoid-tendon|crosses|head-neck:atlanto-occipital-joint",
+      "regionId": "head-neck",
+      "source": "head-neck:sternocleidomastoid-tendon",
+      "type": "crosses",
+      "target": "head-neck:atlanto-occipital-joint",
+      "assertionId": "assertion:head-neck:sternocleidomastoid-tendon:crosses:head-neck:atlanto-occipital-joint:relationship"
+    },
+    {
+      "id": "head-neck:occiput|participates_in|head-neck:head-nod",
+      "regionId": "head-neck",
+      "source": "head-neck:occiput",
+      "type": "participates_in",
+      "target": "head-neck:head-nod",
+      "assertionId": "assertion:head-neck:occiput:participates_in:head-neck:head-nod:relationship"
+    },
+    {
+      "id": "head-neck:occiput|participates_in|head-neck:head-turn",
+      "regionId": "head-neck",
+      "source": "head-neck:occiput",
+      "type": "participates_in",
+      "target": "head-neck:head-turn",
+      "assertionId": "assertion:head-neck:occiput:participates_in:head-neck:head-turn:relationship"
+    },
+    {
+      "id": "head-neck:atlas|participates_in|head-neck:head-nod",
+      "regionId": "head-neck",
+      "source": "head-neck:atlas",
+      "type": "participates_in",
+      "target": "head-neck:head-nod",
+      "assertionId": "assertion:head-neck:atlas:participates_in:head-neck:head-nod:relationship"
+    },
+    {
+      "id": "head-neck:atlas|participates_in|head-neck:head-turn",
+      "regionId": "head-neck",
+      "source": "head-neck:atlas",
+      "type": "participates_in",
+      "target": "head-neck:head-turn",
+      "assertionId": "assertion:head-neck:atlas:participates_in:head-neck:head-turn:relationship"
+    },
+    {
+      "id": "head-neck:atlanto-occipital-joint|participates_in|head-neck:head-nod",
+      "regionId": "head-neck",
+      "source": "head-neck:atlanto-occipital-joint",
+      "type": "participates_in",
+      "target": "head-neck:head-nod",
+      "assertionId": "assertion:head-neck:atlanto-occipital-joint:participates_in:head-neck:head-nod:relationship"
+    },
+    {
+      "id": "head-neck:atlanto-occipital-joint|participates_in|head-neck:head-turn",
+      "regionId": "head-neck",
+      "source": "head-neck:atlanto-occipital-joint",
+      "type": "participates_in",
+      "target": "head-neck:head-turn",
+      "assertionId": "assertion:head-neck:atlanto-occipital-joint:participates_in:head-neck:head-turn:relationship"
+    },
+    {
+      "id": "head-neck:nuchal-ligament|participates_in|head-neck:head-nod",
+      "regionId": "head-neck",
+      "source": "head-neck:nuchal-ligament",
+      "type": "participates_in",
+      "target": "head-neck:head-nod",
+      "assertionId": "assertion:head-neck:nuchal-ligament:participates_in:head-neck:head-nod:relationship"
+    },
+    {
+      "id": "head-neck:nuchal-ligament|participates_in|head-neck:head-turn",
+      "regionId": "head-neck",
+      "source": "head-neck:nuchal-ligament",
+      "type": "participates_in",
+      "target": "head-neck:head-turn",
+      "assertionId": "assertion:head-neck:nuchal-ligament:participates_in:head-neck:head-turn:relationship"
+    },
+    {
+      "id": "head-neck:sternocleidomastoid|participates_in|head-neck:head-nod",
+      "regionId": "head-neck",
+      "source": "head-neck:sternocleidomastoid",
+      "type": "participates_in",
+      "target": "head-neck:head-nod",
+      "assertionId": "assertion:head-neck:sternocleidomastoid:participates_in:head-neck:head-nod:relationship"
+    },
+    {
+      "id": "head-neck:sternocleidomastoid|participates_in|head-neck:head-turn",
+      "regionId": "head-neck",
+      "source": "head-neck:sternocleidomastoid",
+      "type": "participates_in",
+      "target": "head-neck:head-turn",
+      "assertionId": "assertion:head-neck:sternocleidomastoid:participates_in:head-neck:head-turn:relationship"
+    },
+    {
+      "id": "head-neck:sternocleidomastoid-tendon|participates_in|head-neck:head-nod",
+      "regionId": "head-neck",
+      "source": "head-neck:sternocleidomastoid-tendon",
+      "type": "participates_in",
+      "target": "head-neck:head-nod",
+      "assertionId": "assertion:head-neck:sternocleidomastoid-tendon:participates_in:head-neck:head-nod:relationship"
+    },
+    {
+      "id": "head-neck:sternocleidomastoid-tendon|participates_in|head-neck:head-turn",
+      "regionId": "head-neck",
+      "source": "head-neck:sternocleidomastoid-tendon",
+      "type": "participates_in",
+      "target": "head-neck:head-turn",
+      "assertionId": "assertion:head-neck:sternocleidomastoid-tendon:participates_in:head-neck:head-turn:relationship"
+    },
+    {
+      "id": "head-neck:head-nod|participates_in|head-neck:balance-head",
+      "regionId": "head-neck",
+      "source": "head-neck:head-nod",
+      "type": "participates_in",
+      "target": "head-neck:balance-head",
+      "assertionId": "assertion:head-neck:head-nod:participates_in:head-neck:balance-head:relationship"
+    },
+    {
+      "id": "head-neck:head-turn|participates_in|head-neck:balance-head",
+      "regionId": "head-neck",
+      "source": "head-neck:head-turn",
+      "type": "participates_in",
+      "target": "head-neck:balance-head",
+      "assertionId": "assertion:head-neck:head-turn:participates_in:head-neck:balance-head:relationship"
+    },
+    {
+      "id": "head-neck:comfortable-neck-motion|participates_in|head-neck:balance-head",
+      "regionId": "head-neck",
+      "source": "head-neck:comfortable-neck-motion",
+      "type": "participates_in",
+      "target": "head-neck:balance-head",
+      "assertionId": "assertion:head-neck:comfortable-neck-motion:participates_in:head-neck:balance-head:relationship"
+    },
+    {
+      "id": "head-neck:neck-strain|associated_with|head-neck:head-nod",
+      "regionId": "head-neck",
+      "source": "head-neck:neck-strain",
+      "type": "associated_with",
+      "target": "head-neck:head-nod",
+      "assertionId": "assertion:head-neck:neck-strain:associated_with:head-neck:head-nod:relationship"
+    },
+    {
+      "id": "head-neck:neck-strain|associated_with|head-neck:head-turn",
+      "regionId": "head-neck",
+      "source": "head-neck:neck-strain",
+      "type": "associated_with",
+      "target": "head-neck:head-turn",
+      "assertionId": "assertion:head-neck:neck-strain:associated_with:head-neck:head-turn:relationship"
+    },
+    {
+      "id": "head-neck:neck-strain|rehabilitated_by|head-neck:comfortable-neck-motion",
+      "regionId": "head-neck",
+      "source": "head-neck:neck-strain",
+      "type": "rehabilitated_by",
+      "target": "head-neck:comfortable-neck-motion",
+      "assertionId": "assertion:head-neck:neck-strain:rehabilitated_by:head-neck:comfortable-neck-motion:relationship"
+    },
+    {
+      "id": "shoulder:scapula|articulates_with|shoulder:humerus",
+      "regionId": "shoulder",
+      "source": "shoulder:scapula",
+      "type": "articulates_with",
+      "target": "shoulder:humerus",
+      "assertionId": "assertion:shoulder:scapula:articulates_with:shoulder:humerus:relationship"
+    },
+    {
+      "id": "shoulder:coracohumeral-ligament|stabilizes|shoulder:glenohumeral-joint",
+      "regionId": "shoulder",
+      "source": "shoulder:coracohumeral-ligament",
+      "type": "stabilizes",
+      "target": "shoulder:glenohumeral-joint",
+      "assertionId": "assertion:shoulder:coracohumeral-ligament:stabilizes:shoulder:glenohumeral-joint:relationship"
+    },
+    {
+      "id": "shoulder:deltoid|originates_from|shoulder:scapula",
+      "regionId": "shoulder",
+      "source": "shoulder:deltoid",
+      "type": "originates_from",
+      "target": "shoulder:scapula",
+      "assertionId": "assertion:shoulder:deltoid:originates_from:shoulder:scapula:relationship"
+    },
+    {
+      "id": "shoulder:rotator-cuff-tendons|inserts_into|shoulder:humerus",
+      "regionId": "shoulder",
+      "source": "shoulder:rotator-cuff-tendons",
+      "type": "inserts_into",
+      "target": "shoulder:humerus",
+      "assertionId": "assertion:shoulder:rotator-cuff-tendons:inserts_into:shoulder:humerus:relationship"
+    },
+    {
+      "id": "shoulder:deltoid|crosses|shoulder:glenohumeral-joint",
+      "regionId": "shoulder",
+      "source": "shoulder:deltoid",
+      "type": "crosses",
+      "target": "shoulder:glenohumeral-joint",
+      "assertionId": "assertion:shoulder:deltoid:crosses:shoulder:glenohumeral-joint:relationship"
+    },
+    {
+      "id": "shoulder:rotator-cuff-tendons|crosses|shoulder:glenohumeral-joint",
+      "regionId": "shoulder",
+      "source": "shoulder:rotator-cuff-tendons",
+      "type": "crosses",
+      "target": "shoulder:glenohumeral-joint",
+      "assertionId": "assertion:shoulder:rotator-cuff-tendons:crosses:shoulder:glenohumeral-joint:relationship"
+    },
+    {
+      "id": "shoulder:scapula|participates_in|shoulder:arm-elevation",
+      "regionId": "shoulder",
+      "source": "shoulder:scapula",
+      "type": "participates_in",
+      "target": "shoulder:arm-elevation",
+      "assertionId": "assertion:shoulder:scapula:participates_in:shoulder:arm-elevation:relationship"
+    },
+    {
+      "id": "shoulder:scapula|participates_in|shoulder:external-rotation",
+      "regionId": "shoulder",
+      "source": "shoulder:scapula",
+      "type": "participates_in",
+      "target": "shoulder:external-rotation",
+      "assertionId": "assertion:shoulder:scapula:participates_in:shoulder:external-rotation:relationship"
+    },
+    {
+      "id": "shoulder:humerus|participates_in|shoulder:arm-elevation",
+      "regionId": "shoulder",
+      "source": "shoulder:humerus",
+      "type": "participates_in",
+      "target": "shoulder:arm-elevation",
+      "assertionId": "assertion:shoulder:humerus:participates_in:shoulder:arm-elevation:relationship"
+    },
+    {
+      "id": "shoulder:humerus|participates_in|shoulder:external-rotation",
+      "regionId": "shoulder",
+      "source": "shoulder:humerus",
+      "type": "participates_in",
+      "target": "shoulder:external-rotation",
+      "assertionId": "assertion:shoulder:humerus:participates_in:shoulder:external-rotation:relationship"
+    },
+    {
+      "id": "shoulder:glenohumeral-joint|participates_in|shoulder:arm-elevation",
+      "regionId": "shoulder",
+      "source": "shoulder:glenohumeral-joint",
+      "type": "participates_in",
+      "target": "shoulder:arm-elevation",
+      "assertionId": "assertion:shoulder:glenohumeral-joint:participates_in:shoulder:arm-elevation:relationship"
+    },
+    {
+      "id": "shoulder:glenohumeral-joint|participates_in|shoulder:external-rotation",
+      "regionId": "shoulder",
+      "source": "shoulder:glenohumeral-joint",
+      "type": "participates_in",
+      "target": "shoulder:external-rotation",
+      "assertionId": "assertion:shoulder:glenohumeral-joint:participates_in:shoulder:external-rotation:relationship"
+    },
+    {
+      "id": "shoulder:coracohumeral-ligament|participates_in|shoulder:arm-elevation",
+      "regionId": "shoulder",
+      "source": "shoulder:coracohumeral-ligament",
+      "type": "participates_in",
+      "target": "shoulder:arm-elevation",
+      "assertionId": "assertion:shoulder:coracohumeral-ligament:participates_in:shoulder:arm-elevation:relationship"
+    },
+    {
+      "id": "shoulder:coracohumeral-ligament|participates_in|shoulder:external-rotation",
+      "regionId": "shoulder",
+      "source": "shoulder:coracohumeral-ligament",
+      "type": "participates_in",
+      "target": "shoulder:external-rotation",
+      "assertionId": "assertion:shoulder:coracohumeral-ligament:participates_in:shoulder:external-rotation:relationship"
+    },
+    {
+      "id": "shoulder:deltoid|participates_in|shoulder:arm-elevation",
+      "regionId": "shoulder",
+      "source": "shoulder:deltoid",
+      "type": "participates_in",
+      "target": "shoulder:arm-elevation",
+      "assertionId": "assertion:shoulder:deltoid:participates_in:shoulder:arm-elevation:relationship"
+    },
+    {
+      "id": "shoulder:deltoid|participates_in|shoulder:external-rotation",
+      "regionId": "shoulder",
+      "source": "shoulder:deltoid",
+      "type": "participates_in",
+      "target": "shoulder:external-rotation",
+      "assertionId": "assertion:shoulder:deltoid:participates_in:shoulder:external-rotation:relationship"
+    },
+    {
+      "id": "shoulder:rotator-cuff-tendons|participates_in|shoulder:arm-elevation",
+      "regionId": "shoulder",
+      "source": "shoulder:rotator-cuff-tendons",
+      "type": "participates_in",
+      "target": "shoulder:arm-elevation",
+      "assertionId": "assertion:shoulder:rotator-cuff-tendons:participates_in:shoulder:arm-elevation:relationship"
+    },
+    {
+      "id": "shoulder:rotator-cuff-tendons|participates_in|shoulder:external-rotation",
+      "regionId": "shoulder",
+      "source": "shoulder:rotator-cuff-tendons",
+      "type": "participates_in",
+      "target": "shoulder:external-rotation",
+      "assertionId": "assertion:shoulder:rotator-cuff-tendons:participates_in:shoulder:external-rotation:relationship"
+    },
+    {
+      "id": "shoulder:arm-elevation|participates_in|shoulder:position-hand",
+      "regionId": "shoulder",
+      "source": "shoulder:arm-elevation",
+      "type": "participates_in",
+      "target": "shoulder:position-hand",
+      "assertionId": "assertion:shoulder:arm-elevation:participates_in:shoulder:position-hand:relationship"
+    },
+    {
+      "id": "shoulder:external-rotation|participates_in|shoulder:position-hand",
+      "regionId": "shoulder",
+      "source": "shoulder:external-rotation",
+      "type": "participates_in",
+      "target": "shoulder:position-hand",
+      "assertionId": "assertion:shoulder:external-rotation:participates_in:shoulder:position-hand:relationship"
+    },
+    {
+      "id": "shoulder:supported-arm-motion|participates_in|shoulder:position-hand",
+      "regionId": "shoulder",
+      "source": "shoulder:supported-arm-motion",
+      "type": "participates_in",
+      "target": "shoulder:position-hand",
+      "assertionId": "assertion:shoulder:supported-arm-motion:participates_in:shoulder:position-hand:relationship"
+    },
+    {
+      "id": "shoulder:rotator-cuff-overload|associated_with|shoulder:arm-elevation",
+      "regionId": "shoulder",
+      "source": "shoulder:rotator-cuff-overload",
+      "type": "associated_with",
+      "target": "shoulder:arm-elevation",
+      "assertionId": "assertion:shoulder:rotator-cuff-overload:associated_with:shoulder:arm-elevation:relationship"
+    },
+    {
+      "id": "shoulder:rotator-cuff-overload|associated_with|shoulder:external-rotation",
+      "regionId": "shoulder",
+      "source": "shoulder:rotator-cuff-overload",
+      "type": "associated_with",
+      "target": "shoulder:external-rotation",
+      "assertionId": "assertion:shoulder:rotator-cuff-overload:associated_with:shoulder:external-rotation:relationship"
+    },
+    {
+      "id": "shoulder:rotator-cuff-overload|rehabilitated_by|shoulder:supported-arm-motion",
+      "regionId": "shoulder",
+      "source": "shoulder:rotator-cuff-overload",
+      "type": "rehabilitated_by",
+      "target": "shoulder:supported-arm-motion",
+      "assertionId": "assertion:shoulder:rotator-cuff-overload:rehabilitated_by:shoulder:supported-arm-motion:relationship"
+    },
+    {
+      "id": "elbow-forearm:humerus|articulates_with|elbow-forearm:ulna",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:humerus",
+      "type": "articulates_with",
+      "target": "elbow-forearm:ulna",
+      "assertionId": "assertion:elbow-forearm:humerus:articulates_with:elbow-forearm:ulna:relationship"
+    },
+    {
+      "id": "elbow-forearm:ulnar-collateral-ligament|stabilizes|elbow-forearm:humeroulnar-joint",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:ulnar-collateral-ligament",
+      "type": "stabilizes",
+      "target": "elbow-forearm:humeroulnar-joint",
+      "assertionId": "assertion:elbow-forearm:ulnar-collateral-ligament:stabilizes:elbow-forearm:humeroulnar-joint:relationship"
+    },
+    {
+      "id": "elbow-forearm:biceps-brachii|crosses|elbow-forearm:humeroulnar-joint",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:biceps-brachii",
+      "type": "crosses",
+      "target": "elbow-forearm:humeroulnar-joint",
+      "assertionId": "assertion:elbow-forearm:biceps-brachii:crosses:elbow-forearm:humeroulnar-joint:relationship"
+    },
+    {
+      "id": "elbow-forearm:distal-biceps-tendon|crosses|elbow-forearm:humeroulnar-joint",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:distal-biceps-tendon",
+      "type": "crosses",
+      "target": "elbow-forearm:humeroulnar-joint",
+      "assertionId": "assertion:elbow-forearm:distal-biceps-tendon:crosses:elbow-forearm:humeroulnar-joint:relationship"
+    },
+    {
+      "id": "elbow-forearm:humerus|participates_in|elbow-forearm:elbow-flexion",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:humerus",
+      "type": "participates_in",
+      "target": "elbow-forearm:elbow-flexion",
+      "assertionId": "assertion:elbow-forearm:humerus:participates_in:elbow-forearm:elbow-flexion:relationship"
+    },
+    {
+      "id": "elbow-forearm:humerus|participates_in|elbow-forearm:forearm-rotation",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:humerus",
+      "type": "participates_in",
+      "target": "elbow-forearm:forearm-rotation",
+      "assertionId": "assertion:elbow-forearm:humerus:participates_in:elbow-forearm:forearm-rotation:relationship"
+    },
+    {
+      "id": "elbow-forearm:ulna|participates_in|elbow-forearm:elbow-flexion",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:ulna",
+      "type": "participates_in",
+      "target": "elbow-forearm:elbow-flexion",
+      "assertionId": "assertion:elbow-forearm:ulna:participates_in:elbow-forearm:elbow-flexion:relationship"
+    },
+    {
+      "id": "elbow-forearm:ulna|participates_in|elbow-forearm:forearm-rotation",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:ulna",
+      "type": "participates_in",
+      "target": "elbow-forearm:forearm-rotation",
+      "assertionId": "assertion:elbow-forearm:ulna:participates_in:elbow-forearm:forearm-rotation:relationship"
+    },
+    {
+      "id": "elbow-forearm:humeroulnar-joint|participates_in|elbow-forearm:elbow-flexion",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:humeroulnar-joint",
+      "type": "participates_in",
+      "target": "elbow-forearm:elbow-flexion",
+      "assertionId": "assertion:elbow-forearm:humeroulnar-joint:participates_in:elbow-forearm:elbow-flexion:relationship"
+    },
+    {
+      "id": "elbow-forearm:humeroulnar-joint|participates_in|elbow-forearm:forearm-rotation",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:humeroulnar-joint",
+      "type": "participates_in",
+      "target": "elbow-forearm:forearm-rotation",
+      "assertionId": "assertion:elbow-forearm:humeroulnar-joint:participates_in:elbow-forearm:forearm-rotation:relationship"
+    },
+    {
+      "id": "elbow-forearm:ulnar-collateral-ligament|participates_in|elbow-forearm:elbow-flexion",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:ulnar-collateral-ligament",
+      "type": "participates_in",
+      "target": "elbow-forearm:elbow-flexion",
+      "assertionId": "assertion:elbow-forearm:ulnar-collateral-ligament:participates_in:elbow-forearm:elbow-flexion:relationship"
+    },
+    {
+      "id": "elbow-forearm:ulnar-collateral-ligament|participates_in|elbow-forearm:forearm-rotation",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:ulnar-collateral-ligament",
+      "type": "participates_in",
+      "target": "elbow-forearm:forearm-rotation",
+      "assertionId": "assertion:elbow-forearm:ulnar-collateral-ligament:participates_in:elbow-forearm:forearm-rotation:relationship"
+    },
+    {
+      "id": "elbow-forearm:biceps-brachii|participates_in|elbow-forearm:elbow-flexion",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:biceps-brachii",
+      "type": "participates_in",
+      "target": "elbow-forearm:elbow-flexion",
+      "assertionId": "assertion:elbow-forearm:biceps-brachii:participates_in:elbow-forearm:elbow-flexion:relationship"
+    },
+    {
+      "id": "elbow-forearm:biceps-brachii|participates_in|elbow-forearm:forearm-rotation",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:biceps-brachii",
+      "type": "participates_in",
+      "target": "elbow-forearm:forearm-rotation",
+      "assertionId": "assertion:elbow-forearm:biceps-brachii:participates_in:elbow-forearm:forearm-rotation:relationship"
+    },
+    {
+      "id": "elbow-forearm:distal-biceps-tendon|participates_in|elbow-forearm:elbow-flexion",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:distal-biceps-tendon",
+      "type": "participates_in",
+      "target": "elbow-forearm:elbow-flexion",
+      "assertionId": "assertion:elbow-forearm:distal-biceps-tendon:participates_in:elbow-forearm:elbow-flexion:relationship"
+    },
+    {
+      "id": "elbow-forearm:distal-biceps-tendon|participates_in|elbow-forearm:forearm-rotation",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:distal-biceps-tendon",
+      "type": "participates_in",
+      "target": "elbow-forearm:forearm-rotation",
+      "assertionId": "assertion:elbow-forearm:distal-biceps-tendon:participates_in:elbow-forearm:forearm-rotation:relationship"
+    },
+    {
+      "id": "elbow-forearm:elbow-flexion|participates_in|elbow-forearm:place-hand",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:elbow-flexion",
+      "type": "participates_in",
+      "target": "elbow-forearm:place-hand",
+      "assertionId": "assertion:elbow-forearm:elbow-flexion:participates_in:elbow-forearm:place-hand:relationship"
+    },
+    {
+      "id": "elbow-forearm:forearm-rotation|participates_in|elbow-forearm:place-hand",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:forearm-rotation",
+      "type": "participates_in",
+      "target": "elbow-forearm:place-hand",
+      "assertionId": "assertion:elbow-forearm:forearm-rotation:participates_in:elbow-forearm:place-hand:relationship"
+    },
+    {
+      "id": "elbow-forearm:easy-elbow-motion|participates_in|elbow-forearm:place-hand",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:easy-elbow-motion",
+      "type": "participates_in",
+      "target": "elbow-forearm:place-hand",
+      "assertionId": "assertion:elbow-forearm:easy-elbow-motion:participates_in:elbow-forearm:place-hand:relationship"
+    },
+    {
+      "id": "elbow-forearm:distal-biceps-irritation|associated_with|elbow-forearm:elbow-flexion",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:distal-biceps-irritation",
+      "type": "associated_with",
+      "target": "elbow-forearm:elbow-flexion",
+      "assertionId": "assertion:elbow-forearm:distal-biceps-irritation:associated_with:elbow-forearm:elbow-flexion:relationship"
+    },
+    {
+      "id": "elbow-forearm:distal-biceps-irritation|associated_with|elbow-forearm:forearm-rotation",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:distal-biceps-irritation",
+      "type": "associated_with",
+      "target": "elbow-forearm:forearm-rotation",
+      "assertionId": "assertion:elbow-forearm:distal-biceps-irritation:associated_with:elbow-forearm:forearm-rotation:relationship"
+    },
+    {
+      "id": "elbow-forearm:distal-biceps-irritation|rehabilitated_by|elbow-forearm:easy-elbow-motion",
+      "regionId": "elbow-forearm",
+      "source": "elbow-forearm:distal-biceps-irritation",
+      "type": "rehabilitated_by",
+      "target": "elbow-forearm:easy-elbow-motion",
+      "assertionId": "assertion:elbow-forearm:distal-biceps-irritation:rehabilitated_by:elbow-forearm:easy-elbow-motion:relationship"
+    },
+    {
+      "id": "wrist-hand:radius|articulates_with|wrist-hand:scaphoid",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:radius",
+      "type": "articulates_with",
+      "target": "wrist-hand:scaphoid",
+      "assertionId": "assertion:wrist-hand:radius:articulates_with:wrist-hand:scaphoid:relationship"
+    },
+    {
+      "id": "wrist-hand:scapholunate-ligament|stabilizes|wrist-hand:radiocarpal-joint",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:scapholunate-ligament",
+      "type": "stabilizes",
+      "target": "wrist-hand:radiocarpal-joint",
+      "assertionId": "assertion:wrist-hand:scapholunate-ligament:stabilizes:wrist-hand:radiocarpal-joint:relationship"
+    },
+    {
+      "id": "wrist-hand:finger-flexors|crosses|wrist-hand:radiocarpal-joint",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:finger-flexors",
+      "type": "crosses",
+      "target": "wrist-hand:radiocarpal-joint",
+      "assertionId": "assertion:wrist-hand:finger-flexors:crosses:wrist-hand:radiocarpal-joint:relationship"
+    },
+    {
+      "id": "wrist-hand:flexor-tendons|crosses|wrist-hand:radiocarpal-joint",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:flexor-tendons",
+      "type": "crosses",
+      "target": "wrist-hand:radiocarpal-joint",
+      "assertionId": "assertion:wrist-hand:flexor-tendons:crosses:wrist-hand:radiocarpal-joint:relationship"
+    },
+    {
+      "id": "wrist-hand:radius|participates_in|wrist-hand:power-grip",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:radius",
+      "type": "participates_in",
+      "target": "wrist-hand:power-grip",
+      "assertionId": "assertion:wrist-hand:radius:participates_in:wrist-hand:power-grip:relationship"
+    },
+    {
+      "id": "wrist-hand:radius|participates_in|wrist-hand:wrist-extension",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:radius",
+      "type": "participates_in",
+      "target": "wrist-hand:wrist-extension",
+      "assertionId": "assertion:wrist-hand:radius:participates_in:wrist-hand:wrist-extension:relationship"
+    },
+    {
+      "id": "wrist-hand:scaphoid|participates_in|wrist-hand:power-grip",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:scaphoid",
+      "type": "participates_in",
+      "target": "wrist-hand:power-grip",
+      "assertionId": "assertion:wrist-hand:scaphoid:participates_in:wrist-hand:power-grip:relationship"
+    },
+    {
+      "id": "wrist-hand:scaphoid|participates_in|wrist-hand:wrist-extension",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:scaphoid",
+      "type": "participates_in",
+      "target": "wrist-hand:wrist-extension",
+      "assertionId": "assertion:wrist-hand:scaphoid:participates_in:wrist-hand:wrist-extension:relationship"
+    },
+    {
+      "id": "wrist-hand:radiocarpal-joint|participates_in|wrist-hand:power-grip",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:radiocarpal-joint",
+      "type": "participates_in",
+      "target": "wrist-hand:power-grip",
+      "assertionId": "assertion:wrist-hand:radiocarpal-joint:participates_in:wrist-hand:power-grip:relationship"
+    },
+    {
+      "id": "wrist-hand:radiocarpal-joint|participates_in|wrist-hand:wrist-extension",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:radiocarpal-joint",
+      "type": "participates_in",
+      "target": "wrist-hand:wrist-extension",
+      "assertionId": "assertion:wrist-hand:radiocarpal-joint:participates_in:wrist-hand:wrist-extension:relationship"
+    },
+    {
+      "id": "wrist-hand:scapholunate-ligament|participates_in|wrist-hand:power-grip",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:scapholunate-ligament",
+      "type": "participates_in",
+      "target": "wrist-hand:power-grip",
+      "assertionId": "assertion:wrist-hand:scapholunate-ligament:participates_in:wrist-hand:power-grip:relationship"
+    },
+    {
+      "id": "wrist-hand:scapholunate-ligament|participates_in|wrist-hand:wrist-extension",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:scapholunate-ligament",
+      "type": "participates_in",
+      "target": "wrist-hand:wrist-extension",
+      "assertionId": "assertion:wrist-hand:scapholunate-ligament:participates_in:wrist-hand:wrist-extension:relationship"
+    },
+    {
+      "id": "wrist-hand:finger-flexors|participates_in|wrist-hand:power-grip",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:finger-flexors",
+      "type": "participates_in",
+      "target": "wrist-hand:power-grip",
+      "assertionId": "assertion:wrist-hand:finger-flexors:participates_in:wrist-hand:power-grip:relationship"
+    },
+    {
+      "id": "wrist-hand:finger-flexors|participates_in|wrist-hand:wrist-extension",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:finger-flexors",
+      "type": "participates_in",
+      "target": "wrist-hand:wrist-extension",
+      "assertionId": "assertion:wrist-hand:finger-flexors:participates_in:wrist-hand:wrist-extension:relationship"
+    },
+    {
+      "id": "wrist-hand:flexor-tendons|participates_in|wrist-hand:power-grip",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:flexor-tendons",
+      "type": "participates_in",
+      "target": "wrist-hand:power-grip",
+      "assertionId": "assertion:wrist-hand:flexor-tendons:participates_in:wrist-hand:power-grip:relationship"
+    },
+    {
+      "id": "wrist-hand:flexor-tendons|participates_in|wrist-hand:wrist-extension",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:flexor-tendons",
+      "type": "participates_in",
+      "target": "wrist-hand:wrist-extension",
+      "assertionId": "assertion:wrist-hand:flexor-tendons:participates_in:wrist-hand:wrist-extension:relationship"
+    },
+    {
+      "id": "wrist-hand:power-grip|participates_in|wrist-hand:adaptable-grip",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:power-grip",
+      "type": "participates_in",
+      "target": "wrist-hand:adaptable-grip",
+      "assertionId": "assertion:wrist-hand:power-grip:participates_in:wrist-hand:adaptable-grip:relationship"
+    },
+    {
+      "id": "wrist-hand:wrist-extension|participates_in|wrist-hand:adaptable-grip",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:wrist-extension",
+      "type": "participates_in",
+      "target": "wrist-hand:adaptable-grip",
+      "assertionId": "assertion:wrist-hand:wrist-extension:participates_in:wrist-hand:adaptable-grip:relationship"
+    },
+    {
+      "id": "wrist-hand:light-hand-use|participates_in|wrist-hand:adaptable-grip",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:light-hand-use",
+      "type": "participates_in",
+      "target": "wrist-hand:adaptable-grip",
+      "assertionId": "assertion:wrist-hand:light-hand-use:participates_in:wrist-hand:adaptable-grip:relationship"
+    },
+    {
+      "id": "wrist-hand:wrist-sprain|associated_with|wrist-hand:power-grip",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:wrist-sprain",
+      "type": "associated_with",
+      "target": "wrist-hand:power-grip",
+      "assertionId": "assertion:wrist-hand:wrist-sprain:associated_with:wrist-hand:power-grip:relationship"
+    },
+    {
+      "id": "wrist-hand:wrist-sprain|associated_with|wrist-hand:wrist-extension",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:wrist-sprain",
+      "type": "associated_with",
+      "target": "wrist-hand:wrist-extension",
+      "assertionId": "assertion:wrist-hand:wrist-sprain:associated_with:wrist-hand:wrist-extension:relationship"
+    },
+    {
+      "id": "wrist-hand:wrist-sprain|rehabilitated_by|wrist-hand:light-hand-use",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:wrist-sprain",
+      "type": "rehabilitated_by",
+      "target": "wrist-hand:light-hand-use",
+      "assertionId": "assertion:wrist-hand:wrist-sprain:rehabilitated_by:wrist-hand:light-hand-use:relationship"
+    },
+    {
+      "id": "spine-trunk:lumbar-vertebra|articulates_with|spine-trunk:sacrum",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:lumbar-vertebra",
+      "type": "articulates_with",
+      "target": "spine-trunk:sacrum",
+      "assertionId": "assertion:spine-trunk:lumbar-vertebra:articulates_with:spine-trunk:sacrum:relationship"
+    },
+    {
+      "id": "spine-trunk:anterior-longitudinal-ligament|stabilizes|spine-trunk:lumbar-facet-joint",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:anterior-longitudinal-ligament",
+      "type": "stabilizes",
+      "target": "spine-trunk:lumbar-facet-joint",
+      "assertionId": "assertion:spine-trunk:anterior-longitudinal-ligament:stabilizes:spine-trunk:lumbar-facet-joint:relationship"
+    },
+    {
+      "id": "spine-trunk:multifidus|originates_from|spine-trunk:sacrum",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:multifidus",
+      "type": "originates_from",
+      "target": "spine-trunk:sacrum",
+      "assertionId": "assertion:spine-trunk:multifidus:originates_from:spine-trunk:sacrum:relationship"
+    },
+    {
+      "id": "spine-trunk:multifidus|crosses|spine-trunk:lumbar-facet-joint",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:multifidus",
+      "type": "crosses",
+      "target": "spine-trunk:lumbar-facet-joint",
+      "assertionId": "assertion:spine-trunk:multifidus:crosses:spine-trunk:lumbar-facet-joint:relationship"
+    },
+    {
+      "id": "spine-trunk:erector-spinae-tendon|crosses|spine-trunk:lumbar-facet-joint",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:erector-spinae-tendon",
+      "type": "crosses",
+      "target": "spine-trunk:lumbar-facet-joint",
+      "assertionId": "assertion:spine-trunk:erector-spinae-tendon:crosses:spine-trunk:lumbar-facet-joint:relationship"
+    },
+    {
+      "id": "spine-trunk:lumbar-vertebra|participates_in|spine-trunk:trunk-bend",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:lumbar-vertebra",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-bend",
+      "assertionId": "assertion:spine-trunk:lumbar-vertebra:participates_in:spine-trunk:trunk-bend:relationship"
+    },
+    {
+      "id": "spine-trunk:lumbar-vertebra|participates_in|spine-trunk:trunk-rotation",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:lumbar-vertebra",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-rotation",
+      "assertionId": "assertion:spine-trunk:lumbar-vertebra:participates_in:spine-trunk:trunk-rotation:relationship"
+    },
+    {
+      "id": "spine-trunk:sacrum|participates_in|spine-trunk:trunk-bend",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:sacrum",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-bend",
+      "assertionId": "assertion:spine-trunk:sacrum:participates_in:spine-trunk:trunk-bend:relationship"
+    },
+    {
+      "id": "spine-trunk:sacrum|participates_in|spine-trunk:trunk-rotation",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:sacrum",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-rotation",
+      "assertionId": "assertion:spine-trunk:sacrum:participates_in:spine-trunk:trunk-rotation:relationship"
+    },
+    {
+      "id": "spine-trunk:lumbar-facet-joint|participates_in|spine-trunk:trunk-bend",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:lumbar-facet-joint",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-bend",
+      "assertionId": "assertion:spine-trunk:lumbar-facet-joint:participates_in:spine-trunk:trunk-bend:relationship"
+    },
+    {
+      "id": "spine-trunk:lumbar-facet-joint|participates_in|spine-trunk:trunk-rotation",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:lumbar-facet-joint",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-rotation",
+      "assertionId": "assertion:spine-trunk:lumbar-facet-joint:participates_in:spine-trunk:trunk-rotation:relationship"
+    },
+    {
+      "id": "spine-trunk:anterior-longitudinal-ligament|participates_in|spine-trunk:trunk-bend",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:anterior-longitudinal-ligament",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-bend",
+      "assertionId": "assertion:spine-trunk:anterior-longitudinal-ligament:participates_in:spine-trunk:trunk-bend:relationship"
+    },
+    {
+      "id": "spine-trunk:anterior-longitudinal-ligament|participates_in|spine-trunk:trunk-rotation",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:anterior-longitudinal-ligament",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-rotation",
+      "assertionId": "assertion:spine-trunk:anterior-longitudinal-ligament:participates_in:spine-trunk:trunk-rotation:relationship"
+    },
+    {
+      "id": "spine-trunk:multifidus|participates_in|spine-trunk:trunk-bend",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:multifidus",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-bend",
+      "assertionId": "assertion:spine-trunk:multifidus:participates_in:spine-trunk:trunk-bend:relationship"
+    },
+    {
+      "id": "spine-trunk:multifidus|participates_in|spine-trunk:trunk-rotation",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:multifidus",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-rotation",
+      "assertionId": "assertion:spine-trunk:multifidus:participates_in:spine-trunk:trunk-rotation:relationship"
+    },
+    {
+      "id": "spine-trunk:erector-spinae-tendon|participates_in|spine-trunk:trunk-bend",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:erector-spinae-tendon",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-bend",
+      "assertionId": "assertion:spine-trunk:erector-spinae-tendon:participates_in:spine-trunk:trunk-bend:relationship"
+    },
+    {
+      "id": "spine-trunk:erector-spinae-tendon|participates_in|spine-trunk:trunk-rotation",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:erector-spinae-tendon",
+      "type": "participates_in",
+      "target": "spine-trunk:trunk-rotation",
+      "assertionId": "assertion:spine-trunk:erector-spinae-tendon:participates_in:spine-trunk:trunk-rotation:relationship"
+    },
+    {
+      "id": "spine-trunk:trunk-bend|participates_in|spine-trunk:transfer-trunk-load",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:trunk-bend",
+      "type": "participates_in",
+      "target": "spine-trunk:transfer-trunk-load",
+      "assertionId": "assertion:spine-trunk:trunk-bend:participates_in:spine-trunk:transfer-trunk-load:relationship"
+    },
+    {
+      "id": "spine-trunk:trunk-rotation|participates_in|spine-trunk:transfer-trunk-load",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:trunk-rotation",
+      "type": "participates_in",
+      "target": "spine-trunk:transfer-trunk-load",
+      "assertionId": "assertion:spine-trunk:trunk-rotation:participates_in:spine-trunk:transfer-trunk-load:relationship"
+    },
+    {
+      "id": "spine-trunk:varied-comfortable-motion|participates_in|spine-trunk:transfer-trunk-load",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:varied-comfortable-motion",
+      "type": "participates_in",
+      "target": "spine-trunk:transfer-trunk-load",
+      "assertionId": "assertion:spine-trunk:varied-comfortable-motion:participates_in:spine-trunk:transfer-trunk-load:relationship"
+    },
+    {
+      "id": "spine-trunk:low-back-strain|associated_with|spine-trunk:trunk-bend",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:low-back-strain",
+      "type": "associated_with",
+      "target": "spine-trunk:trunk-bend",
+      "assertionId": "assertion:spine-trunk:low-back-strain:associated_with:spine-trunk:trunk-bend:relationship"
+    },
+    {
+      "id": "spine-trunk:low-back-strain|associated_with|spine-trunk:trunk-rotation",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:low-back-strain",
+      "type": "associated_with",
+      "target": "spine-trunk:trunk-rotation",
+      "assertionId": "assertion:spine-trunk:low-back-strain:associated_with:spine-trunk:trunk-rotation:relationship"
+    },
+    {
+      "id": "spine-trunk:low-back-strain|rehabilitated_by|spine-trunk:varied-comfortable-motion",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:low-back-strain",
+      "type": "rehabilitated_by",
+      "target": "spine-trunk:varied-comfortable-motion",
+      "assertionId": "assertion:spine-trunk:low-back-strain:rehabilitated_by:spine-trunk:varied-comfortable-motion:relationship"
+    },
+    {
+      "id": "hip-pelvis:pelvis|articulates_with|hip-pelvis:femur",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:pelvis",
+      "type": "articulates_with",
+      "target": "hip-pelvis:femur",
+      "assertionId": "assertion:hip-pelvis:pelvis:articulates_with:hip-pelvis:femur:relationship"
+    },
+    {
+      "id": "hip-pelvis:iliofemoral-ligament|stabilizes|hip-pelvis:hip-joint",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:iliofemoral-ligament",
+      "type": "stabilizes",
+      "target": "hip-pelvis:hip-joint",
+      "assertionId": "assertion:hip-pelvis:iliofemoral-ligament:stabilizes:hip-pelvis:hip-joint:relationship"
+    },
+    {
+      "id": "hip-pelvis:gluteus-medius|originates_from|hip-pelvis:pelvis",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:gluteus-medius",
+      "type": "originates_from",
+      "target": "hip-pelvis:pelvis",
+      "assertionId": "assertion:hip-pelvis:gluteus-medius:originates_from:hip-pelvis:pelvis:relationship"
+    },
+    {
+      "id": "hip-pelvis:gluteal-tendon|inserts_into|hip-pelvis:femur",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:gluteal-tendon",
+      "type": "inserts_into",
+      "target": "hip-pelvis:femur",
+      "assertionId": "assertion:hip-pelvis:gluteal-tendon:inserts_into:hip-pelvis:femur:relationship"
+    },
+    {
+      "id": "hip-pelvis:gluteus-medius|crosses|hip-pelvis:hip-joint",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:gluteus-medius",
+      "type": "crosses",
+      "target": "hip-pelvis:hip-joint",
+      "assertionId": "assertion:hip-pelvis:gluteus-medius:crosses:hip-pelvis:hip-joint:relationship"
+    },
+    {
+      "id": "hip-pelvis:gluteal-tendon|crosses|hip-pelvis:hip-joint",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:gluteal-tendon",
+      "type": "crosses",
+      "target": "hip-pelvis:hip-joint",
+      "assertionId": "assertion:hip-pelvis:gluteal-tendon:crosses:hip-pelvis:hip-joint:relationship"
+    },
+    {
+      "id": "hip-pelvis:pelvis|participates_in|hip-pelvis:single-leg-stance",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:pelvis",
+      "type": "participates_in",
+      "target": "hip-pelvis:single-leg-stance",
+      "assertionId": "assertion:hip-pelvis:pelvis:participates_in:hip-pelvis:single-leg-stance:relationship"
+    },
+    {
+      "id": "hip-pelvis:pelvis|participates_in|hip-pelvis:hip-extension",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:pelvis",
+      "type": "participates_in",
+      "target": "hip-pelvis:hip-extension",
+      "assertionId": "assertion:hip-pelvis:pelvis:participates_in:hip-pelvis:hip-extension:relationship"
+    },
+    {
+      "id": "hip-pelvis:femur|participates_in|hip-pelvis:single-leg-stance",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:femur",
+      "type": "participates_in",
+      "target": "hip-pelvis:single-leg-stance",
+      "assertionId": "assertion:hip-pelvis:femur:participates_in:hip-pelvis:single-leg-stance:relationship"
+    },
+    {
+      "id": "hip-pelvis:femur|participates_in|hip-pelvis:hip-extension",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:femur",
+      "type": "participates_in",
+      "target": "hip-pelvis:hip-extension",
+      "assertionId": "assertion:hip-pelvis:femur:participates_in:hip-pelvis:hip-extension:relationship"
+    },
+    {
+      "id": "hip-pelvis:hip-joint|participates_in|hip-pelvis:single-leg-stance",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:hip-joint",
+      "type": "participates_in",
+      "target": "hip-pelvis:single-leg-stance",
+      "assertionId": "assertion:hip-pelvis:hip-joint:participates_in:hip-pelvis:single-leg-stance:relationship"
+    },
+    {
+      "id": "hip-pelvis:hip-joint|participates_in|hip-pelvis:hip-extension",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:hip-joint",
+      "type": "participates_in",
+      "target": "hip-pelvis:hip-extension",
+      "assertionId": "assertion:hip-pelvis:hip-joint:participates_in:hip-pelvis:hip-extension:relationship"
+    },
+    {
+      "id": "hip-pelvis:iliofemoral-ligament|participates_in|hip-pelvis:single-leg-stance",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:iliofemoral-ligament",
+      "type": "participates_in",
+      "target": "hip-pelvis:single-leg-stance",
+      "assertionId": "assertion:hip-pelvis:iliofemoral-ligament:participates_in:hip-pelvis:single-leg-stance:relationship"
+    },
+    {
+      "id": "hip-pelvis:iliofemoral-ligament|participates_in|hip-pelvis:hip-extension",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:iliofemoral-ligament",
+      "type": "participates_in",
+      "target": "hip-pelvis:hip-extension",
+      "assertionId": "assertion:hip-pelvis:iliofemoral-ligament:participates_in:hip-pelvis:hip-extension:relationship"
+    },
+    {
+      "id": "hip-pelvis:gluteus-medius|participates_in|hip-pelvis:single-leg-stance",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:gluteus-medius",
+      "type": "participates_in",
+      "target": "hip-pelvis:single-leg-stance",
+      "assertionId": "assertion:hip-pelvis:gluteus-medius:participates_in:hip-pelvis:single-leg-stance:relationship"
+    },
+    {
+      "id": "hip-pelvis:gluteus-medius|participates_in|hip-pelvis:hip-extension",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:gluteus-medius",
+      "type": "participates_in",
+      "target": "hip-pelvis:hip-extension",
+      "assertionId": "assertion:hip-pelvis:gluteus-medius:participates_in:hip-pelvis:hip-extension:relationship"
+    },
+    {
+      "id": "hip-pelvis:gluteal-tendon|participates_in|hip-pelvis:single-leg-stance",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:gluteal-tendon",
+      "type": "participates_in",
+      "target": "hip-pelvis:single-leg-stance",
+      "assertionId": "assertion:hip-pelvis:gluteal-tendon:participates_in:hip-pelvis:single-leg-stance:relationship"
+    },
+    {
+      "id": "hip-pelvis:gluteal-tendon|participates_in|hip-pelvis:hip-extension",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:gluteal-tendon",
+      "type": "participates_in",
+      "target": "hip-pelvis:hip-extension",
+      "assertionId": "assertion:hip-pelvis:gluteal-tendon:participates_in:hip-pelvis:hip-extension:relationship"
+    },
+    {
+      "id": "hip-pelvis:single-leg-stance|participates_in|hip-pelvis:control-pelvis",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:single-leg-stance",
+      "type": "participates_in",
+      "target": "hip-pelvis:control-pelvis",
+      "assertionId": "assertion:hip-pelvis:single-leg-stance:participates_in:hip-pelvis:control-pelvis:relationship"
+    },
+    {
+      "id": "hip-pelvis:hip-extension|participates_in|hip-pelvis:control-pelvis",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:hip-extension",
+      "type": "participates_in",
+      "target": "hip-pelvis:control-pelvis",
+      "assertionId": "assertion:hip-pelvis:hip-extension:participates_in:hip-pelvis:control-pelvis:relationship"
+    },
+    {
+      "id": "hip-pelvis:supported-hip-loading|participates_in|hip-pelvis:control-pelvis",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:supported-hip-loading",
+      "type": "participates_in",
+      "target": "hip-pelvis:control-pelvis",
+      "assertionId": "assertion:hip-pelvis:supported-hip-loading:participates_in:hip-pelvis:control-pelvis:relationship"
+    },
+    {
+      "id": "hip-pelvis:gluteal-tendon-overload|associated_with|hip-pelvis:single-leg-stance",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:gluteal-tendon-overload",
+      "type": "associated_with",
+      "target": "hip-pelvis:single-leg-stance",
+      "assertionId": "assertion:hip-pelvis:gluteal-tendon-overload:associated_with:hip-pelvis:single-leg-stance:relationship"
+    },
+    {
+      "id": "hip-pelvis:gluteal-tendon-overload|associated_with|hip-pelvis:hip-extension",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:gluteal-tendon-overload",
+      "type": "associated_with",
+      "target": "hip-pelvis:hip-extension",
+      "assertionId": "assertion:hip-pelvis:gluteal-tendon-overload:associated_with:hip-pelvis:hip-extension:relationship"
+    },
+    {
+      "id": "hip-pelvis:gluteal-tendon-overload|rehabilitated_by|hip-pelvis:supported-hip-loading",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:gluteal-tendon-overload",
+      "type": "rehabilitated_by",
+      "target": "hip-pelvis:supported-hip-loading",
+      "assertionId": "assertion:hip-pelvis:gluteal-tendon-overload:rehabilitated_by:hip-pelvis:supported-hip-loading:relationship"
+    },
+    {
+      "id": "knee:femur|articulates_with|knee:tibia",
+      "regionId": "knee",
+      "source": "knee:femur",
+      "type": "articulates_with",
+      "target": "knee:tibia",
+      "assertionId": "assertion:knee:femur:articulates_with:knee:tibia:relationship"
+    },
+    {
+      "id": "knee:anterior-cruciate-ligament|stabilizes|knee:tibiofemoral-joint",
+      "regionId": "knee",
+      "source": "knee:anterior-cruciate-ligament",
+      "type": "stabilizes",
+      "target": "knee:tibiofemoral-joint",
+      "assertionId": "assertion:knee:anterior-cruciate-ligament:stabilizes:knee:tibiofemoral-joint:relationship"
+    },
+    {
+      "id": "knee:quadriceps|originates_from|knee:femur",
+      "regionId": "knee",
+      "source": "knee:quadriceps",
+      "type": "originates_from",
+      "target": "knee:femur",
+      "assertionId": "assertion:knee:quadriceps:originates_from:knee:femur:relationship"
+    },
+    {
+      "id": "knee:patellar-tendon|inserts_into|knee:tibia",
+      "regionId": "knee",
+      "source": "knee:patellar-tendon",
+      "type": "inserts_into",
+      "target": "knee:tibia",
+      "assertionId": "assertion:knee:patellar-tendon:inserts_into:knee:tibia:relationship"
+    },
+    {
+      "id": "knee:quadriceps|crosses|knee:tibiofemoral-joint",
+      "regionId": "knee",
+      "source": "knee:quadriceps",
+      "type": "crosses",
+      "target": "knee:tibiofemoral-joint",
+      "assertionId": "assertion:knee:quadriceps:crosses:knee:tibiofemoral-joint:relationship"
+    },
+    {
+      "id": "knee:patellar-tendon|crosses|knee:tibiofemoral-joint",
+      "regionId": "knee",
+      "source": "knee:patellar-tendon",
+      "type": "crosses",
+      "target": "knee:tibiofemoral-joint",
+      "assertionId": "assertion:knee:patellar-tendon:crosses:knee:tibiofemoral-joint:relationship"
+    },
+    {
+      "id": "knee:femur|participates_in|knee:squat",
+      "regionId": "knee",
+      "source": "knee:femur",
+      "type": "participates_in",
+      "target": "knee:squat",
+      "assertionId": "assertion:knee:femur:participates_in:knee:squat:relationship"
+    },
+    {
+      "id": "knee:femur|participates_in|knee:stair-descent",
+      "regionId": "knee",
+      "source": "knee:femur",
+      "type": "participates_in",
+      "target": "knee:stair-descent",
+      "assertionId": "assertion:knee:femur:participates_in:knee:stair-descent:relationship"
+    },
+    {
+      "id": "knee:tibia|participates_in|knee:squat",
+      "regionId": "knee",
+      "source": "knee:tibia",
+      "type": "participates_in",
+      "target": "knee:squat",
+      "assertionId": "assertion:knee:tibia:participates_in:knee:squat:relationship"
+    },
+    {
+      "id": "knee:tibia|participates_in|knee:stair-descent",
+      "regionId": "knee",
+      "source": "knee:tibia",
+      "type": "participates_in",
+      "target": "knee:stair-descent",
+      "assertionId": "assertion:knee:tibia:participates_in:knee:stair-descent:relationship"
+    },
+    {
+      "id": "knee:tibiofemoral-joint|participates_in|knee:squat",
+      "regionId": "knee",
+      "source": "knee:tibiofemoral-joint",
+      "type": "participates_in",
+      "target": "knee:squat",
+      "assertionId": "assertion:knee:tibiofemoral-joint:participates_in:knee:squat:relationship"
+    },
+    {
+      "id": "knee:tibiofemoral-joint|participates_in|knee:stair-descent",
+      "regionId": "knee",
+      "source": "knee:tibiofemoral-joint",
+      "type": "participates_in",
+      "target": "knee:stair-descent",
+      "assertionId": "assertion:knee:tibiofemoral-joint:participates_in:knee:stair-descent:relationship"
+    },
+    {
+      "id": "knee:anterior-cruciate-ligament|participates_in|knee:squat",
+      "regionId": "knee",
+      "source": "knee:anterior-cruciate-ligament",
+      "type": "participates_in",
+      "target": "knee:squat",
+      "assertionId": "assertion:knee:anterior-cruciate-ligament:participates_in:knee:squat:relationship"
+    },
+    {
+      "id": "knee:anterior-cruciate-ligament|participates_in|knee:stair-descent",
+      "regionId": "knee",
+      "source": "knee:anterior-cruciate-ligament",
+      "type": "participates_in",
+      "target": "knee:stair-descent",
+      "assertionId": "assertion:knee:anterior-cruciate-ligament:participates_in:knee:stair-descent:relationship"
+    },
+    {
+      "id": "knee:quadriceps|participates_in|knee:squat",
+      "regionId": "knee",
+      "source": "knee:quadriceps",
+      "type": "participates_in",
+      "target": "knee:squat",
+      "assertionId": "assertion:knee:quadriceps:participates_in:knee:squat:relationship"
+    },
+    {
+      "id": "knee:quadriceps|participates_in|knee:stair-descent",
+      "regionId": "knee",
+      "source": "knee:quadriceps",
+      "type": "participates_in",
+      "target": "knee:stair-descent",
+      "assertionId": "assertion:knee:quadriceps:participates_in:knee:stair-descent:relationship"
+    },
+    {
+      "id": "knee:patellar-tendon|participates_in|knee:squat",
+      "regionId": "knee",
+      "source": "knee:patellar-tendon",
+      "type": "participates_in",
+      "target": "knee:squat",
+      "assertionId": "assertion:knee:patellar-tendon:participates_in:knee:squat:relationship"
+    },
+    {
+      "id": "knee:patellar-tendon|participates_in|knee:stair-descent",
+      "regionId": "knee",
+      "source": "knee:patellar-tendon",
+      "type": "participates_in",
+      "target": "knee:stair-descent",
+      "assertionId": "assertion:knee:patellar-tendon:participates_in:knee:stair-descent:relationship"
+    },
+    {
+      "id": "knee:squat|participates_in|knee:control-lower-body-load",
+      "regionId": "knee",
+      "source": "knee:squat",
+      "type": "participates_in",
+      "target": "knee:control-lower-body-load",
+      "assertionId": "assertion:knee:squat:participates_in:knee:control-lower-body-load:relationship"
+    },
+    {
+      "id": "knee:stair-descent|participates_in|knee:control-lower-body-load",
+      "regionId": "knee",
+      "source": "knee:stair-descent",
+      "type": "participates_in",
+      "target": "knee:control-lower-body-load",
+      "assertionId": "assertion:knee:stair-descent:participates_in:knee:control-lower-body-load:relationship"
+    },
+    {
+      "id": "knee:supported-knee-bend|participates_in|knee:control-lower-body-load",
+      "regionId": "knee",
+      "source": "knee:supported-knee-bend",
+      "type": "participates_in",
+      "target": "knee:control-lower-body-load",
+      "assertionId": "assertion:knee:supported-knee-bend:participates_in:knee:control-lower-body-load:relationship"
+    },
+    {
+      "id": "knee:acl-sprain|associated_with|knee:squat",
+      "regionId": "knee",
+      "source": "knee:acl-sprain",
+      "type": "associated_with",
+      "target": "knee:squat",
+      "assertionId": "assertion:knee:acl-sprain:associated_with:knee:squat:relationship"
+    },
+    {
+      "id": "knee:acl-sprain|associated_with|knee:stair-descent",
+      "regionId": "knee",
+      "source": "knee:acl-sprain",
+      "type": "associated_with",
+      "target": "knee:stair-descent",
+      "assertionId": "assertion:knee:acl-sprain:associated_with:knee:stair-descent:relationship"
+    },
+    {
+      "id": "knee:acl-sprain|rehabilitated_by|knee:supported-knee-bend",
+      "regionId": "knee",
+      "source": "knee:acl-sprain",
+      "type": "rehabilitated_by",
+      "target": "knee:supported-knee-bend",
+      "assertionId": "assertion:knee:acl-sprain:rehabilitated_by:knee:supported-knee-bend:relationship"
+    },
+    {
+      "id": "ankle-foot:intermediate-cuneiform|articulates_with|ankle-foot:second-metatarsal",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:intermediate-cuneiform",
+      "type": "articulates_with",
+      "target": "ankle-foot:second-metatarsal",
+      "assertionId": "assertion:ankle-foot:intermediate-cuneiform:articulates_with:ankle-foot:second-metatarsal:relationship"
+    },
+    {
+      "id": "ankle-foot:lisfranc-ligament|stabilizes|ankle-foot:lisfranc-joint-complex",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:lisfranc-ligament",
+      "type": "stabilizes",
+      "target": "ankle-foot:lisfranc-joint-complex",
+      "assertionId": "assertion:ankle-foot:lisfranc-ligament:stabilizes:ankle-foot:lisfranc-joint-complex:relationship"
+    },
+    {
+      "id": "ankle-foot:tibialis-posterior-tendon|inserts_into|ankle-foot:second-metatarsal",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:tibialis-posterior-tendon",
+      "type": "inserts_into",
+      "target": "ankle-foot:second-metatarsal",
+      "assertionId": "assertion:ankle-foot:tibialis-posterior-tendon:inserts_into:ankle-foot:second-metatarsal:relationship"
+    },
+    {
+      "id": "ankle-foot:tibialis-posterior|crosses|ankle-foot:lisfranc-joint-complex",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:tibialis-posterior",
+      "type": "crosses",
+      "target": "ankle-foot:lisfranc-joint-complex",
+      "assertionId": "assertion:ankle-foot:tibialis-posterior:crosses:ankle-foot:lisfranc-joint-complex:relationship"
+    },
+    {
+      "id": "ankle-foot:tibialis-posterior-tendon|crosses|ankle-foot:lisfranc-joint-complex",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:tibialis-posterior-tendon",
+      "type": "crosses",
+      "target": "ankle-foot:lisfranc-joint-complex",
+      "assertionId": "assertion:ankle-foot:tibialis-posterior-tendon:crosses:ankle-foot:lisfranc-joint-complex:relationship"
+    },
+    {
+      "id": "ankle-foot:intermediate-cuneiform|participates_in|ankle-foot:walking-push-off",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:intermediate-cuneiform",
+      "type": "participates_in",
+      "target": "ankle-foot:walking-push-off",
+      "assertionId": "assertion:ankle-foot:intermediate-cuneiform:participates_in:ankle-foot:walking-push-off:relationship"
+    },
+    {
+      "id": "ankle-foot:intermediate-cuneiform|participates_in|ankle-foot:weight-bearing",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:intermediate-cuneiform",
+      "type": "participates_in",
+      "target": "ankle-foot:weight-bearing",
+      "assertionId": "assertion:ankle-foot:intermediate-cuneiform:participates_in:ankle-foot:weight-bearing:relationship"
+    },
+    {
+      "id": "ankle-foot:second-metatarsal|participates_in|ankle-foot:walking-push-off",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:second-metatarsal",
+      "type": "participates_in",
+      "target": "ankle-foot:walking-push-off",
+      "assertionId": "assertion:ankle-foot:second-metatarsal:participates_in:ankle-foot:walking-push-off:relationship"
+    },
+    {
+      "id": "ankle-foot:second-metatarsal|participates_in|ankle-foot:weight-bearing",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:second-metatarsal",
+      "type": "participates_in",
+      "target": "ankle-foot:weight-bearing",
+      "assertionId": "assertion:ankle-foot:second-metatarsal:participates_in:ankle-foot:weight-bearing:relationship"
+    },
+    {
+      "id": "ankle-foot:lisfranc-joint-complex|participates_in|ankle-foot:walking-push-off",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:lisfranc-joint-complex",
+      "type": "participates_in",
+      "target": "ankle-foot:walking-push-off",
+      "assertionId": "assertion:ankle-foot:lisfranc-joint-complex:participates_in:ankle-foot:walking-push-off:relationship"
+    },
+    {
+      "id": "ankle-foot:lisfranc-joint-complex|participates_in|ankle-foot:weight-bearing",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:lisfranc-joint-complex",
+      "type": "participates_in",
+      "target": "ankle-foot:weight-bearing",
+      "assertionId": "assertion:ankle-foot:lisfranc-joint-complex:participates_in:ankle-foot:weight-bearing:relationship"
+    },
+    {
+      "id": "ankle-foot:lisfranc-ligament|participates_in|ankle-foot:walking-push-off",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:lisfranc-ligament",
+      "type": "participates_in",
+      "target": "ankle-foot:walking-push-off",
+      "assertionId": "assertion:ankle-foot:lisfranc-ligament:participates_in:ankle-foot:walking-push-off:relationship"
+    },
+    {
+      "id": "ankle-foot:lisfranc-ligament|participates_in|ankle-foot:weight-bearing",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:lisfranc-ligament",
+      "type": "participates_in",
+      "target": "ankle-foot:weight-bearing",
+      "assertionId": "assertion:ankle-foot:lisfranc-ligament:participates_in:ankle-foot:weight-bearing:relationship"
+    },
+    {
+      "id": "ankle-foot:tibialis-posterior|participates_in|ankle-foot:walking-push-off",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:tibialis-posterior",
+      "type": "participates_in",
+      "target": "ankle-foot:walking-push-off",
+      "assertionId": "assertion:ankle-foot:tibialis-posterior:participates_in:ankle-foot:walking-push-off:relationship"
+    },
+    {
+      "id": "ankle-foot:tibialis-posterior|participates_in|ankle-foot:weight-bearing",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:tibialis-posterior",
+      "type": "participates_in",
+      "target": "ankle-foot:weight-bearing",
+      "assertionId": "assertion:ankle-foot:tibialis-posterior:participates_in:ankle-foot:weight-bearing:relationship"
+    },
+    {
+      "id": "ankle-foot:tibialis-posterior-tendon|participates_in|ankle-foot:walking-push-off",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:tibialis-posterior-tendon",
+      "type": "participates_in",
+      "target": "ankle-foot:walking-push-off",
+      "assertionId": "assertion:ankle-foot:tibialis-posterior-tendon:participates_in:ankle-foot:walking-push-off:relationship"
+    },
+    {
+      "id": "ankle-foot:tibialis-posterior-tendon|participates_in|ankle-foot:weight-bearing",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:tibialis-posterior-tendon",
+      "type": "participates_in",
+      "target": "ankle-foot:weight-bearing",
+      "assertionId": "assertion:ankle-foot:tibialis-posterior-tendon:participates_in:ankle-foot:weight-bearing:relationship"
+    },
+    {
+      "id": "ankle-foot:walking-push-off|participates_in|ankle-foot:transfer-body-weight",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:walking-push-off",
+      "type": "participates_in",
+      "target": "ankle-foot:transfer-body-weight",
+      "assertionId": "assertion:ankle-foot:walking-push-off:participates_in:ankle-foot:transfer-body-weight:relationship"
+    },
+    {
+      "id": "ankle-foot:weight-bearing|participates_in|ankle-foot:transfer-body-weight",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:weight-bearing",
+      "type": "participates_in",
+      "target": "ankle-foot:transfer-body-weight",
+      "assertionId": "assertion:ankle-foot:weight-bearing:participates_in:ankle-foot:transfer-body-weight:relationship"
+    },
+    {
+      "id": "ankle-foot:clinician-guided-loading|participates_in|ankle-foot:transfer-body-weight",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:clinician-guided-loading",
+      "type": "participates_in",
+      "target": "ankle-foot:transfer-body-weight",
+      "assertionId": "assertion:ankle-foot:clinician-guided-loading:participates_in:ankle-foot:transfer-body-weight:relationship"
+    },
+    {
+      "id": "ankle-foot:lisfranc-injury|associated_with|ankle-foot:walking-push-off",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:lisfranc-injury",
+      "type": "associated_with",
+      "target": "ankle-foot:walking-push-off",
+      "assertionId": "assertion:ankle-foot:lisfranc-injury:associated_with:ankle-foot:walking-push-off:relationship"
+    },
+    {
+      "id": "ankle-foot:lisfranc-injury|associated_with|ankle-foot:weight-bearing",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:lisfranc-injury",
+      "type": "associated_with",
+      "target": "ankle-foot:weight-bearing",
+      "assertionId": "assertion:ankle-foot:lisfranc-injury:associated_with:ankle-foot:weight-bearing:relationship"
+    },
+    {
+      "id": "ankle-foot:lisfranc-injury|rehabilitated_by|ankle-foot:clinician-guided-loading",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:lisfranc-injury",
+      "type": "rehabilitated_by",
+      "target": "ankle-foot:clinician-guided-loading",
+      "assertionId": "assertion:ankle-foot:lisfranc-injury:rehabilitated_by:ankle-foot:clinician-guided-loading:relationship"
+    },
+    {
+      "id": "head-neck:axis|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:axis",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:axis:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "ankle-foot:calcaneus|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:calcaneus",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:calcaneus:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "wrist-hand:capitate|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:capitate",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:capitate:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "shoulder:clavicle|part_of|shoulder:scapula",
+      "regionId": "shoulder",
+      "source": "shoulder:clavicle",
+      "type": "part_of",
+      "target": "shoulder:scapula",
+      "assertionId": "assertion:shoulder:clavicle:part_of:shoulder:scapula:relationship"
+    },
+    {
+      "id": "ankle-foot:cuboid-bone|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:cuboid-bone",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:cuboid-bone:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "ankle-foot:distal-phalanx-of-big-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:distal-phalanx-of-big-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:distal-phalanx-of-big-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "ankle-foot:distal-phalanx-of-fourth-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:distal-phalanx-of-fourth-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:distal-phalanx-of-fourth-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "wrist-hand:distal-phalanx-of-index-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:distal-phalanx-of-index-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:distal-phalanx-of-index-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "wrist-hand:distal-phalanx-of-little-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:distal-phalanx-of-little-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:distal-phalanx-of-little-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "ankle-foot:distal-phalanx-of-little-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:distal-phalanx-of-little-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:distal-phalanx-of-little-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "wrist-hand:distal-phalanx-of-middle-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:distal-phalanx-of-middle-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:distal-phalanx-of-middle-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "wrist-hand:distal-phalanx-of-ring-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:distal-phalanx-of-ring-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:distal-phalanx-of-ring-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "ankle-foot:distal-phalanx-of-second-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:distal-phalanx-of-second-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:distal-phalanx-of-second-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "ankle-foot:distal-phalanx-of-third-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:distal-phalanx-of-third-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:distal-phalanx-of-third-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "wrist-hand:distal-phalanx-of-thumb|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:distal-phalanx-of-thumb",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:distal-phalanx-of-thumb:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "spine-trunk:eighth-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:eighth-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:eighth-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:eighth-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:eighth-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:eighth-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:eleventh-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:eleventh-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:eleventh-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:eleventh-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:eleventh-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:eleventh-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "head-neck:ethmoid|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:ethmoid",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:ethmoid:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "knee:fibula|part_of|knee:femur",
+      "regionId": "knee",
+      "source": "knee:fibula",
+      "type": "part_of",
+      "target": "knee:femur",
+      "assertionId": "assertion:knee:fibula:part_of:knee:femur:relationship"
+    },
+    {
+      "id": "head-neck:fifth-cervical-vertebra|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:fifth-cervical-vertebra",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:fifth-cervical-vertebra:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "spine-trunk:fifth-lumbar-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:fifth-lumbar-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:fifth-lumbar-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "wrist-hand:fifth-metacarpal-bone|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:fifth-metacarpal-bone",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:fifth-metacarpal-bone:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "ankle-foot:fifth-metatarsal-bone|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:fifth-metatarsal-bone",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:fifth-metatarsal-bone:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "spine-trunk:fifth-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:fifth-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:fifth-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:fifth-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:fifth-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:fifth-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:first-lumbar-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:first-lumbar-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:first-lumbar-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "wrist-hand:first-metacarpal-bone|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:first-metacarpal-bone",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:first-metacarpal-bone:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "ankle-foot:first-metatarsal-bone|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:first-metatarsal-bone",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:first-metatarsal-bone:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "spine-trunk:first-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:first-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:first-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:first-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:first-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:first-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "head-neck:fourth-cervical-vertebra|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:fourth-cervical-vertebra",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:fourth-cervical-vertebra:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "spine-trunk:fourth-lumbar-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:fourth-lumbar-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:fourth-lumbar-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "wrist-hand:fourth-metacarpal-bone|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:fourth-metacarpal-bone",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:fourth-metacarpal-bone:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "ankle-foot:fourth-metatarsal-bone|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:fourth-metatarsal-bone",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:fourth-metatarsal-bone:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "spine-trunk:fourth-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:fourth-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:fourth-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:fourth-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:fourth-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:fourth-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "head-neck:frontal-bone|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:frontal-bone",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:frontal-bone:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "wrist-hand:hamate|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:hamate",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:hamate:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "hip-pelvis:hip-bone|part_of|hip-pelvis:pelvis",
+      "regionId": "hip-pelvis",
+      "source": "hip-pelvis:hip-bone",
+      "type": "part_of",
+      "target": "hip-pelvis:pelvis",
+      "assertionId": "assertion:hip-pelvis:hip-bone:part_of:hip-pelvis:pelvis:relationship"
+    },
+    {
+      "id": "head-neck:hyoid-bone|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:hyoid-bone",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:hyoid-bone:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "head-neck:inferior-nasal-concha|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:inferior-nasal-concha",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:inferior-nasal-concha:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "head-neck:lacrimal-bone|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:lacrimal-bone",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:lacrimal-bone:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "ankle-foot:lateral-cuneiform-bone|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:lateral-cuneiform-bone",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:lateral-cuneiform-bone:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "wrist-hand:lunate|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:lunate",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:lunate:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "head-neck:mandible|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:mandible",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:mandible:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "head-neck:maxilla|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:maxilla",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:maxilla:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "ankle-foot:medial-cuneiform-bone|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:medial-cuneiform-bone",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:medial-cuneiform-bone:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "ankle-foot:middle-phalanx-of-fourth-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:middle-phalanx-of-fourth-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:middle-phalanx-of-fourth-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "wrist-hand:middle-phalanx-of-index-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:middle-phalanx-of-index-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:middle-phalanx-of-index-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "wrist-hand:middle-phalanx-of-little-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:middle-phalanx-of-little-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:middle-phalanx-of-little-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "ankle-foot:middle-phalanx-of-little-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:middle-phalanx-of-little-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:middle-phalanx-of-little-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "wrist-hand:middle-phalanx-of-middle-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:middle-phalanx-of-middle-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:middle-phalanx-of-middle-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "wrist-hand:middle-phalanx-of-ring-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:middle-phalanx-of-ring-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:middle-phalanx-of-ring-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "ankle-foot:middle-phalanx-of-second-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:middle-phalanx-of-second-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:middle-phalanx-of-second-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "ankle-foot:middle-phalanx-of-third-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:middle-phalanx-of-third-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:middle-phalanx-of-third-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "head-neck:nasal-bone|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:nasal-bone",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:nasal-bone:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "ankle-foot:navicular-bone-of-foot|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:navicular-bone-of-foot",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:navicular-bone-of-foot:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "spine-trunk:ninth-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:ninth-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:ninth-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:ninth-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:ninth-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:ninth-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "head-neck:palatine-bone|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:palatine-bone",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:palatine-bone:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "head-neck:parietal-bone|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:parietal-bone",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:parietal-bone:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "knee:patella|part_of|knee:femur",
+      "regionId": "knee",
+      "source": "knee:patella",
+      "type": "part_of",
+      "target": "knee:femur",
+      "assertionId": "assertion:knee:patella:part_of:knee:femur:relationship"
+    },
+    {
+      "id": "wrist-hand:pisiform|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:pisiform",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:pisiform:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "ankle-foot:proximal-phalanx-of-big-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:proximal-phalanx-of-big-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:proximal-phalanx-of-big-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "ankle-foot:proximal-phalanx-of-fourth-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:proximal-phalanx-of-fourth-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:proximal-phalanx-of-fourth-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "wrist-hand:proximal-phalanx-of-index-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:proximal-phalanx-of-index-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:proximal-phalanx-of-index-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "wrist-hand:proximal-phalanx-of-little-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:proximal-phalanx-of-little-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:proximal-phalanx-of-little-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "ankle-foot:proximal-phalanx-of-little-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:proximal-phalanx-of-little-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:proximal-phalanx-of-little-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "wrist-hand:proximal-phalanx-of-middle-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:proximal-phalanx-of-middle-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:proximal-phalanx-of-middle-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "wrist-hand:proximal-phalanx-of-ring-finger|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:proximal-phalanx-of-ring-finger",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:proximal-phalanx-of-ring-finger:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "ankle-foot:proximal-phalanx-of-second-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:proximal-phalanx-of-second-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:proximal-phalanx-of-second-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "ankle-foot:proximal-phalanx-of-third-toe|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:proximal-phalanx-of-third-toe",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:proximal-phalanx-of-third-toe:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "wrist-hand:proximal-phalanx-of-thumb|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:proximal-phalanx-of-thumb",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:proximal-phalanx-of-thumb:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "spine-trunk:second-lumbar-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:second-lumbar-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:second-lumbar-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "wrist-hand:second-metacarpal-bone|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:second-metacarpal-bone",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:second-metacarpal-bone:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "spine-trunk:second-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:second-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:second-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:second-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:second-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:second-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "ankle-foot:sesamoid-bone-of-foot|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:sesamoid-bone-of-foot",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:sesamoid-bone-of-foot:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "head-neck:seventh-cervical-vertebra|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:seventh-cervical-vertebra",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:seventh-cervical-vertebra:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "spine-trunk:seventh-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:seventh-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:seventh-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:seventh-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:seventh-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:seventh-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "head-neck:sixth-cervical-vertebra|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:sixth-cervical-vertebra",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:sixth-cervical-vertebra:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "spine-trunk:sixth-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:sixth-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:sixth-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:sixth-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:sixth-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:sixth-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "head-neck:sphenoid-bone|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:sphenoid-bone",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:sphenoid-bone:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "ankle-foot:talus|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:talus",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:talus:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "head-neck:temporal-bone|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:temporal-bone",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:temporal-bone:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "spine-trunk:tenth-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:tenth-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:tenth-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:tenth-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:tenth-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:tenth-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "head-neck:third-cervical-vertebra|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:third-cervical-vertebra",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:third-cervical-vertebra:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "spine-trunk:third-lumbar-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:third-lumbar-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:third-lumbar-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "wrist-hand:third-metacarpal-bone|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:third-metacarpal-bone",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:third-metacarpal-bone:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "ankle-foot:third-metatarsal-bone|part_of|ankle-foot:intermediate-cuneiform",
+      "regionId": "ankle-foot",
+      "source": "ankle-foot:third-metatarsal-bone",
+      "type": "part_of",
+      "target": "ankle-foot:intermediate-cuneiform",
+      "assertionId": "assertion:ankle-foot:third-metatarsal-bone:part_of:ankle-foot:intermediate-cuneiform:relationship"
+    },
+    {
+      "id": "spine-trunk:third-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:third-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:third-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:third-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:third-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:third-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "wrist-hand:trapezium|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:trapezium",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:trapezium:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "wrist-hand:trapezoid|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:trapezoid",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:trapezoid:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "wrist-hand:triquetral|part_of|wrist-hand:radius",
+      "regionId": "wrist-hand",
+      "source": "wrist-hand:triquetral",
+      "type": "part_of",
+      "target": "wrist-hand:radius",
+      "assertionId": "assertion:wrist-hand:triquetral:part_of:wrist-hand:radius:relationship"
+    },
+    {
+      "id": "spine-trunk:twelfth-rib|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:twelfth-rib",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:twelfth-rib:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "spine-trunk:twelfth-thoracic-vertebra|part_of|spine-trunk:lumbar-vertebra",
+      "regionId": "spine-trunk",
+      "source": "spine-trunk:twelfth-thoracic-vertebra",
+      "type": "part_of",
+      "target": "spine-trunk:lumbar-vertebra",
+      "assertionId": "assertion:spine-trunk:twelfth-thoracic-vertebra:part_of:spine-trunk:lumbar-vertebra:relationship"
+    },
+    {
+      "id": "head-neck:vomer|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:vomer",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:vomer:part_of:head-neck:occiput:relationship"
+    },
+    {
+      "id": "head-neck:zygomatic-bone|part_of|head-neck:occiput",
+      "regionId": "head-neck",
+      "source": "head-neck:zygomatic-bone",
+      "type": "part_of",
+      "target": "head-neck:occiput",
+      "assertionId": "assertion:head-neck:zygomatic-bone:part_of:head-neck:occiput:relationship"
+    }
+  ]
+}
