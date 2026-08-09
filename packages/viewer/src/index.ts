@@ -907,6 +907,9 @@ function applyInteractionMode(controls: OrbitControls, mode: InteractionMode): v
   // without requiring a modifier key.
   controls.mouseButtons.LEFT = mode === "rotate" ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN;
   controls.mouseButtons.RIGHT = mode === "rotate" ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+  // OrbitControls ignores mouseButtons on touch devices and reads touches.ONE
+  // (default TOUCH.ROTATE), so mirror the primary drag for single-touch too.
+  controls.touches.ONE = mode === "rotate" ? THREE.TOUCH.ROTATE : THREE.TOUCH.PAN;
 }
 
 function markStructure(object: THREE.Object3D, structureId: StructureId, side: StructureSide): void {
