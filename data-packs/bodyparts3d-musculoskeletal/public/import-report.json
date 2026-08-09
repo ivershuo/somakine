@@ -10,62 +10,62 @@
     {
       "uri": "assets/bodyparts3d/ankle-foot.glb",
       "bytes": 1003952,
-      "sha256": "e2479f566085003888e40dbc262b6126c352a4999188a69167adc75438f2dc0e"
+      "sha256": "82389f006e9381dec9efce8c52b1f8fa46ff63a93c195cc0ab702bdbf6e95727"
     },
     {
       "uri": "assets/bodyparts3d/elbow-forearm.glb",
       "bytes": 188000,
-      "sha256": "11dd4446f38622903490c36d21ea86d82872c3bbf93fe344b8aec7e41e923229"
+      "sha256": "b40bb5dbf270b073a322c486ed0efdcaf9b3eb3350eae557d74dc95a1cf22b9e"
     },
     {
       "uri": "assets/bodyparts3d/head-neck.glb",
       "bytes": 3429076,
-      "sha256": "296eba3c1fdd91eaff770e95bc3d84fdf685766e68737473ad476ec6c6e601de"
+      "sha256": "56073215e5959bd4ed9cb82b02bbb58bfbd57aa58204d0ec72d0dee67cd9407e"
     },
     {
       "uri": "assets/bodyparts3d/hip-pelvis.glb",
       "bytes": 641388,
-      "sha256": "25bb37cb47c2f51917bbe7ff6c88c1571f1f69b377b75edeb094c706abf44940"
+      "sha256": "93e9b0271109ff555889bb0085d9b6c33fb7c544fa9401f5aa5561f134c073d6"
     },
     {
       "uri": "assets/bodyparts3d/knee.glb",
       "bytes": 239896,
-      "sha256": "a8b468223b5ec028a1e6040e21dbfd40edbe26eede35cfbd678291bf02215846"
+      "sha256": "6c4e2d6aef41ff8c379e62294775bdd19b60df8042cfb807b17058c2e6eb4ef2"
     },
     {
       "uri": "assets/bodyparts3d/shoulder.glb",
       "bytes": 965320,
-      "sha256": "5c6f561f1ddb7d26352ee3f115a9d4c2666e3376afb3ba3f5556a9166273d085"
+      "sha256": "ff73923b67501837309ceb2054e55c707580c9f077edea8b2e89ab30c5689b27"
     },
     {
       "uri": "assets/bodyparts3d/spine-trunk.glb",
       "bytes": 4552616,
-      "sha256": "7cfc11d9e4895bf3df0c3bf610c2cfec705592e2f690b61493199a92e9f5ad3c"
+      "sha256": "3eee97a345f411b3f9bcacb73abb3e55341b51d92942a63e1e70ce9c85ea0ab4"
     },
     {
       "uri": "assets/bodyparts3d/supplement-elbow-forearm-biceps-brachii.glb",
       "bytes": 178064,
-      "sha256": "a57b1701d67ffe7e4d76a9ab8ed53a5f231c0d1e296020397addecd6024b9b90"
+      "sha256": "ef31080534ab32b2a1690c58d3f09123cb42af1ffe8353c42c1604c68731344a"
     },
     {
       "uri": "assets/bodyparts3d/supplement-knee-quadriceps.glb",
       "bytes": 878672,
-      "sha256": "510ea8ff4336308737b28012cb1c670064d9dc063241f8d53d29ec3bcc832f63"
+      "sha256": "afd3603ad1f1412136381c78f63f47f67df916ad040b811a035939ae567ce120"
     },
     {
       "uri": "assets/bodyparts3d/supplement-shoulder-deltoid.glb",
       "bytes": 258004,
-      "sha256": "c97b46f98922e432ca04697d2b5b01916b0a0b79d43419c3f82736667cd187ce"
+      "sha256": "9d5a18329a11f9461c1399e3eb804852185038f7af4554fe4e6311150050320a"
     },
     {
       "uri": "assets/bodyparts3d/supplement-wrist-hand-finger-flexors.glb",
       "bytes": 688588,
-      "sha256": "a4a0d7608cff843829c928ffea6dbcff7e30b782aff585b207e39a9612970c30"
+      "sha256": "f22c285301cecab8022adf6137dbbe72f586df2140f3d7f2cb0bc0158a00b38c"
     },
     {
       "uri": "assets/bodyparts3d/wrist-hand.glb",
       "bytes": 508984,
-      "sha256": "b8bdaf8fdcf10f99e8659180b67f2d428db4a11e5b677dbe6beddb0bcc3d4748"
+      "sha256": "1451f9b72a5b0f114a0e3a1ff6d830074fa5fb4f131a168ce20f4134e2b9c779"
     },
     {
       "uri": "assets/bodyparts3d/supplement-ankle-foot-connective.glb",
