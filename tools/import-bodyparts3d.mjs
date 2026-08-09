@@ -15,7 +15,7 @@ import { assertSelfContainedGlb } from "../packages/viewer/dist/index.js";
 
 const execFile = promisify(execFileCallback);
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const sourceRoot = await realpath(path.resolve(argument("--source")));
+const sourceRoot = await realpath(path.resolve(argument("--source", path.join(projectRoot, "sources/bodyparts3d"))));
 const destination = path.join(projectRoot, "data-packs/bodyparts3d-musculoskeletal");
 const publicRoot = path.join(destination, "public");
 const assetRoot = path.join(publicRoot, "assets/bodyparts3d");
@@ -310,9 +310,12 @@ const report = {
 await safeWriteFile(path.join(publicRoot, "import-report.json"), `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Imported ${pack.structures.length} canonical structures and ${pack.assets.length} verified GLBs.`);
 
-function argument(name) {
+function argument(name, defaultValue) {
   const index = process.argv.indexOf(name);
-  if (index === -1 || !process.argv[index + 1]) throw new Error("Usage: npm run import:bodyparts3d -- --source /absolute/path/to/source-workspace");
+  if (index === -1 || !process.argv[index + 1]) {
+    if (defaultValue !== undefined) return defaultValue;
+    throw new Error("Usage: npm run import:bodyparts3d [-- --source /absolute/path/to/source-workspace]");
+  }
   return process.argv[index + 1];
 }
 
