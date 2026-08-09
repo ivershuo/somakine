@@ -2414,23 +2414,6 @@
       "reviewState": "source-reviewed"
     },
     {
-      "id": "somakine:structure:articular-disk-of-symphysis",
-      "type": "joint",
-      "laterality": "midline",
-      "regionIds": [
-        "somakine:region:spine-trunk"
-      ],
-      "externalIds": {
-        "fma": "FMA67396",
-        "bodyParts3D": "BP7813",
-        "bodyParts3DTree": "isa"
-      },
-      "sourceIds": [
-        "bodyparts3d-4"
-      ],
-      "reviewState": "source-reviewed"
-    },
-    {
       "id": "somakine:structure:intervertebral-symphysis",
       "type": "joint",
       "laterality": "midline",
@@ -2822,6 +2805,380 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:intervertebral-disk-of-axis",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA25058",
+        "bodyParts3D": "BP10171",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:third-cervical-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13896",
+        "bodyParts3D": "BP10193",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:fourth-cervical-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13897",
+        "bodyParts3D": "BP9923",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:fifth-cervical-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13898",
+        "bodyParts3D": "BP9491",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:sixth-cervical-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13899",
+        "bodyParts3D": "BP10187",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:seventh-cervical-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13900",
+        "bodyParts3D": "BP9682",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:first-thoracic-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA10458",
+        "bodyParts3D": "BP10175",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:second-thoracic-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13495",
+        "bodyParts3D": "BP9815",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:third-thoracic-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13500",
+        "bodyParts3D": "BP10094",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:fourth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13501",
+        "bodyParts3D": "BP10223",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:fifth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13502",
+        "bodyParts3D": "BP9870",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:sixth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13503",
+        "bodyParts3D": "BP9889",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:seventh-thoracic-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13504",
+        "bodyParts3D": "BP9769",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:eighth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13505",
+        "bodyParts3D": "BP9994",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:ninth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13506",
+        "bodyParts3D": "BP9916",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:tenth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13507",
+        "bodyParts3D": "BP10128",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:eleventh-thoracic-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13508",
+        "bodyParts3D": "BP9337",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:first-lumbar-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA16033",
+        "bodyParts3D": "BP10038",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:second-lumbar-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA16034",
+        "bodyParts3D": "BP9907",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:third-lumbar-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA16035",
+        "bodyParts3D": "BP9567",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:fourth-lumbar-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA16036",
+        "bodyParts3D": "BP9688",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:fifth-lumbar-intervertebral-disk",
+      "type": "joint",
+      "laterality": "midline",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA16037",
+        "bodyParts3D": "BP9968",
+        "bodyParts3DTree": "partof"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:structure:tarsal-ligament",
       "type": "ligament",
       "laterality": "paired",
@@ -2916,6 +3273,57 @@
       "externalIds": {
         "fma": "FMA65410",
         "bodyParts3D": "BP6513",
+        "bodyParts3DTree": "isa"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:flexor-retinaculum-of-wrist",
+      "type": "ligament",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:wrist-hand"
+      ],
+      "externalIds": {
+        "fma": "FMA39988",
+        "bodyParts3D": "BP8059",
+        "bodyParts3DTree": "isa"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:interosseous-membrane-of-forearm",
+      "type": "ligament",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:elbow-forearm"
+      ],
+      "externalIds": {
+        "fma": "FMA23706",
+        "bodyParts3D": "BP8264",
+        "bodyParts3DTree": "isa"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:interosseous-membrane-of-leg",
+      "type": "ligament",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:knee"
+      ],
+      "externalIds": {
+        "fma": "FMA35187",
+        "bodyParts3D": "BP8482",
         "bodyParts3DTree": "isa"
       },
       "sourceIds": [
@@ -3135,6 +3543,22 @@
       "licenseId": "CC-BY-4.0"
     },
     {
+      "id": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-connective",
+      "kind": "gltf",
+      "uri": "assets/bodyparts3d/supplement-elbow-forearm-connective.glb",
+      "mediaType": "model/gltf-binary",
+      "sha256": "64ec7e6915ed6febecd5c65cfdf9de56b8f126a01910b51a4ccb31027f3fde2b",
+      "bytes": 100892,
+      "geometry": {
+        "vertices": 3292,
+        "gpuBytes": 98064
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "licenseId": "CC-BY-4.0"
+    },
+    {
       "id": "somakine:asset:bodyparts3d-4:supplement-head-neck-connective",
       "kind": "gltf",
       "uri": "assets/bodyparts3d/supplement-head-neck-connective.glb",
@@ -3151,15 +3575,47 @@
       "licenseId": "CC-BY-4.0"
     },
     {
+      "id": "somakine:asset:bodyparts3d-4:supplement-knee-connective",
+      "kind": "gltf",
+      "uri": "assets/bodyparts3d/supplement-knee-connective.glb",
+      "mediaType": "model/gltf-binary",
+      "sha256": "050d2645125d39cd8f2cfc004d8e22ea8ac3fca16d883803cffbf487cafd7e78",
+      "bytes": 269984,
+      "geometry": {
+        "vertices": 8314,
+        "gpuBytes": 267216
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "licenseId": "CC-BY-4.0"
+    },
+    {
       "id": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
       "kind": "gltf",
       "uri": "assets/bodyparts3d/supplement-spine-trunk-connective.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "78d3400433c5b67b3a40bd2d1beeaea98f2a80429234f62ebc210dd0d0a12689",
-      "bytes": 3125624,
+      "sha256": "9ea0b47af3e0221a74c076010477b99b8b82a2b9fe163977a88ffda87e2efa9e",
+      "bytes": 3010384,
       "geometry": {
-        "vertices": 100780,
-        "gpuBytes": 3068328
+        "vertices": 96649,
+        "gpuBytes": 2948328
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "licenseId": "CC-BY-4.0"
+    },
+    {
+      "id": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-connective",
+      "kind": "gltf",
+      "uri": "assets/bodyparts3d/supplement-wrist-hand-connective.glb",
+      "mediaType": "model/gltf-binary",
+      "sha256": "e67ecfc31d09c434d791c35e24276dadeae2bc536acf19219aff7121c454233c",
+      "bytes": 102224,
+      "geometry": {
+        "vertices": 3185,
+        "gpuBytes": 99528
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -5230,213 +5686,6 @@
       }
     },
     {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3202",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3202"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3203",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3203"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3204",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3204"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3205",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3205"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3206",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3206"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3207",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3207"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3208",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3208"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3209",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3209"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3210",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3210"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3211",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3211"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3212",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3212"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3213",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3213"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3214",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3214"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3215",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3215"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3216",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3216"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3217",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3217"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3218",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3218"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3219",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3219"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3220",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3220"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3221",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3221"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3222",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3222"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3223",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3223"
-      }
-    },
-    {
-      "id": "somakine:instance:articular-disk-of-symphysis-fj3224",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:articular-disk-of-symphysis:isa:FJ3224"
-      }
-    },
-    {
       "id": "somakine:instance:intervertebral-symphysis-fj3211",
       "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
       "laterality": "none",
@@ -5644,6 +5893,204 @@
       }
     },
     {
+      "id": "somakine:instance:intervertebral-disk-of-axis-fj3202",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:intervertebral-disk-of-axis:partof:FJ3202"
+      }
+    },
+    {
+      "id": "somakine:instance:third-cervical-intervertebral-disk-fj3213",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:third-cervical-intervertebral-disk:partof:FJ3213"
+      }
+    },
+    {
+      "id": "somakine:instance:fourth-cervical-intervertebral-disk-fj3218",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:fourth-cervical-intervertebral-disk:partof:FJ3218"
+      }
+    },
+    {
+      "id": "somakine:instance:fifth-cervical-intervertebral-disk-fj3219",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:fifth-cervical-intervertebral-disk:partof:FJ3219"
+      }
+    },
+    {
+      "id": "somakine:instance:sixth-cervical-intervertebral-disk-fj3220",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:sixth-cervical-intervertebral-disk:partof:FJ3220"
+      }
+    },
+    {
+      "id": "somakine:instance:seventh-cervical-intervertebral-disk-fj3221",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:seventh-cervical-intervertebral-disk:partof:FJ3221"
+      }
+    },
+    {
+      "id": "somakine:instance:first-thoracic-intervertebral-disk-fj3222",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:first-thoracic-intervertebral-disk:partof:FJ3222"
+      }
+    },
+    {
+      "id": "somakine:instance:second-thoracic-intervertebral-disk-fj3223",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:second-thoracic-intervertebral-disk:partof:FJ3223"
+      }
+    },
+    {
+      "id": "somakine:instance:third-thoracic-intervertebral-disk-fj3224",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:third-thoracic-intervertebral-disk:partof:FJ3224"
+      }
+    },
+    {
+      "id": "somakine:instance:fourth-thoracic-intervertebral-disk-fj3203",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:fourth-thoracic-intervertebral-disk:partof:FJ3203"
+      }
+    },
+    {
+      "id": "somakine:instance:fifth-thoracic-intervertebral-disk-fj3204",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:fifth-thoracic-intervertebral-disk:partof:FJ3204"
+      }
+    },
+    {
+      "id": "somakine:instance:sixth-thoracic-intervertebral-disk-fj3205",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:sixth-thoracic-intervertebral-disk:partof:FJ3205"
+      }
+    },
+    {
+      "id": "somakine:instance:seventh-thoracic-intervertebral-disk-fj3206",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:seventh-thoracic-intervertebral-disk:partof:FJ3206"
+      }
+    },
+    {
+      "id": "somakine:instance:eighth-thoracic-intervertebral-disk-fj3207",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:eighth-thoracic-intervertebral-disk:partof:FJ3207"
+      }
+    },
+    {
+      "id": "somakine:instance:ninth-thoracic-intervertebral-disk-fj3208",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:ninth-thoracic-intervertebral-disk:partof:FJ3208"
+      }
+    },
+    {
+      "id": "somakine:instance:tenth-thoracic-intervertebral-disk-fj3209",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:tenth-thoracic-intervertebral-disk:partof:FJ3209"
+      }
+    },
+    {
+      "id": "somakine:instance:eleventh-thoracic-intervertebral-disk-fj3210",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:eleventh-thoracic-intervertebral-disk:partof:FJ3210"
+      }
+    },
+    {
+      "id": "somakine:instance:first-lumbar-intervertebral-disk-fj3212",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:first-lumbar-intervertebral-disk:partof:FJ3212"
+      }
+    },
+    {
+      "id": "somakine:instance:second-lumbar-intervertebral-disk-fj3214",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:second-lumbar-intervertebral-disk:partof:FJ3214"
+      }
+    },
+    {
+      "id": "somakine:instance:third-lumbar-intervertebral-disk-fj3215",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:third-lumbar-intervertebral-disk:partof:FJ3215"
+      }
+    },
+    {
+      "id": "somakine:instance:fourth-lumbar-intervertebral-disk-fj3216",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:fourth-lumbar-intervertebral-disk:partof:FJ3216"
+      }
+    },
+    {
+      "id": "somakine:instance:fifth-lumbar-intervertebral-disk-fj3217",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
+      "laterality": "none",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:fifth-lumbar-intervertebral-disk:partof:FJ3217"
+      }
+    },
+    {
       "id": "somakine:instance:tarsal-ligament-fj1424",
       "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-connective",
       "laterality": "right",
@@ -5718,7 +6165,7 @@
     {
       "id": "somakine:instance:stylohyoid-ligament-fj2763",
       "assetId": "somakine:asset:bodyparts3d-4:supplement-head-neck-connective",
-      "laterality": "right",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "supplemental:stylohyoid-ligament:isa:FJ2763"
@@ -5740,6 +6187,60 @@
       "selector": {
         "kind": "node-name",
         "value": "supplemental:intermediate-tendon:isa:FJ1581"
+      }
+    },
+    {
+      "id": "somakine:instance:flexor-retinaculum-of-wrist-fj1471",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-connective",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:flexor-retinaculum-of-wrist:isa:FJ1471"
+      }
+    },
+    {
+      "id": "somakine:instance:flexor-retinaculum-of-wrist-fj1471m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-connective",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:flexor-retinaculum-of-wrist:isa:FJ1471M"
+      }
+    },
+    {
+      "id": "somakine:instance:interosseous-membrane-of-forearm-fj1476",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-connective",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:interosseous-membrane-of-forearm:isa:FJ1476"
+      }
+    },
+    {
+      "id": "somakine:instance:interosseous-membrane-of-forearm-fj1476m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-connective",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:interosseous-membrane-of-forearm:isa:FJ1476M"
+      }
+    },
+    {
+      "id": "somakine:instance:interosseous-membrane-of-leg-fj1392",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-connective",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:interosseous-membrane-of-leg:isa:FJ1392"
+      }
+    },
+    {
+      "id": "somakine:instance:interosseous-membrane-of-leg-fj1392m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-connective",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "supplemental:interosseous-membrane-of-leg:isa:FJ1392M"
       }
     }
   ],
@@ -7749,41 +8250,6 @@
       "reviewState": "source-reviewed"
     },
     {
-      "id": "somakine:representation:articular-disk-of-symphysis",
-      "structureId": "somakine:structure:articular-disk-of-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:articular-disk-of-symphysis-fj3202",
-        "somakine:instance:articular-disk-of-symphysis-fj3203",
-        "somakine:instance:articular-disk-of-symphysis-fj3204",
-        "somakine:instance:articular-disk-of-symphysis-fj3205",
-        "somakine:instance:articular-disk-of-symphysis-fj3206",
-        "somakine:instance:articular-disk-of-symphysis-fj3207",
-        "somakine:instance:articular-disk-of-symphysis-fj3208",
-        "somakine:instance:articular-disk-of-symphysis-fj3209",
-        "somakine:instance:articular-disk-of-symphysis-fj3210",
-        "somakine:instance:articular-disk-of-symphysis-fj3211",
-        "somakine:instance:articular-disk-of-symphysis-fj3212",
-        "somakine:instance:articular-disk-of-symphysis-fj3213",
-        "somakine:instance:articular-disk-of-symphysis-fj3214",
-        "somakine:instance:articular-disk-of-symphysis-fj3215",
-        "somakine:instance:articular-disk-of-symphysis-fj3216",
-        "somakine:instance:articular-disk-of-symphysis-fj3217",
-        "somakine:instance:articular-disk-of-symphysis-fj3218",
-        "somakine:instance:articular-disk-of-symphysis-fj3219",
-        "somakine:instance:articular-disk-of-symphysis-fj3220",
-        "somakine:instance:articular-disk-of-symphysis-fj3221",
-        "somakine:instance:articular-disk-of-symphysis-fj3222",
-        "somakine:instance:articular-disk-of-symphysis-fj3223",
-        "somakine:instance:articular-disk-of-symphysis-fj3224"
-      ],
-      "contextStructureIds": [],
-      "sourceIds": [
-        "bodyparts3d-4"
-      ],
-      "reviewState": "source-reviewed"
-    },
-    {
       "id": "somakine:representation:intervertebral-symphysis",
       "structureId": "somakine:structure:intervertebral-symphysis",
       "mode": "direct",
@@ -8083,6 +8549,292 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:intervertebral-disk-of-axis",
+      "structureId": "somakine:structure:intervertebral-disk-of-axis",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:intervertebral-disk-of-axis-fj3202"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:third-cervical-intervertebral-disk",
+      "structureId": "somakine:structure:third-cervical-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:third-cervical-intervertebral-disk-fj3213"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:fourth-cervical-intervertebral-disk",
+      "structureId": "somakine:structure:fourth-cervical-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:fourth-cervical-intervertebral-disk-fj3218"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:fifth-cervical-intervertebral-disk",
+      "structureId": "somakine:structure:fifth-cervical-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:fifth-cervical-intervertebral-disk-fj3219"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:sixth-cervical-intervertebral-disk",
+      "structureId": "somakine:structure:sixth-cervical-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:sixth-cervical-intervertebral-disk-fj3220"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:seventh-cervical-intervertebral-disk",
+      "structureId": "somakine:structure:seventh-cervical-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:seventh-cervical-intervertebral-disk-fj3221"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:first-thoracic-intervertebral-disk",
+      "structureId": "somakine:structure:first-thoracic-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:first-thoracic-intervertebral-disk-fj3222"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:second-thoracic-intervertebral-disk",
+      "structureId": "somakine:structure:second-thoracic-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:second-thoracic-intervertebral-disk-fj3223"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:third-thoracic-intervertebral-disk",
+      "structureId": "somakine:structure:third-thoracic-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:third-thoracic-intervertebral-disk-fj3224"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:fourth-thoracic-intervertebral-disk",
+      "structureId": "somakine:structure:fourth-thoracic-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:fourth-thoracic-intervertebral-disk-fj3203"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:fifth-thoracic-intervertebral-disk",
+      "structureId": "somakine:structure:fifth-thoracic-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:fifth-thoracic-intervertebral-disk-fj3204"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:sixth-thoracic-intervertebral-disk",
+      "structureId": "somakine:structure:sixth-thoracic-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:sixth-thoracic-intervertebral-disk-fj3205"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:seventh-thoracic-intervertebral-disk",
+      "structureId": "somakine:structure:seventh-thoracic-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:seventh-thoracic-intervertebral-disk-fj3206"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:eighth-thoracic-intervertebral-disk",
+      "structureId": "somakine:structure:eighth-thoracic-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:eighth-thoracic-intervertebral-disk-fj3207"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:ninth-thoracic-intervertebral-disk",
+      "structureId": "somakine:structure:ninth-thoracic-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:ninth-thoracic-intervertebral-disk-fj3208"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:tenth-thoracic-intervertebral-disk",
+      "structureId": "somakine:structure:tenth-thoracic-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:tenth-thoracic-intervertebral-disk-fj3209"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:eleventh-thoracic-intervertebral-disk",
+      "structureId": "somakine:structure:eleventh-thoracic-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:eleventh-thoracic-intervertebral-disk-fj3210"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:first-lumbar-intervertebral-disk",
+      "structureId": "somakine:structure:first-lumbar-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:first-lumbar-intervertebral-disk-fj3212"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:second-lumbar-intervertebral-disk",
+      "structureId": "somakine:structure:second-lumbar-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:second-lumbar-intervertebral-disk-fj3214"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:third-lumbar-intervertebral-disk",
+      "structureId": "somakine:structure:third-lumbar-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:third-lumbar-intervertebral-disk-fj3215"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:fourth-lumbar-intervertebral-disk",
+      "structureId": "somakine:structure:fourth-lumbar-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:fourth-lumbar-intervertebral-disk-fj3216"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:fifth-lumbar-intervertebral-disk",
+      "structureId": "somakine:structure:fifth-lumbar-intervertebral-disk",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:fifth-lumbar-intervertebral-disk-fj3217"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:tarsal-ligament",
       "structureId": "somakine:structure:tarsal-ligament",
       "mode": "direct",
@@ -8158,6 +8910,48 @@
       "mode": "direct",
       "instanceIds": [
         "somakine:instance:intermediate-tendon-fj1581"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:flexor-retinaculum-of-wrist",
+      "structureId": "somakine:structure:flexor-retinaculum-of-wrist",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:flexor-retinaculum-of-wrist-fj1471",
+        "somakine:instance:flexor-retinaculum-of-wrist-fj1471m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:interosseous-membrane-of-forearm",
+      "structureId": "somakine:structure:interosseous-membrane-of-forearm",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:interosseous-membrane-of-forearm-fj1476",
+        "somakine:instance:interosseous-membrane-of-forearm-fj1476m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:interosseous-membrane-of-leg",
+      "structureId": "somakine:structure:interosseous-membrane-of-leg",
+      "mode": "direct",
+      "instanceIds": [
+        "somakine:instance:interosseous-membrane-of-leg-fj1392",
+        "somakine:instance:interosseous-membrane-of-leg-fj1392m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -8328,7 +9122,6 @@
         "somakine:structure:twelfth-thoracic-vertebra": "Twelfth Thoracic Vertebra",
         "somakine:structure:vomer": "Vomer",
         "somakine:structure:zygomatic-bone": "Zygomatic Bone",
-        "somakine:structure:articular-disk-of-symphysis": "Articular disk of symphysis",
         "somakine:structure:intervertebral-symphysis": "Intervertebral symphysis",
         "somakine:structure:intervertebral-symphysis-of-axis": "Intervertebral symphysis of axis",
         "somakine:structure:third-cervical-intervertebral-symphysis": "Third cervical intervertebral symphysis",
@@ -8352,12 +9145,37 @@
         "somakine:structure:third-lumbar-intervertebral-symphysis": "Third lumbar intervertebral symphysis",
         "somakine:structure:fourth-lumbar-intervertebral-symphysis": "Fourth lumbar intervertebral symphysis",
         "somakine:structure:fifth-lumbar-intervertebral-symphysis": "Fifth lumbar intervertebral symphysis",
+        "somakine:structure:intervertebral-disk-of-axis": "Intervertebral disk of axis",
+        "somakine:structure:third-cervical-intervertebral-disk": "Third cervical intervertebral disk",
+        "somakine:structure:fourth-cervical-intervertebral-disk": "Fourth cervical intervertebral disk",
+        "somakine:structure:fifth-cervical-intervertebral-disk": "Fifth cervical intervertebral disk",
+        "somakine:structure:sixth-cervical-intervertebral-disk": "Sixth cervical intervertebral disk",
+        "somakine:structure:seventh-cervical-intervertebral-disk": "Seventh cervical intervertebral disk",
+        "somakine:structure:first-thoracic-intervertebral-disk": "First thoracic intervertebral disk",
+        "somakine:structure:second-thoracic-intervertebral-disk": "Second thoracic intervertebral disk",
+        "somakine:structure:third-thoracic-intervertebral-disk": "Third thoracic intervertebral disk",
+        "somakine:structure:fourth-thoracic-intervertebral-disk": "Fourth thoracic intervertebral disk",
+        "somakine:structure:fifth-thoracic-intervertebral-disk": "Fifth thoracic intervertebral disk",
+        "somakine:structure:sixth-thoracic-intervertebral-disk": "Sixth thoracic intervertebral disk",
+        "somakine:structure:seventh-thoracic-intervertebral-disk": "Seventh thoracic intervertebral disk",
+        "somakine:structure:eighth-thoracic-intervertebral-disk": "Eighth thoracic intervertebral disk",
+        "somakine:structure:ninth-thoracic-intervertebral-disk": "Ninth thoracic intervertebral disk",
+        "somakine:structure:tenth-thoracic-intervertebral-disk": "Tenth thoracic intervertebral disk",
+        "somakine:structure:eleventh-thoracic-intervertebral-disk": "Eleventh thoracic intervertebral disk",
+        "somakine:structure:first-lumbar-intervertebral-disk": "First lumbar intervertebral disk",
+        "somakine:structure:second-lumbar-intervertebral-disk": "Second lumbar intervertebral disk",
+        "somakine:structure:third-lumbar-intervertebral-disk": "Third lumbar intervertebral disk",
+        "somakine:structure:fourth-lumbar-intervertebral-disk": "Fourth lumbar intervertebral disk",
+        "somakine:structure:fifth-lumbar-intervertebral-disk": "Fifth lumbar intervertebral disk",
         "somakine:structure:tarsal-ligament": "Tarsal ligament",
         "somakine:structure:plantar-tarsal-ligament": "Plantar tarsal ligament",
         "somakine:structure:long-plantar-ligament": "Long plantar ligament",
         "somakine:structure:calcaneal-tendon": "Calcaneal tendon",
         "somakine:structure:stylohyoid-ligament": "Stylohyoid ligament",
-        "somakine:structure:intermediate-tendon": "Intermediate tendon"
+        "somakine:structure:intermediate-tendon": "Intermediate tendon",
+        "somakine:structure:flexor-retinaculum-of-wrist": "Flexor retinaculum of wrist",
+        "somakine:structure:interosseous-membrane-of-forearm": "Interosseous membrane of forearm",
+        "somakine:structure:interosseous-membrane-of-leg": "Interosseous membrane of leg"
       },
       "aliases": {
         "somakine:region:head-neck": [
@@ -8564,7 +9382,6 @@
         "somakine:structure:twelfth-thoracic-vertebra": "第12胸椎",
         "somakine:structure:vomer": "犁骨",
         "somakine:structure:zygomatic-bone": "颧骨",
-        "somakine:structure:articular-disk-of-symphysis": "联合关节盘",
         "somakine:structure:intervertebral-symphysis": "椎间联合",
         "somakine:structure:intervertebral-symphysis-of-axis": "寰枢椎间联合",
         "somakine:structure:third-cervical-intervertebral-symphysis": "第3颈椎椎间联合",
@@ -8588,12 +9405,37 @@
         "somakine:structure:third-lumbar-intervertebral-symphysis": "第3腰椎椎间联合",
         "somakine:structure:fourth-lumbar-intervertebral-symphysis": "第4腰椎椎间联合",
         "somakine:structure:fifth-lumbar-intervertebral-symphysis": "第5腰椎椎间联合",
+        "somakine:structure:intervertebral-disk-of-axis": "枢椎椎间盘",
+        "somakine:structure:third-cervical-intervertebral-disk": "第3颈椎椎间盘",
+        "somakine:structure:fourth-cervical-intervertebral-disk": "第4颈椎椎间盘",
+        "somakine:structure:fifth-cervical-intervertebral-disk": "第5颈椎椎间盘",
+        "somakine:structure:sixth-cervical-intervertebral-disk": "第6颈椎椎间盘",
+        "somakine:structure:seventh-cervical-intervertebral-disk": "第7颈椎椎间盘",
+        "somakine:structure:first-thoracic-intervertebral-disk": "第1胸椎椎间盘",
+        "somakine:structure:second-thoracic-intervertebral-disk": "第2胸椎椎间盘",
+        "somakine:structure:third-thoracic-intervertebral-disk": "第3胸椎椎间盘",
+        "somakine:structure:fourth-thoracic-intervertebral-disk": "第4胸椎椎间盘",
+        "somakine:structure:fifth-thoracic-intervertebral-disk": "第5胸椎椎间盘",
+        "somakine:structure:sixth-thoracic-intervertebral-disk": "第6胸椎椎间盘",
+        "somakine:structure:seventh-thoracic-intervertebral-disk": "第7胸椎椎间盘",
+        "somakine:structure:eighth-thoracic-intervertebral-disk": "第8胸椎椎间盘",
+        "somakine:structure:ninth-thoracic-intervertebral-disk": "第9胸椎椎间盘",
+        "somakine:structure:tenth-thoracic-intervertebral-disk": "第10胸椎椎间盘",
+        "somakine:structure:eleventh-thoracic-intervertebral-disk": "第11胸椎椎间盘",
+        "somakine:structure:first-lumbar-intervertebral-disk": "第1腰椎椎间盘",
+        "somakine:structure:second-lumbar-intervertebral-disk": "第2腰椎椎间盘",
+        "somakine:structure:third-lumbar-intervertebral-disk": "第3腰椎椎间盘",
+        "somakine:structure:fourth-lumbar-intervertebral-disk": "第4腰椎椎间盘",
+        "somakine:structure:fifth-lumbar-intervertebral-disk": "第5腰椎椎间盘",
         "somakine:structure:tarsal-ligament": "跗骨韧带",
         "somakine:structure:plantar-tarsal-ligament": "足底跗骨韧带",
         "somakine:structure:long-plantar-ligament": "长跖韧带",
         "somakine:structure:calcaneal-tendon": "跟腱",
         "somakine:structure:stylohyoid-ligament": "茎突舌骨韧带",
-        "somakine:structure:intermediate-tendon": "中间腱"
+        "somakine:structure:intermediate-tendon": "中间腱",
+        "somakine:structure:flexor-retinaculum-of-wrist": "腕屈肌支持带",
+        "somakine:structure:interosseous-membrane-of-forearm": "前臂骨间膜",
+        "somakine:structure:interosseous-membrane-of-leg": "小腿骨间膜"
       },
       "aliases": {
         "somakine:region:head-neck": [

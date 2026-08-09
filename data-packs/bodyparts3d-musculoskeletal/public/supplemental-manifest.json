@@ -4,14 +4,6 @@
   "scope": "locomotor-connective",
   "entries": [
     {
-      "slug": "articular-disk-of-symphysis",
-      "type": "joint",
-      "regionId": "spine-trunk",
-      "laterality": "midline",
-      "source": { "tree": "isa", "fmaId": "FMA67396", "representationId": "BP7813" },
-      "label": { "en": "Articular disk of symphysis", "zh-CN": "联合关节盘" }
-    },
-    {
       "slug": "intervertebral-symphysis",
       "type": "joint",
       "regionId": "spine-trunk",
@@ -196,6 +188,182 @@
       "label": { "en": "Fifth lumbar intervertebral symphysis", "zh-CN": "第五腰椎椎间联合" }
     },
     {
+      "slug": "intervertebral-disk-of-axis",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA25058", "representationId": "BP10171" },
+      "label": { "en": "Intervertebral disk of axis", "zh-CN": "枢椎椎间盘" }
+    },
+    {
+      "slug": "third-cervical-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13896", "representationId": "BP10193" },
+      "label": { "en": "Third cervical intervertebral disk", "zh-CN": "第三颈椎椎间盘" }
+    },
+    {
+      "slug": "fourth-cervical-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13897", "representationId": "BP9923" },
+      "label": { "en": "Fourth cervical intervertebral disk", "zh-CN": "第四颈椎椎间盘" }
+    },
+    {
+      "slug": "fifth-cervical-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13898", "representationId": "BP9491" },
+      "label": { "en": "Fifth cervical intervertebral disk", "zh-CN": "第五颈椎椎间盘" }
+    },
+    {
+      "slug": "sixth-cervical-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13899", "representationId": "BP10187" },
+      "label": { "en": "Sixth cervical intervertebral disk", "zh-CN": "第六颈椎椎间盘" }
+    },
+    {
+      "slug": "seventh-cervical-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13900", "representationId": "BP9682" },
+      "label": { "en": "Seventh cervical intervertebral disk", "zh-CN": "第七颈椎椎间盘" }
+    },
+    {
+      "slug": "first-thoracic-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA10458", "representationId": "BP10175" },
+      "label": { "en": "First thoracic intervertebral disk", "zh-CN": "第一胸椎椎间盘" }
+    },
+    {
+      "slug": "second-thoracic-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13495", "representationId": "BP9815" },
+      "label": { "en": "Second thoracic intervertebral disk", "zh-CN": "第二胸椎椎间盘" }
+    },
+    {
+      "slug": "third-thoracic-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13500", "representationId": "BP10094" },
+      "label": { "en": "Third thoracic intervertebral disk", "zh-CN": "第三胸椎椎间盘" }
+    },
+    {
+      "slug": "fourth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13501", "representationId": "BP10223" },
+      "label": { "en": "Fourth thoracic intervertebral disk", "zh-CN": "第四胸椎椎间盘" }
+    },
+    {
+      "slug": "fifth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13502", "representationId": "BP9870" },
+      "label": { "en": "Fifth thoracic intervertebral disk", "zh-CN": "第五胸椎椎间盘" }
+    },
+    {
+      "slug": "sixth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13503", "representationId": "BP9889" },
+      "label": { "en": "Sixth thoracic intervertebral disk", "zh-CN": "第六胸椎椎间盘" }
+    },
+    {
+      "slug": "seventh-thoracic-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13504", "representationId": "BP9769" },
+      "label": { "en": "Seventh thoracic intervertebral disk", "zh-CN": "第七胸椎椎间盘" }
+    },
+    {
+      "slug": "eighth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13505", "representationId": "BP9994" },
+      "label": { "en": "Eighth thoracic intervertebral disk", "zh-CN": "第八胸椎椎间盘" }
+    },
+    {
+      "slug": "ninth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13506", "representationId": "BP9916" },
+      "label": { "en": "Ninth thoracic intervertebral disk", "zh-CN": "第九胸椎椎间盘" }
+    },
+    {
+      "slug": "tenth-thoracic-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13507", "representationId": "BP10128" },
+      "label": { "en": "Tenth thoracic intervertebral disk", "zh-CN": "第十胸椎椎间盘" }
+    },
+    {
+      "slug": "eleventh-thoracic-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA13508", "representationId": "BP9337" },
+      "label": { "en": "Eleventh thoracic intervertebral disk", "zh-CN": "第十一胸椎椎间盘" }
+    },
+    {
+      "slug": "first-lumbar-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA16033", "representationId": "BP10038" },
+      "label": { "en": "First lumbar intervertebral disk", "zh-CN": "第一腰椎椎间盘" }
+    },
+    {
+      "slug": "second-lumbar-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA16034", "representationId": "BP9907" },
+      "label": { "en": "Second lumbar intervertebral disk", "zh-CN": "第二腰椎椎间盘" }
+    },
+    {
+      "slug": "third-lumbar-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA16035", "representationId": "BP9567" },
+      "label": { "en": "Third lumbar intervertebral disk", "zh-CN": "第三腰椎椎间盘" }
+    },
+    {
+      "slug": "fourth-lumbar-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA16036", "representationId": "BP9688" },
+      "label": { "en": "Fourth lumbar intervertebral disk", "zh-CN": "第四腰椎椎间盘" }
+    },
+    {
+      "slug": "fifth-lumbar-intervertebral-disk",
+      "type": "joint",
+      "regionId": "spine-trunk",
+      "laterality": "midline",
+      "source": { "tree": "partof", "fmaId": "FMA16037", "representationId": "BP9968" },
+      "label": { "en": "Fifth lumbar intervertebral disk", "zh-CN": "第五腰椎椎间盘" }
+    },
+    {
       "slug": "tarsal-ligament",
       "type": "ligament",
       "regionId": "ankle-foot",
@@ -242,6 +410,30 @@
       "laterality": "variable",
       "source": { "tree": "isa", "fmaId": "FMA65410", "representationId": "BP6513" },
       "label": { "en": "Intermediate tendon", "zh-CN": "中间腱" }
+    },
+    {
+      "slug": "flexor-retinaculum-of-wrist",
+      "type": "ligament",
+      "regionId": "wrist-hand",
+      "laterality": "paired",
+      "source": { "tree": "isa", "fmaId": "FMA39988", "representationId": "BP8059" },
+      "label": { "en": "Flexor retinaculum of wrist", "zh-CN": "腕屈肌支持带" }
+    },
+    {
+      "slug": "interosseous-membrane-of-forearm",
+      "type": "ligament",
+      "regionId": "elbow-forearm",
+      "laterality": "paired",
+      "source": { "tree": "isa", "fmaId": "FMA23706", "representationId": "BP8264" },
+      "label": { "en": "Interosseous membrane of forearm", "zh-CN": "前臂骨间膜" }
+    },
+    {
+      "slug": "interosseous-membrane-of-leg",
+      "type": "ligament",
+      "regionId": "knee",
+      "laterality": "paired",
+      "source": { "tree": "isa", "fmaId": "FMA35187", "representationId": "BP8482" },
+      "label": { "en": "Interosseous membrane of leg", "zh-CN": "小腿骨间膜" }
     }
   ],
   "excluded": [

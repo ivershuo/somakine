@@ -13,9 +13,9 @@ test("real BodyParts3D pack has canonical bilingual whole-body coverage", () => 
   assert.deepEqual(validateDataPack(bodyParts3DMusculoskeletal), { valid: true, issues: [] });
   assert.deepEqual(bodyParts3DMusculoskeletalStats, {
     regions: 8,
-    structures: 180,
-    assets: 15,
-    coverage: { direct: 151, compound: 4, context: 0, unavailable: 25 },
+    structures: 204,
+    assets: 18,
+    coverage: { direct: 175, compound: 4, context: 0, unavailable: 25 },
   });
   const catalog = new SomakineCatalog(bodyParts3DMusculoskeletal);
   const humerus = catalog.structure("somakine:structure:humerus");
@@ -32,12 +32,18 @@ test("real BodyParts3D pack has canonical bilingual whole-body coverage", () => 
   assert.equal(calcanealTendon.externalIds.fma, "FMA51061");
   assert.equal(catalog.representation(calcanealTendon.id).mode, "direct");
   assert.equal(catalog.label(calcanealTendon.id, "zh-CN"), "跟腱");
+  // Paired supplemental whose OBJ elements carry no M suffix (stylohyoid ligament)
+  // must still resolve one instance per side via the geometry convention.
+  const stylohyoid = catalog.structure("somakine:structure:stylohyoid-ligament");
+  assert.equal(stylohyoid.laterality, "paired");
+  assert.equal(catalog.instancesFor(stylohyoid.id, { side: "left" }).length, 1);
+  assert.equal(catalog.instancesFor(stylohyoid.id, { side: "right" }).length, 1);
 });
 
 test("all copied BodyParts3D runtime assets match their manifest", async () => {
   const manifest = path.join(repositoryRoot, "data-packs/bodyparts3d-musculoskeletal/public/pack.json");
   const result = await runCommand("verify-assets", manifest);
-  assert.deepEqual(result, { ok: true, command: "verify-assets", data: { verified: 15 } });
+  assert.deepEqual(result, { ok: true, command: "verify-assets", data: { verified: 18 } });
 });
 
 test("real pack keeps the BodyParts3D attribution boundary explicit", () => {
@@ -58,6 +64,6 @@ test("supplemental manifest records the source comparison boundary", async () =>
       selected: report.sourceAudit.selectedRows,
       excluded: report.sourceAudit.excludedRows.length,
     },
-    { candidates: 72, selected: 30, excluded: 42 },
+    { candidates: 140, selected: 54, excluded: 86 },
   );
 });

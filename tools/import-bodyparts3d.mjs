@@ -51,6 +51,7 @@ const assetRecords = flattenAssets(manifest.assets);
 const assetByNode = indexAssetsByNode(assetRecords);
 const glbNodeNames = new Map();
 const regionCenters = new Map();
+const supplementalCenters = new Map();
 const assets = [];
 for (const record of assetRecords) {
   const filename = path.basename(record.file);
@@ -86,6 +87,8 @@ for (const record of supplementalAssets.values()) {
   const arrayBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
   assertSelfContainedGlb(arrayBuffer);
   glbNodeNames.set(path.basename(record.file), glbNodes(arrayBuffer));
+  const supplementalNodeCenters = await sideCentersOfGlb(arrayBuffer);
+  if (supplementalNodeCenters) supplementalCenters.set(path.basename(record.file), supplementalNodeCenters);
   assets.push({
     id: assetId(path.basename(record.file)),
     kind: "gltf",
@@ -192,15 +195,17 @@ for (const entry of supplementalEntries) {
   const structure = structureId(entry.slug);
   const asset = supplementalAssets.get(entry.regionId);
   if (!asset) throw new Error(`${entry.slug}: missing generated supplemental asset`);
+  const centers = supplementalCenters.get(path.basename(asset.file));
   const instanceIds = entry.elementIds.map((elementId) => {
     const tree = entry.source.tree;
     const nodeName = supplementalNodeName(entry.slug, tree, elementId);
     assertNode(glbNodeNames, asset, nodeName);
+    const centerX = centers?.get(THREE.PropertyBinding.sanitizeNodeName(nodeName));
     const instanceId = `somakine:instance:${entry.slug}-${elementId.toLowerCase()}`;
     meshInstances.push({
       id: instanceId,
       assetId: assetId(path.basename(asset.file)),
-      laterality: supplementalInstanceLaterality(entry.laterality, elementId),
+      laterality: supplementalInstanceLaterality(entry.laterality, elementId, centerX),
       selector: { kind: "node-name", value: nodeName },
     });
     return instanceId;
@@ -411,7 +416,7 @@ function auditSourceCoverage(trees, selectedEntries) {
     const tree = trees[treeName];
     for (const [fmaId, part] of tree.parts) {
       const elementIds = tree.elements.get(fmaId);
-      if (!elementIds?.length || !/\b(joint|ligament|tendon|symphysis|articular disk|discus)\b/iu.test(part.name)) continue;
+      if (!elementIds?.length || !/\b(joint|ligament|tendon|symphysis|articular disk|discus|disk|retinaculum|membrane)\b/iu.test(part.name)) continue;
       candidates.push({
         tree: treeName,
         fmaId,
@@ -787,10 +792,10 @@ function zhOrdinalToArabic(numeral) {
 
 function assertCoverage(packValue, regionalCoverage, selectedEntries) {
   const counts = coverageSummary(packValue);
-  if (counts.direct !== 151 || counts.compound !== 4 || counts.context !== 0 || counts.unavailable !== 25) {
+  if (counts.direct !== 175 || counts.compound !== 4 || counts.context !== 0 || counts.unavailable !== 25) {
     throw new Error(`Unexpected canonical coverage: ${JSON.stringify(counts)}`);
   }
-  if (selectedEntries.length !== 30) throw new Error(`Unexpected supplemental entry count: ${selectedEntries.length}`);
+  if (selectedEntries.length !== 54) throw new Error(`Unexpected supplemental entry count: ${selectedEntries.length}`);
   const regional = Object.fromEntries(["direct", "compound", "context"].map((mode) => [mode, regionalCoverage.filter((entry) => entry.mode === mode).length]));
   if (regional.direct !== 123 || regional.compound !== 4 || regional.context !== 25) throw new Error(`Unexpected regional coverage: ${JSON.stringify(regional)}`);
   for (const slug of ["humerus", "femur"]) {
@@ -878,8 +883,15 @@ function supplementalNodeName(slug, tree, elementId) {
   return `supplemental:${slug}:${tree}:${elementId}`;
 }
 
-function supplementalInstanceLaterality(entryLaterality, elementId) {
-  if (entryLaterality === "paired") return elementId.endsWith("M") ? "left" : "right";
+function supplementalInstanceLaterality(entryLaterality, elementId, centerX) {
+  if (entryLaterality === "paired") {
+    // The M-suffix is the primary left/right marker. Bilateral pairs whose OBJ
+    // elements carry no M suffix (e.g. stylohyoid ligament) fall back to the
+    // same geometry convention as paired bones: subject LEFT is at +x.
+    if (elementId.endsWith("M")) return "left";
+    if (centerX === undefined) return "right";
+    return centerX > LATERALITY_MIDLINE_EPSILON ? "left" : "right";
+  }
   if (entryLaterality === "left" || entryLaterality === "right") return entryLaterality;
   return "none";
 }
