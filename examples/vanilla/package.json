@@ -12,7 +12,7 @@
     "@somakine/core": "0.2.0-alpha.0",
     "@somakine/bodyparts3d-musculoskeletal": "0.2.0-alpha.0",
     "@somakine/viewer": "0.2.0-alpha.0",
-    "three": "^0.181.2"
+    "three": "^0.185.1"
   },
   "devDependencies": {
     "vite": "^6.0.0"
