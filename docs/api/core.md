@@ -167,6 +167,7 @@ interface Structure {
   externalIds: Record<string, string>; // e.g. { "FMA": "24979" }
   sourceIds: string[];
   reviewState: ReviewState;
+  groups?: string[];                  // optional curated tags, e.g. "primary", "rotator-cuff"
 }
 
 interface Relation {
@@ -418,17 +419,21 @@ for (const region of catalog.regions()) {
 ### `.structures(options)`
 
 ```ts
-structures(options?: { regionId?: RegionId; type?: StructureType }): readonly Structure[]
+structures(options?: { regionId?: RegionId; type?: StructureType; groups?: readonly string[] }): readonly Structure[]
 ```
 
-All structures, optionally filtered by region and/or type, sorted by `id`. A
-structure can belong to multiple regions.
+All structures, optionally filtered by region, type, and/or group, sorted by
+`id`. A structure can belong to multiple regions. The `groups` filter matches a
+structure carrying **any** requested group (union semantics) — use it to query
+curated prominence or functional groupings, e.g. `["primary"]` for the
+default-renderable landmark muscles.
 
 ```ts
 catalog.structures();                                       // everything
 catalog.structures({ type: "bone" });                       // all bones
 catalog.structures({ regionId: "somakine:region:knee" });   // knee structures
-catalog.structures({ regionId: "somakine:region:knee", type: "bone" });
+catalog.structures({ type: "muscle", groups: ["primary"] }); // landmark muscles
+catalog.structures({ groups: ["rotator-cuff", "hamstrings"] }); // union of both
 ```
 
 ### `.structure(id)`

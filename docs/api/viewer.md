@@ -80,6 +80,7 @@ interface CreateSomakineOptions {
   locale?: string;                          // default "en"
   initialViewDirection?: readonly [number, number, number];
   initialViewUp?: readonly [number, number, number];
+  initialVisibleStructureIds?: readonly StructureId[]; // default: whole body
   signal?: AbortSignal;
   assetResolver?: AssetResolver;
   onSelection?: (selection: ViewerSelection) => void;
@@ -96,6 +97,7 @@ interface CreateSomakineOptions {
 | `locale` | Initial locale for labels and messages. Defaults to `"en"`. |
 | `initialViewDirection` | Initial camera direction in the pack's coordinate system. Defaults to `[0, 0.2, 1]`. |
 | `initialViewUp` | Up axis used by `OrbitControls`. Defaults to `[0, 1, 0]`. Pass a non-parallel vector for Z-up packs (for example `[0, 0, 1]` for BodyParts3D). |
+| `initialVisibleStructureIds` | Structures visible immediately on load; everything else starts hidden — e.g. bones plus only the primary muscles — so a sparse default render never flashes a fully-covered body. Ids with no geometry (`context`/`unavailable`) are ignored. Omit to show the whole body. |
 | `signal` | Abort the entire initialization. An aborted init disposes everything and rejects with `AbortError`. |
 | `assetResolver` | Custom GLB byte loader. Falls back to `defaultAssetResolver`. |
 | `onSelection` | Fires for single-structure selections (programmatic or click). |
@@ -147,6 +149,14 @@ interface ViewerSelection {
 type ViewerSelectionGroup = readonly ViewerSelection[];
 
 type StructureSide = "none" | "left" | "right" | "bilateral";
+
+interface StructurePick {
+  structure: Structure;      // the canonical structure record
+  label: string;             // localized label for the active locale
+  coverage: CoverageMode;    // the representation's coverage mode
+  side: StructureSide;       // which side of the structure the pick hit
+  distance: number;          // raycast distance in world units; lower is nearer
+}
 ```
 
 `onSelection` receives a single `ViewerSelection` for one-structure selections.
@@ -235,6 +245,8 @@ interface SomakineViewer {
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
+  setLayerStyle(type: StructureType, style: StructureStyle | null): void;
+  pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
   reset(): void;
   dispose(): void;
@@ -422,6 +434,41 @@ viewer.setStructureStyle("somakine:structure:femur", null); // restore
 viewer.setStructureStyle("somakine:structure:femur", { color: "#e19a5b" }, { side: "left" });
 ```
 
+#### `.setLayerStyle(type, style)`
+
+```ts
+setLayerStyle(type: StructureType, style: StructureStyle | null): void
+```
+
+Applies (or, with `null`, resets) a material style to **every** structure of a
+type in one call — the bulk form of `setStructureStyle`. Use it to ghost an
+occluding layer so the tissue underneath shows through:
+
+```ts
+viewer.setLayerStyle("muscle", { opacity: 0.2, transparent: true }); // ghost all muscles
+viewer.setLayerStyle("muscle", null);                                // restore
+```
+
+#### `.pickAt(clientX, clientY)`
+
+```ts
+pickAt(clientX: number, clientY: number): readonly StructurePick[]
+```
+
+All **visible** structures under a screen point, nearest first, including ones
+occluded by overlapping tissue — a host can build a cycle/picker UI that reaches
+past overlapping muscles without changing the viewer selection. Picks are
+deduplicated per structure-and-side (a paired structure under the cursor yields
+one `left` and one `right` entry). Screen coordinates match pointer events
+(`event.clientX` / `event.clientY`).
+
+```ts
+viewer.canvas.addEventListener("click", (event) => {
+  const [top, ...covered] = viewer.pickAt(event.clientX, event.clientY);
+  // top is what a normal click would select; covered is what lies beneath it.
+});
+```
+
 #### `.showBody()`
 
 ```ts
@@ -517,6 +564,26 @@ function pickStructureHit(
 Returns the nearest raycast hit that belongs to a currently visible structure.
 Three.js raycasting ignores `Object3D.visible`, so without this filter a hit on a
 structure hidden by `setLayer`/`setVisible`/`focus*` would still be selectable.
+
+### `visibleStructureHits(hits, isVisible)`
+
+```ts
+interface StructureHit {
+  object: THREE.Object3D;
+  structureId: StructureId;
+  distance: number;
+}
+
+function visibleStructureHits(
+  hits: ReadonlyArray<THREE.Intersection>,
+  isVisible: (id: StructureId) => boolean,
+): StructureHit[]
+```
+
+All visible hits, deduplicated per structure-and-side and ordered nearest-first
+(raycast order) — the core of `pickAt`. Occluded-but-visible structures are kept
+so hosts can reach past overlapping muscles; hits on hidden structures and hits
+without a structure id are skipped.
 
 ## Camera helpers
 
