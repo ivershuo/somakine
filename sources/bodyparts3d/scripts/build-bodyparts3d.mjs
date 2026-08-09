@@ -35,9 +35,12 @@ const CONTEXT_RELATIONSHIPS = new Set([
 ]);
 const ELEMENT_ID = /^FJ\d+M?$/;
 const ATLAS_MAX_BYTES = 5 * 1024 * 1024;
-const REGION_MAX_BYTES = 5 * 1024 * 1024;
-const REGION_MAX_VERTICES = 150_000;
-const REGION_MAX_GPU_BYTES = 6 * 1024 * 1024;
+// Per-GLB and cumulative route budget per region. The spine-trunk base already
+// weighs 4.6 MB, and its fitness muscle supplements (external oblique ~4.4 MB)
+// push base + largest supplement to ~9 MB, 255K vertices, ~8.9 MB GPU.
+const REGION_MAX_BYTES = 10 * 1024 * 1024;
+const REGION_MAX_VERTICES = 300_000;
+const REGION_MAX_GPU_BYTES = 10 * 1024 * 1024;
 const SHOULDER_LOD_REMOVAL_RATIO = 0.18;
 const simplifyModifier = new SimplifyModifier();
 
@@ -73,12 +76,24 @@ try {
     assets.regions[regionId] = await exportAsset(stagingRoot, regionId, nodes);
   }
 
-  const compoundByRegion = new Map(graph.regions.map((region) => [region.id, []]));
-  for (const node of compoundEntries) compoundByRegion.get(node.regionId)?.push(node);
-  for (const [regionId, nodes] of compoundByRegion) {
-    if (nodes.length === 0) continue;
-    const asset = await exportAsset(stagingRoot, `supplement-${regionId}-muscle`, nodes);
-    (assets.supplements[regionId] ??= []).push(asset);
+  // Aggregate compound muscles per region, split by an optional authored
+  // assetGroup (e.g. spine-trunk -> pectorals / abdominals / erector-spinae) so
+  // a region ships several smaller muscle GLBs instead of one oversized one.
+  const compoundByRegion = new Map(graph.regions.map((region) => [region.id, new Map()]));
+  for (const node of compoundEntries) {
+    const groups = compoundByRegion.get(node.regionId);
+    if (!groups) continue;
+    const key = node.assetGroup ?? "";
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(node);
+  }
+  for (const [regionId, groups] of compoundByRegion) {
+    for (const [assetGroup, nodes] of groups) {
+      if (nodes.length === 0) continue;
+      const suffix = assetGroup ? `-${assetGroup}` : "";
+      const asset = await exportAsset(stagingRoot, `supplement-${regionId}-muscle${suffix}`, nodes);
+      (assets.supplements[regionId] ??= []).push(asset);
+    }
   }
 
   const coverage = resolved.map(
@@ -258,6 +273,7 @@ function resolveMappings(config, sourceGraph, trees) {
       mode: entry.mode,
       meshSources,
       ...(entry.reviewReason ? { reviewReason: entry.reviewReason } : {}),
+      ...(entry.assetGroup ? { assetGroup: entry.assetGroup } : {}),
       elementSources,
     };
   });

@@ -15,7 +15,7 @@
     "transform": "rotate -90 degrees around X, then scale by 0.001"
   },
   "modifications": [
-    "Mapped all 195 public graph structures: 123 direct, 47 compound, and 25 contextual.",
+    "Mapped all 203 public graph structures: 123 direct, 51 compound, and 29 contextual.",
     "Selected exact source elements from the verified BodyParts3D 4.0 IS-A and PART-OF archives.",
     "Combined direct meshes into eight region GLBs and packaged compound structures as lazy region supplements.",
     "Applied a reviewed 18% vertex-removal web LOD to shoulder meshes so base plus first supplement stays inside the cumulative region budget.",
@@ -3627,6 +3627,166 @@
         }
       ],
       "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "spine-trunk:pectoralis-major",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA34686",
+          "representationId": "BP7864",
+          "name": "zone of pectoralis major",
+          "elementIds": [
+            "FJ1446",
+            "FJ1446M",
+            "FJ1464",
+            "FJ1464M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "spine-trunk:pectoralis-minor",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13109",
+          "representationId": "BP9039",
+          "name": "pectoralis minor",
+          "elementIds": [
+            "FJ1456",
+            "FJ1456M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "spine-trunk:external-oblique",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13335",
+          "representationId": "BP8155",
+          "name": "external oblique",
+          "elementIds": [
+            "FJ1452",
+            "FJ1452M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "spine-trunk:erector-spinae",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA77177",
+          "representationId": "BP8050",
+          "name": "iliocostalis",
+          "elementIds": [
+            "FJ1526",
+            "FJ1526M",
+            "FJ1527",
+            "FJ1527M",
+            "FJ1528",
+            "FJ1528M"
+          ]
+        },
+        {
+          "tree": "isa",
+          "fmaId": "FMA77178",
+          "representationId": "BP8987",
+          "name": "longissimus",
+          "elementIds": [
+            "FJ1533",
+            "FJ1533M",
+            "FJ1534",
+            "FJ1534M",
+            "FJ1535",
+            "FJ1535M"
+          ]
+        },
+        {
+          "tree": "isa",
+          "fmaId": "FMA77179",
+          "representationId": "BP8423",
+          "name": "spinalis",
+          "elementIds": [
+            "FJ1543",
+            "FJ1543M",
+            "FJ1544",
+            "FJ1544M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "spine-trunk:rectus-abdominis",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "mode": "context",
+      "hasDirectMesh": false,
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ],
+      "contextRelationship": "muscle-and-attachment-region"
+    },
+    {
+      "nodeId": "spine-trunk:internal-oblique",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "mode": "context",
+      "hasDirectMesh": false,
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ],
+      "contextRelationship": "muscle-and-attachment-region"
+    },
+    {
+      "nodeId": "spine-trunk:transversus-abdominis",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "mode": "context",
+      "hasDirectMesh": false,
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ],
+      "contextRelationship": "muscle-and-attachment-region"
+    },
+    {
+      "nodeId": "spine-trunk:latissimus-dorsi",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "mode": "context",
+      "hasDirectMesh": false,
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ],
+      "contextRelationship": "muscle-and-attachment-region"
     }
   ],
   "assets": {
@@ -7001,6 +7161,180 @@
               "elementIds": [
                 "FJ1505",
                 "FJ1505M"
+              ]
+            }
+          ]
+        }
+      ],
+      "spine-trunk": [
+        {
+          "file": "/static/bodyparts3d/supplement-spine-trunk-muscle-pectorals.glb",
+          "bytes": 859548,
+          "sha256": "558104c41f2c366469d4f8ef742d06ce351f3bcf7d5bc75808dbf85026b64031",
+          "geometry": {
+            "vertices": 26467,
+            "triangles": 36236,
+            "gpuBytes": 852624
+          },
+          "entities": [
+            {
+              "nodeId": "spine-trunk:pectoralis-major",
+              "regionId": "spine-trunk",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA34686",
+                  "representationId": "BP7864",
+                  "name": "zone of pectoralis major",
+                  "elementIds": [
+                    "FJ1446",
+                    "FJ1446M",
+                    "FJ1464",
+                    "FJ1464M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1446",
+                "FJ1446M",
+                "FJ1464",
+                "FJ1464M"
+              ]
+            },
+            {
+              "nodeId": "spine-trunk:pectoralis-minor",
+              "regionId": "spine-trunk",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA13109",
+                  "representationId": "BP9039",
+                  "name": "pectoralis minor",
+                  "elementIds": [
+                    "FJ1456",
+                    "FJ1456M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1456",
+                "FJ1456M"
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/static/bodyparts3d/supplement-spine-trunk-muscle-abdominals.glb",
+          "bytes": 4411700,
+          "sha256": "96c1d6fef5b0068d74f8be2fbc435a8c86bb0f5a99e85e2d814b6cb5ccb1448f",
+          "geometry": {
+            "vertices": 127800,
+            "triangles": 223652,
+            "gpuBytes": 4409112
+          },
+          "entities": [
+            {
+              "nodeId": "spine-trunk:external-oblique",
+              "regionId": "spine-trunk",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA13335",
+                  "representationId": "BP8155",
+                  "name": "external oblique",
+                  "elementIds": [
+                    "FJ1452",
+                    "FJ1452M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1452",
+                "FJ1452M"
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/static/bodyparts3d/supplement-spine-trunk-muscle-erector-spinae.glb",
+          "bytes": 2732584,
+          "sha256": "526864ef63a0355128a5c9f10c8cc9d429971e1fb9b765db4a3be1bad6239f14",
+          "geometry": {
+            "vertices": 85068,
+            "triangles": 112176,
+            "gpuBytes": 2714688
+          },
+          "entities": [
+            {
+              "nodeId": "spine-trunk:erector-spinae",
+              "regionId": "spine-trunk",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA77177",
+                  "representationId": "BP8050",
+                  "name": "iliocostalis",
+                  "elementIds": [
+                    "FJ1526",
+                    "FJ1526M",
+                    "FJ1527",
+                    "FJ1527M",
+                    "FJ1528",
+                    "FJ1528M"
+                  ]
+                },
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA77178",
+                  "representationId": "BP8987",
+                  "name": "longissimus",
+                  "elementIds": [
+                    "FJ1533",
+                    "FJ1533M",
+                    "FJ1534",
+                    "FJ1534M",
+                    "FJ1535",
+                    "FJ1535M"
+                  ]
+                },
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA77179",
+                  "representationId": "BP8423",
+                  "name": "spinalis",
+                  "elementIds": [
+                    "FJ1543",
+                    "FJ1543M",
+                    "FJ1544",
+                    "FJ1544M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1526",
+                "FJ1526M",
+                "FJ1527",
+                "FJ1527M",
+                "FJ1528",
+                "FJ1528M",
+                "FJ1533",
+                "FJ1533M",
+                "FJ1534",
+                "FJ1534M",
+                "FJ1535",
+                "FJ1535M",
+                "FJ1543",
+                "FJ1543M",
+                "FJ1544",
+                "FJ1544M"
               ]
             }
           ]

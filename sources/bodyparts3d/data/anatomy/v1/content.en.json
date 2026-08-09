@@ -2421,6 +2421,78 @@
         "name": "assertion:ankle-foot:extensor-digitorum-longus:name",
         "summary": "assertion:ankle-foot:extensor-digitorum-longus:summary"
       }
+    },
+    "spine-trunk:pectoralis-major": {
+      "name": "Pectoralis major",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:pectoralis-major:name",
+        "summary": "assertion:spine-trunk:pectoralis-major:summary"
+      }
+    },
+    "spine-trunk:pectoralis-minor": {
+      "name": "Pectoralis minor",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:pectoralis-minor:name",
+        "summary": "assertion:spine-trunk:pectoralis-minor:summary"
+      }
+    },
+    "spine-trunk:external-oblique": {
+      "name": "External oblique",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:external-oblique:name",
+        "summary": "assertion:spine-trunk:external-oblique:summary"
+      }
+    },
+    "spine-trunk:erector-spinae": {
+      "name": "Erector spinae",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:erector-spinae:name",
+        "summary": "assertion:spine-trunk:erector-spinae:summary"
+      }
+    },
+    "spine-trunk:rectus-abdominis": {
+      "name": "Rectus abdominis",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:rectus-abdominis:name",
+        "summary": "assertion:spine-trunk:rectus-abdominis:summary"
+      }
+    },
+    "spine-trunk:internal-oblique": {
+      "name": "Internal oblique",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:internal-oblique:name",
+        "summary": "assertion:spine-trunk:internal-oblique:summary"
+      }
+    },
+    "spine-trunk:transversus-abdominis": {
+      "name": "Transversus abdominis",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:transversus-abdominis:name",
+        "summary": "assertion:spine-trunk:transversus-abdominis:summary"
+      }
+    },
+    "spine-trunk:latissimus-dorsi": {
+      "name": "Latissimus dorsi",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:latissimus-dorsi:name",
+        "summary": "assertion:spine-trunk:latissimus-dorsi:summary"
+      }
     }
   }
 }

@@ -4,7 +4,7 @@ const budgets = new Map([
   ["packages/core/dist/index.js", 40_000],
   ["packages/viewer/dist/index.js", 80_000],
   ["data-packs/musculoskeletal-basic/dist/index.js", 100_000],
-  ["data-packs/bodyparts3d-musculoskeletal/dist/generated.js", 450_000],
+  ["data-packs/bodyparts3d-musculoskeletal/dist/generated.js", 460_000],
   ["data-packs/bodyparts3d-musculoskeletal/public/pack.json", 400_000]
 ]);
 const failures = [];
@@ -16,7 +16,7 @@ if (failures.length) throw new Error(failures.join("\n"));
 const assetDirectory = "data-packs/bodyparts3d-musculoskeletal/public/assets/bodyparts3d";
 const assetFiles = (await readdir(assetDirectory)).filter((file) => file.endsWith(".glb"));
 const assetBytes = (await Promise.all(assetFiles.map((file) => stat(`${assetDirectory}/${file}`)))).reduce((total, info) => total + info.size, 0);
-if (assetFiles.length !== 20) failures.push(`expected 20 BodyParts3D GLBs, received ${assetFiles.length}`);
-if (assetBytes > 30_000_000) failures.push(`BodyParts3D runtime assets exceed 30 MB: ${assetBytes}`);
+if (assetFiles.length !== 23) failures.push(`expected 23 BodyParts3D GLBs, received ${assetFiles.length}`);
+if (assetBytes > 36_000_000) failures.push(`BodyParts3D runtime assets exceed 36 MB: ${assetBytes}`);
 if (failures.length) throw new Error(failures.join("\n"));
 console.log("distribution size budgets passed");

@@ -604,6 +604,29 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:erector-spinae",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA77177",
+        "fma:2": "FMA77178",
+        "fma:3": "FMA77179",
+        "bodyParts3D": "BP8050",
+        "bodyParts3D:2": "BP8423",
+        "bodyParts3D:3": "BP8987"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "erector-spinae"
+      ]
+    },
+    {
       "id": "somakine:structure:erector-spinae-tendon",
       "type": "tendon",
       "laterality": "variable",
@@ -711,6 +734,25 @@ export const bodyParts3DMusculoskeletal: DataPack = {
         "bodyparts3d-4"
       ],
       "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:external-oblique",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13335",
+        "bodyParts3D": "BP8155"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "abdominals"
+      ]
     },
     {
       "id": "somakine:structure:femur",
@@ -1433,6 +1475,24 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:internal-oblique",
+      "type": "muscle",
+      "laterality": "variable",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13334"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "abdominals"
+      ]
+    },
+    {
       "id": "somakine:structure:lacrimal-bone",
       "type": "bone",
       "laterality": "paired",
@@ -1463,6 +1523,24 @@ export const bodyParts3DMusculoskeletal: DataPack = {
         "bodyparts3d-4"
       ],
       "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:latissimus-dorsi",
+      "type": "muscle",
+      "laterality": "variable",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13357"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "back"
+      ]
     },
     {
       "id": "somakine:structure:levator-scapulae",
@@ -1927,6 +2005,44 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:pectoralis-major",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA34686",
+        "bodyParts3D": "BP7864"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "pectorals"
+      ]
+    },
+    {
+      "id": "somakine:structure:pectoralis-minor",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13109",
+        "bodyParts3D": "BP9039"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "pectorals"
+      ]
+    },
+    {
       "id": "somakine:structure:pelvis",
       "type": "bone",
       "laterality": "variable",
@@ -2248,6 +2364,24 @@ export const bodyParts3DMusculoskeletal: DataPack = {
         "bodyparts3d-4"
       ],
       "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:rectus-abdominis",
+      "type": "muscle",
+      "laterality": "variable",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA9628"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "abdominals"
+      ]
     },
     {
       "id": "somakine:structure:rhomboid-major",
@@ -2991,6 +3125,24 @@ export const bodyParts3DMusculoskeletal: DataPack = {
         "bodyparts3d-4"
       ],
       "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:transversus-abdominis",
+      "type": "muscle",
+      "laterality": "variable",
+      "regionIds": [
+        "somakine:region:spine-trunk"
+      ],
+      "externalIds": {
+        "fma": "FMA13870"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "abdominals"
+      ]
     },
     {
       "id": "somakine:structure:trapezium",
@@ -4289,6 +4441,54 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "licenseId": "CC-BY-4.0"
     },
     {
+      "id": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-abdominals",
+      "kind": "gltf",
+      "uri": "assets/bodyparts3d/supplement-spine-trunk-muscle-abdominals.glb",
+      "mediaType": "model/gltf-binary",
+      "sha256": "96c1d6fef5b0068d74f8be2fbc435a8c86bb0f5a99e85e2d814b6cb5ccb1448f",
+      "bytes": 4411700,
+      "geometry": {
+        "vertices": 127800,
+        "gpuBytes": 4409112
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "licenseId": "CC-BY-4.0"
+    },
+    {
+      "id": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "kind": "gltf",
+      "uri": "assets/bodyparts3d/supplement-spine-trunk-muscle-erector-spinae.glb",
+      "mediaType": "model/gltf-binary",
+      "sha256": "526864ef63a0355128a5c9f10c8cc9d429971e1fb9b765db4a3be1bad6239f14",
+      "bytes": 2732584,
+      "geometry": {
+        "vertices": 85068,
+        "gpuBytes": 2714688
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "licenseId": "CC-BY-4.0"
+    },
+    {
+      "id": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-pectorals",
+      "kind": "gltf",
+      "uri": "assets/bodyparts3d/supplement-spine-trunk-muscle-pectorals.glb",
+      "mediaType": "model/gltf-binary",
+      "sha256": "558104c41f2c366469d4f8ef742d06ce351f3bcf7d5bc75808dbf85026b64031",
+      "bytes": 859548,
+      "geometry": {
+        "vertices": 26467,
+        "gpuBytes": 852624
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "licenseId": "CC-BY-4.0"
+    },
+    {
       "id": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
       "kind": "gltf",
       "uri": "assets/bodyparts3d/supplement-wrist-hand-muscle.glb",
@@ -4941,6 +5141,150 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       }
     },
     {
+      "id": "somakine:instance:erector-spinae-fj1526",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1526"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1526m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1526M"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1527",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1527"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1527m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1527M"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1528",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1528"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1528m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1528M"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1533",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1533"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1533m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1533M"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1534",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1534"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1534m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1534M"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1535",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1535"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1535m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1535M"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1543",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1543"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1543m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1543M"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1544",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1544"
+      }
+    },
+    {
+      "id": "somakine:instance:erector-spinae-fj1544m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-erector-spinae",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:erector-spinae:isa:FJ1544M"
+      }
+    },
+    {
       "id": "somakine:instance:ethmoid",
       "assetId": "somakine:asset:bodyparts3d-4:head-neck",
       "laterality": "none",
@@ -5055,6 +5399,24 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "selector": {
         "kind": "node-name",
         "value": "ankle-foot:extensor-digitorum-longus:isa:FJ1406M"
+      }
+    },
+    {
+      "id": "somakine:instance:external-oblique-fj1452",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-abdominals",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:external-oblique:isa:FJ1452"
+      }
+    },
+    {
+      "id": "somakine:instance:external-oblique-fj1452m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-abdominals",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:external-oblique:isa:FJ1452M"
       }
     },
     {
@@ -6144,6 +6506,60 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "selector": {
         "kind": "node-name",
         "value": "knee:patella:isa:FJ3381"
+      }
+    },
+    {
+      "id": "somakine:instance:pectoralis-major-fj1446",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-pectorals",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:pectoralis-major:isa:FJ1446"
+      }
+    },
+    {
+      "id": "somakine:instance:pectoralis-major-fj1446m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-pectorals",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:pectoralis-major:isa:FJ1446M"
+      }
+    },
+    {
+      "id": "somakine:instance:pectoralis-major-fj1464",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-pectorals",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:pectoralis-major:isa:FJ1464"
+      }
+    },
+    {
+      "id": "somakine:instance:pectoralis-major-fj1464m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-pectorals",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:pectoralis-major:isa:FJ1464M"
+      }
+    },
+    {
+      "id": "somakine:instance:pectoralis-minor-fj1456",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-pectorals",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:pectoralis-minor:isa:FJ1456"
+      }
+    },
+    {
+      "id": "somakine:instance:pectoralis-minor-fj1456m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-muscle-pectorals",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "spine-trunk:pectoralis-minor:isa:FJ1456M"
       }
     },
     {
@@ -8341,6 +8757,34 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:erector-spinae",
+      "structureId": "somakine:structure:erector-spinae",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:erector-spinae-fj1526",
+        "somakine:instance:erector-spinae-fj1526m",
+        "somakine:instance:erector-spinae-fj1527",
+        "somakine:instance:erector-spinae-fj1527m",
+        "somakine:instance:erector-spinae-fj1528",
+        "somakine:instance:erector-spinae-fj1528m",
+        "somakine:instance:erector-spinae-fj1533",
+        "somakine:instance:erector-spinae-fj1533m",
+        "somakine:instance:erector-spinae-fj1534",
+        "somakine:instance:erector-spinae-fj1534m",
+        "somakine:instance:erector-spinae-fj1535",
+        "somakine:instance:erector-spinae-fj1535m",
+        "somakine:instance:erector-spinae-fj1543",
+        "somakine:instance:erector-spinae-fj1543m",
+        "somakine:instance:erector-spinae-fj1544",
+        "somakine:instance:erector-spinae-fj1544m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:erector-spinae-tendon",
       "structureId": "somakine:structure:erector-spinae-tendon",
       "mode": "unavailable",
@@ -8429,6 +8873,20 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "instanceIds": [
         "somakine:instance:extensor-digitorum-longus-fj1406",
         "somakine:instance:extensor-digitorum-longus-fj1406m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:external-oblique",
+      "structureId": "somakine:structure:external-oblique",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:external-oblique-fj1452",
+        "somakine:instance:external-oblique-fj1452m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -9045,6 +9503,17 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:internal-oblique",
+      "structureId": "somakine:structure:internal-oblique",
+      "mode": "unavailable",
+      "instanceIds": [],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:lacrimal-bone",
       "structureId": "somakine:structure:lacrimal-bone",
       "mode": "direct",
@@ -9066,6 +9535,17 @@ export const bodyParts3DMusculoskeletal: DataPack = {
         "somakine:instance:lateral-cuneiform-bone-fj3267",
         "somakine:instance:lateral-cuneiform-bone-fj3373"
       ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:latissimus-dorsi",
+      "structureId": "somakine:structure:latissimus-dorsi",
+      "mode": "unavailable",
+      "instanceIds": [],
       "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
@@ -9470,6 +9950,36 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:pectoralis-major",
+      "structureId": "somakine:structure:pectoralis-major",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:pectoralis-major-fj1446",
+        "somakine:instance:pectoralis-major-fj1446m",
+        "somakine:instance:pectoralis-major-fj1464",
+        "somakine:instance:pectoralis-major-fj1464m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:pectoralis-minor",
+      "structureId": "somakine:structure:pectoralis-minor",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:pectoralis-minor-fj1456",
+        "somakine:instance:pectoralis-minor-fj1456m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:pelvis",
       "structureId": "somakine:structure:pelvis",
       "mode": "direct",
@@ -9745,6 +10255,17 @@ export const bodyParts3DMusculoskeletal: DataPack = {
         "somakine:instance:radius-fj3277",
         "somakine:instance:radius-fj3349"
       ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:rectus-abdominis",
+      "structureId": "somakine:structure:rectus-abdominis",
+      "mode": "unavailable",
+      "instanceIds": [],
       "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
@@ -10358,6 +10879,17 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:tibiofemoral-joint",
       "structureId": "somakine:structure:tibiofemoral-joint",
+      "mode": "unavailable",
+      "instanceIds": [],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:transversus-abdominis",
+      "structureId": "somakine:structure:transversus-abdominis",
       "mode": "unavailable",
       "instanceIds": [],
       "contextStructureIds": [],
@@ -11435,6 +11967,14 @@ export const bodyParts3DMusculoskeletal: DataPack = {
         "somakine:structure:flexor-digitorum-longus": "Flexor digitorum longus",
         "somakine:structure:flexor-digitorum-brevis": "Flexor digitorum brevis",
         "somakine:structure:extensor-digitorum-longus": "Extensor digitorum longus",
+        "somakine:structure:pectoralis-major": "Pectoralis major",
+        "somakine:structure:pectoralis-minor": "Pectoralis minor",
+        "somakine:structure:external-oblique": "External oblique",
+        "somakine:structure:erector-spinae": "Erector spinae",
+        "somakine:structure:rectus-abdominis": "Rectus abdominis",
+        "somakine:structure:internal-oblique": "Internal oblique",
+        "somakine:structure:transversus-abdominis": "Transversus abdominis",
+        "somakine:structure:latissimus-dorsi": "Latissimus dorsi",
         "somakine:structure:intervertebral-symphysis": "Intervertebral symphysis",
         "somakine:structure:intervertebral-symphysis-of-axis": "Intervertebral symphysis of axis",
         "somakine:structure:third-cervical-intervertebral-symphysis": "Third cervical intervertebral symphysis",
@@ -11738,6 +12278,14 @@ export const bodyParts3DMusculoskeletal: DataPack = {
         "somakine:structure:flexor-digitorum-longus": "趾长屈肌",
         "somakine:structure:flexor-digitorum-brevis": "趾短屈肌",
         "somakine:structure:extensor-digitorum-longus": "趾长伸肌",
+        "somakine:structure:pectoralis-major": "胸大肌",
+        "somakine:structure:pectoralis-minor": "胸小肌",
+        "somakine:structure:external-oblique": "腹外斜肌",
+        "somakine:structure:erector-spinae": "竖脊肌",
+        "somakine:structure:rectus-abdominis": "腹直肌",
+        "somakine:structure:internal-oblique": "腹内斜肌",
+        "somakine:structure:transversus-abdominis": "腹横肌",
+        "somakine:structure:latissimus-dorsi": "背阔肌",
         "somakine:structure:intervertebral-symphysis": "椎间联合",
         "somakine:structure:intervertebral-symphysis-of-axis": "寰枢椎间联合",
         "somakine:structure:third-cervical-intervertebral-symphysis": "第3颈椎椎间联合",
@@ -11842,12 +12390,12 @@ export const bodyParts3DMusculoskeletal: DataPack = {
 
 export const bodyParts3DMusculoskeletalStats = {
   "regions": 8,
-  "structures": 247,
-  "assets": 20,
+  "structures": 255,
+  "assets": 23,
   "coverage": {
     "direct": 175,
-    "compound": 47,
+    "compound": 51,
     "context": 0,
-    "unavailable": 25
+    "unavailable": 29
   }
 } as const;

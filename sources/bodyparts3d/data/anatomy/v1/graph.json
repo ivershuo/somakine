@@ -2423,6 +2423,102 @@
       "type": "muscle",
       "role": "",
       "externalIds": {}
+    },
+    {
+      "id": "spine-trunk:pectoralis-major",
+      "slug": "spine-trunk-pectoralis-major",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "pectorals"
+      ]
+    },
+    {
+      "id": "spine-trunk:pectoralis-minor",
+      "slug": "spine-trunk-pectoralis-minor",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "pectorals"
+      ]
+    },
+    {
+      "id": "spine-trunk:external-oblique",
+      "slug": "spine-trunk-external-oblique",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "abdominals"
+      ]
+    },
+    {
+      "id": "spine-trunk:erector-spinae",
+      "slug": "spine-trunk-erector-spinae",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "erector-spinae"
+      ]
+    },
+    {
+      "id": "spine-trunk:rectus-abdominis",
+      "slug": "spine-trunk-rectus-abdominis",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {
+        "fma": "FMA9628"
+      },
+      "groups": [
+        "abdominals"
+      ]
+    },
+    {
+      "id": "spine-trunk:internal-oblique",
+      "slug": "spine-trunk-internal-oblique",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {
+        "fma": "FMA13334"
+      },
+      "groups": [
+        "abdominals"
+      ]
+    },
+    {
+      "id": "spine-trunk:transversus-abdominis",
+      "slug": "spine-trunk-transversus-abdominis",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {
+        "fma": "FMA13870"
+      },
+      "groups": [
+        "abdominals"
+      ]
+    },
+    {
+      "id": "spine-trunk:latissimus-dorsi",
+      "slug": "spine-trunk-latissimus-dorsi",
+      "regionId": "spine-trunk",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {
+        "fma": "FMA13357"
+      },
+      "groups": [
+        "back"
+      ]
     }
   ],
   "edges": [

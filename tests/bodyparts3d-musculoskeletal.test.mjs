@@ -13,9 +13,9 @@ test("real BodyParts3D pack has canonical bilingual whole-body coverage", () => 
   assert.deepEqual(validateDataPack(bodyParts3DMusculoskeletal), { valid: true, issues: [] });
   assert.deepEqual(bodyParts3DMusculoskeletalStats, {
     regions: 8,
-    structures: 247,
-    assets: 20,
-    coverage: { direct: 175, compound: 47, context: 0, unavailable: 25 },
+    structures: 255,
+    assets: 23,
+    coverage: { direct: 175, compound: 51, context: 0, unavailable: 29 },
   });
   const catalog = new SomakineCatalog(bodyParts3DMusculoskeletal);
   const humerus = catalog.structure("somakine:structure:humerus");
@@ -55,10 +55,33 @@ test("curated muscle groups are queryable through the catalog", () => {
   assert.equal(catalog.structure("somakine:structure:humerus").groups, undefined);
 });
 
+test("fitness trunk muscles resolve geometry, placeholders, and functional groups", () => {
+  const catalog = new SomakineCatalog(bodyParts3DMusculoskeletal);
+  // The abdominals group mixes a mesh-backed muscle with unavailable placeholders.
+  const abdominals = catalog.structures({ groups: ["abdominals"] }).map((s) => s.id).sort();
+  assert.deepEqual(abdominals, [
+    "somakine:structure:external-oblique",
+    "somakine:structure:internal-oblique",
+    "somakine:structure:rectus-abdominis",
+    "somakine:structure:transversus-abdominis",
+  ]);
+  assert.equal(catalog.representation("somakine:structure:external-oblique").mode, "compound");
+  assert.equal(catalog.representation("somakine:structure:rectus-abdominis").mode, "unavailable");
+  // Erector spinae is a three-column compound (iliocostalis/longissimus/spinalis)
+  // whose paired sides still resolve independently.
+  const erector = catalog.structure("somakine:structure:erector-spinae");
+  assert.equal(erector.laterality, "paired");
+  assert.deepEqual(erector.groups, ["erector-spinae"]);
+  assert.equal(catalog.representation(erector.id).mode, "compound");
+  // 8 elements (iliocostalis 3 + longissimus 3 + spinalis 2) per side.
+  assert.equal(catalog.instancesFor(erector.id, { side: "left" }).length, 8);
+  assert.equal(catalog.instancesFor(erector.id, { side: "right" }).length, 8);
+});
+
 test("all copied BodyParts3D runtime assets match their manifest", async () => {
   const manifest = path.join(repositoryRoot, "data-packs/bodyparts3d-musculoskeletal/public/pack.json");
   const result = await runCommand("verify-assets", manifest);
-  assert.deepEqual(result, { ok: true, command: "verify-assets", data: { verified: 20 } });
+  assert.deepEqual(result, { ok: true, command: "verify-assets", data: { verified: 23 } });
 });
 
 test("real pack keeps the BodyParts3D attribution boundary explicit", () => {

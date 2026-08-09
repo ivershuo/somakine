@@ -2396,6 +2396,78 @@
         "name": "assertion:ankle-foot:extensor-digitorum-longus:name",
         "summary": "assertion:ankle-foot:extensor-digitorum-longus:summary"
       }
+    },
+    "spine-trunk:pectoralis-major": {
+      "name": "胸大肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:pectoralis-major:name",
+        "summary": "assertion:spine-trunk:pectoralis-major:summary"
+      }
+    },
+    "spine-trunk:pectoralis-minor": {
+      "name": "胸小肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:pectoralis-minor:name",
+        "summary": "assertion:spine-trunk:pectoralis-minor:summary"
+      }
+    },
+    "spine-trunk:external-oblique": {
+      "name": "腹外斜肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:external-oblique:name",
+        "summary": "assertion:spine-trunk:external-oblique:summary"
+      }
+    },
+    "spine-trunk:erector-spinae": {
+      "name": "竖脊肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:erector-spinae:name",
+        "summary": "assertion:spine-trunk:erector-spinae:summary"
+      }
+    },
+    "spine-trunk:rectus-abdominis": {
+      "name": "腹直肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:rectus-abdominis:name",
+        "summary": "assertion:spine-trunk:rectus-abdominis:summary"
+      }
+    },
+    "spine-trunk:internal-oblique": {
+      "name": "腹内斜肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:internal-oblique:name",
+        "summary": "assertion:spine-trunk:internal-oblique:summary"
+      }
+    },
+    "spine-trunk:transversus-abdominis": {
+      "name": "腹横肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:transversus-abdominis:name",
+        "summary": "assertion:spine-trunk:transversus-abdominis:summary"
+      }
+    },
+    "spine-trunk:latissimus-dorsi": {
+      "name": "背阔肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:spine-trunk:latissimus-dorsi:name",
+        "summary": "assertion:spine-trunk:latissimus-dorsi:summary"
+      }
     }
   }
 }

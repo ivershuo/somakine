@@ -68,6 +68,21 @@
       "sha256": "396047d88ca927208e4b700abfc487f37055f8b0609d64199b2b3a9b33f33f5b"
     },
     {
+      "uri": "assets/bodyparts3d/supplement-spine-trunk-muscle-abdominals.glb",
+      "bytes": 4411700,
+      "sha256": "96c1d6fef5b0068d74f8be2fbc435a8c86bb0f5a99e85e2d814b6cb5ccb1448f"
+    },
+    {
+      "uri": "assets/bodyparts3d/supplement-spine-trunk-muscle-erector-spinae.glb",
+      "bytes": 2732584,
+      "sha256": "526864ef63a0355128a5c9f10c8cc9d429971e1fb9b765db4a3be1bad6239f14"
+    },
+    {
+      "uri": "assets/bodyparts3d/supplement-spine-trunk-muscle-pectorals.glb",
+      "bytes": 859548,
+      "sha256": "558104c41f2c366469d4f8ef742d06ce351f3bcf7d5bc75808dbf85026b64031"
+    },
+    {
       "uri": "assets/bodyparts3d/supplement-wrist-hand-muscle.glb",
       "bytes": 1360576,
       "sha256": "f69be6674e55b80e1a22006dd95abfadd026570a73a77733aae7b5c3b3ba0a24"
@@ -1790,12 +1805,32 @@
       "nodeId": "ankle-foot:tibialis-posterior-tendon",
       "regionId": "ankle-foot",
       "type": "tendon"
+    },
+    {
+      "nodeId": "spine-trunk:rectus-abdominis",
+      "regionId": "spine-trunk",
+      "type": "muscle"
+    },
+    {
+      "nodeId": "spine-trunk:internal-oblique",
+      "regionId": "spine-trunk",
+      "type": "muscle"
+    },
+    {
+      "nodeId": "spine-trunk:transversus-abdominis",
+      "regionId": "spine-trunk",
+      "type": "muscle"
+    },
+    {
+      "nodeId": "spine-trunk:latissimus-dorsi",
+      "regionId": "spine-trunk",
+      "type": "muscle"
     }
   ],
   "coverage": {
     "direct": 175,
-    "compound": 47,
+    "compound": 51,
     "context": 0,
-    "unavailable": 25
+    "unavailable": 29
   }
 }

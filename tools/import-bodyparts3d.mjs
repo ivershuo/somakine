@@ -341,7 +341,7 @@ function assertManifestShape(derived, source, supplemental) {
   if (derived.schemaVersion !== 2 || derived.source?.id !== "bodyparts3d-4" || derived.source?.version !== "4.0") throw new Error("Unsupported derived BodyParts3D manifest");
   if (source.schemaVersion !== 1 || source.source?.id !== "bodyparts3d-4" || source.source?.version !== "4.0") throw new Error("Unsupported upstream BodyParts3D manifest");
   if (source.source.licenseId !== "CC-BY-4.0" || derived.source.licenseId !== "CC-BY-4.0") throw new Error("Unexpected BodyParts3D license");
-  if (!Array.isArray(derived.coverage) || derived.coverage.length !== 195) throw new Error("Expected the reviewed 195-entry coverage manifest");
+  if (!Array.isArray(derived.coverage) || derived.coverage.length !== 203) throw new Error("Expected the reviewed 203-entry coverage manifest");
   if (supplemental.schemaVersion !== 1 || supplemental.sourceVersion !== "4.0" || !Array.isArray(supplemental.entries)) {
     throw new Error("Unsupported supplemental BodyParts3D coverage manifest");
   }
@@ -626,7 +626,7 @@ function flattenAssets(sourceAssets) {
   for (const [region, supplements] of Object.entries(sourceAssets.supplements)) {
     for (const asset of supplements) output.push({ ...asset, region, role: "supplement" });
   }
-  if (output.length !== 14) throw new Error(`Expected 14 runtime GLBs, received ${output.length}`);
+  if (output.length !== 17) throw new Error(`Expected 17 runtime GLBs, received ${output.length}`);
   return output.sort((a, b) => a.file.localeCompare(b.file));
 }
 
@@ -725,7 +725,7 @@ function groupCoverage(coverage) {
     values.push(entry);
     groups.set(slug, values);
   }
-  if (groups.size !== 193) throw new Error(`Expected 193 canonical structures, received ${groups.size}`);
+  if (groups.size !== 201) throw new Error(`Expected 201 canonical structures, received ${groups.size}`);
   return groups;
 }
 
@@ -799,12 +799,12 @@ function zhOrdinalToArabic(numeral) {
 
 function assertCoverage(packValue, regionalCoverage, selectedEntries) {
   const counts = coverageSummary(packValue);
-  if (counts.direct !== 175 || counts.compound !== 47 || counts.context !== 0 || counts.unavailable !== 25) {
+  if (counts.direct !== 175 || counts.compound !== 51 || counts.context !== 0 || counts.unavailable !== 29) {
     throw new Error(`Unexpected canonical coverage: ${JSON.stringify(counts)}`);
   }
   if (selectedEntries.length !== 54) throw new Error(`Unexpected supplemental entry count: ${selectedEntries.length}`);
   const regional = Object.fromEntries(["direct", "compound", "context"].map((mode) => [mode, regionalCoverage.filter((entry) => entry.mode === mode).length]));
-  if (regional.direct !== 123 || regional.compound !== 47 || regional.context !== 25) throw new Error(`Unexpected regional coverage: ${JSON.stringify(regional)}`);
+  if (regional.direct !== 123 || regional.compound !== 51 || regional.context !== 29) throw new Error(`Unexpected regional coverage: ${JSON.stringify(regional)}`);
   for (const slug of ["humerus", "femur"]) {
     const structure = packValue.structures.find((entry) => entry.id === structureId(slug));
     if (structure?.regionIds.length !== 2) throw new Error(`${slug} must be one canonical structure in two regions`);

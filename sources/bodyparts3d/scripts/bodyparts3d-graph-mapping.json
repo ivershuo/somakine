@@ -2158,6 +2158,104 @@
           "representationId": "BP8163"
         }
       ]
+    },
+    {
+      "nodeId": "spine-trunk:pectoralis-major",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "assetGroup": "pectorals",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA34686",
+          "representationId": "BP7864"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:pectoralis-minor",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "assetGroup": "pectorals",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13109",
+          "representationId": "BP9039"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:external-oblique",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "assetGroup": "abdominals",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13335",
+          "representationId": "BP8155"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:erector-spinae",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "assetGroup": "erector-spinae",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA77177",
+          "representationId": "BP8050"
+        },
+        {
+          "tree": "isa",
+          "fmaId": "FMA77178",
+          "representationId": "BP8987"
+        },
+        {
+          "tree": "isa",
+          "fmaId": "FMA77179",
+          "representationId": "BP8423"
+        }
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:rectus-abdominis",
+      "mode": "context",
+      "contextRelationship": "muscle-and-attachment-region",
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:internal-oblique",
+      "mode": "context",
+      "contextRelationship": "muscle-and-attachment-region",
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:transversus-abdominis",
+      "mode": "context",
+      "contextRelationship": "muscle-and-attachment-region",
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ]
+    },
+    {
+      "nodeId": "spine-trunk:latissimus-dorsi",
+      "mode": "context",
+      "contextRelationship": "muscle-and-attachment-region",
+      "contextNodeIds": [
+        "spine-trunk:lumbar-vertebra",
+        "spine-trunk:sacrum"
+      ]
     }
   ]
 }
