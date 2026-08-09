@@ -19,15 +19,15 @@ sources/bodyparts3d/
   scripts/                  # the pipeline (committed)
     download-bodyparts3d.mjs        # fetch + SHA-256-verify the 15-file upstream snapshot
     build-bodyparts3d.mjs           # OBJ → self-contained GLB derivatives + derived manifest
-    generate-bodyparts3d-coverage.mjs # regenerate/verify the 104 bone nodes (verifier)
+    generate-bodyparts3d-coverage.mjs # regenerate/verify generated bone nodes against the FMA ontology (verifier)
     bodyparts3d-graph-mapping.json  # 152-entry structure → BodyParts3D element mapping
-    bodyparts3d-terminology-zh.json # curated zh-CN standard terminology (104 terms)
+    bodyparts3d-terminology-zh.json # curated zh-CN standard terminology (105 terms)
   data/
     upstream/.../CC-BY-4.0/
       manifest.json         # committed — the 15-file SHA-256 snapshot (schemaVersion 1)
       files/                # git-ignored (~200 MB) — re-acquired by `data:fetch`
     anatomy/v1/             # committed — canonical anatomy (the importer reads these)
-      graph.json            # 192 nodes (16 curated bone anchors + 72 non-bone + 104 generated bones)
+      graph.json            # 192 nodes (120 bones + 72 non-bone)
       content.en.json
       content.zh-CN.json
       assertions.json       # generator I/O (the importer does not read this)
