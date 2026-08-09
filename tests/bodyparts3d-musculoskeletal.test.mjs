@@ -13,9 +13,9 @@ test("real BodyParts3D pack has canonical bilingual whole-body coverage", () => 
   assert.deepEqual(validateDataPack(bodyParts3DMusculoskeletal), { valid: true, issues: [] });
   assert.deepEqual(bodyParts3DMusculoskeletalStats, {
     regions: 8,
-    structures: 204,
-    assets: 18,
-    coverage: { direct: 175, compound: 4, context: 0, unavailable: 25 },
+    structures: 247,
+    assets: 20,
+    coverage: { direct: 175, compound: 47, context: 0, unavailable: 25 },
   });
   const catalog = new SomakineCatalog(bodyParts3DMusculoskeletal);
   const humerus = catalog.structure("somakine:structure:humerus");
@@ -40,10 +40,25 @@ test("real BodyParts3D pack has canonical bilingual whole-body coverage", () => 
   assert.equal(catalog.instancesFor(stylohyoid.id, { side: "right" }).length, 1);
 });
 
+test("curated muscle groups are queryable through the catalog", () => {
+  const catalog = new SomakineCatalog(bodyParts3DMusculoskeletal);
+  // Primary muscles are tagged in the data, so a host can default-render a
+  // sparse body without hardcoding structure-id lists.
+  const primary = catalog.structures({ type: "muscle", groups: ["primary"] }).map((s) => s.id);
+  assert.ok(primary.includes("somakine:structure:deltoid"));
+  assert.ok(primary.includes("somakine:structure:gastrocnemius"));
+  assert.equal(catalog.structure("somakine:structure:deltoid").groups.includes("primary"), true);
+  // Multi-label: a muscle can carry a prominence group and a functional group.
+  assert.deepEqual(catalog.structure("somakine:structure:biceps-femoris").groups, ["primary", "hamstrings"]);
+  assert.deepEqual(catalog.structure("somakine:structure:supraspinatus").groups, ["rotator-cuff"]);
+  // Untagged structures carry no groups field.
+  assert.equal(catalog.structure("somakine:structure:humerus").groups, undefined);
+});
+
 test("all copied BodyParts3D runtime assets match their manifest", async () => {
   const manifest = path.join(repositoryRoot, "data-packs/bodyparts3d-musculoskeletal/public/pack.json");
   const result = await runCommand("verify-assets", manifest);
-  assert.deepEqual(result, { ok: true, command: "verify-assets", data: { verified: 18 } });
+  assert.deepEqual(result, { ok: true, command: "verify-assets", data: { verified: 20 } });
 });
 
 test("real pack keeps the BodyParts3D attribution boundary explicit", () => {

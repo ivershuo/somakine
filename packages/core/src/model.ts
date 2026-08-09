@@ -61,6 +61,13 @@ export interface Structure {
   externalIds: Record<string, string>;
   sourceIds: string[];
   reviewState: ReviewState;
+  /**
+   * Optional curated tags (e.g. "primary", "rotator-cuff"). Lets hosts query a
+   * prominence/functional grouping — for example rendering only primary muscles
+   * by default — without each host hardcoding structure-id lists. Omitted on
+   * structures that carry no grouping.
+   */
+  groups?: string[];
 }
 
 export interface Relation {

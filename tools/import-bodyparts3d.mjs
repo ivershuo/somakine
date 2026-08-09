@@ -52,6 +52,7 @@ const assetByNode = indexAssetsByNode(assetRecords);
 const glbNodeNames = new Map();
 const regionCenters = new Map();
 const supplementalCenters = new Map();
+const muscleCenters = new Map();
 const assets = [];
 for (const record of assetRecords) {
   const filename = path.basename(record.file);
@@ -65,6 +66,9 @@ for (const record of assetRecords) {
   if (record.role === "region") {
     const centers = await sideCentersOfGlb(arrayBuffer);
     if (centers) regionCenters.set(filename, centers);
+  } else if (record.role === "supplement") {
+    const centers = await sideCentersOfGlb(arrayBuffer);
+    if (centers) muscleCenters.set(filename, centers);
   }
   await safeCopyFile(sourceFile, destinationFile);
   await verifyFile(destinationFile, record.bytes, record.sha256);
@@ -118,11 +122,12 @@ for (const [slug, entries] of [...grouped].sort(([a], [b]) => a.localeCompare(b)
   structures.push({
     id,
     type: first.type,
-    laterality: pairedBones.has(slug) ? "paired" : "variable",
+    laterality: pairedBones.has(slug) ? "paired" : (first.mode === "compound" ? compoundLaterality(first) : "variable"),
     regionIds: [...new Set(entries.map((entry) => regionId(entry.regionId)))].sort(),
     externalIds: externalIds(entries, graphNodes),
     sourceIds: ["bodyparts3d-4"],
     reviewState: "source-reviewed",
+    ...(graphNodes.get(first.nodeId)?.groups?.length ? { groups: graphNodes.get(first.nodeId).groups } : {}),
   });
 }
 
@@ -165,14 +170,16 @@ for (const [slug, entries] of [...grouped].sort(([a], [b]) => a.localeCompare(b)
     const asset = exactAsset(assetByNode, entry.nodeId, entry.regionId, "supplement");
     const elements = [...new Set(entry.meshSources.flatMap((source) => source.elementIds.map((elementId) => ({ tree: source.tree, elementId }))))];
     const uniqueElements = new Map(elements.map((element) => [`${element.tree}:${element.elementId}`, element]));
+    const centers = muscleCenters.get(path.basename(asset.file));
     for (const { tree, elementId } of uniqueElements.values()) {
       const selector = `${entry.nodeId}:${tree}:${elementId}`;
       assertNode(glbNodeNames, asset, selector);
+      const centerX = centers?.get(THREE.PropertyBinding.sanitizeNodeName(selector));
       const instanceId = `somakine:instance:${slug}-${elementId.toLowerCase()}`;
       meshInstances.push({
         id: instanceId,
         assetId: assetId(path.basename(asset.file)),
-        laterality: "none",
+        laterality: supplementalInstanceLaterality("paired", elementId, centerX),
         selector: { kind: "node-name", value: selector },
       });
       instanceIds.push(instanceId);
@@ -334,7 +341,7 @@ function assertManifestShape(derived, source, supplemental) {
   if (derived.schemaVersion !== 2 || derived.source?.id !== "bodyparts3d-4" || derived.source?.version !== "4.0") throw new Error("Unsupported derived BodyParts3D manifest");
   if (source.schemaVersion !== 1 || source.source?.id !== "bodyparts3d-4" || source.source?.version !== "4.0") throw new Error("Unsupported upstream BodyParts3D manifest");
   if (source.source.licenseId !== "CC-BY-4.0" || derived.source.licenseId !== "CC-BY-4.0") throw new Error("Unexpected BodyParts3D license");
-  if (!Array.isArray(derived.coverage) || derived.coverage.length !== 152) throw new Error("Expected the reviewed 152-entry coverage manifest");
+  if (!Array.isArray(derived.coverage) || derived.coverage.length !== 195) throw new Error("Expected the reviewed 195-entry coverage manifest");
   if (supplemental.schemaVersion !== 1 || supplemental.sourceVersion !== "4.0" || !Array.isArray(supplemental.entries)) {
     throw new Error("Unsupported supplemental BodyParts3D coverage manifest");
   }
@@ -619,7 +626,7 @@ function flattenAssets(sourceAssets) {
   for (const [region, supplements] of Object.entries(sourceAssets.supplements)) {
     for (const asset of supplements) output.push({ ...asset, region, role: "supplement" });
   }
-  if (output.length !== 12) throw new Error(`Expected 12 runtime GLBs, received ${output.length}`);
+  if (output.length !== 14) throw new Error(`Expected 14 runtime GLBs, received ${output.length}`);
   return output.sort((a, b) => a.file.localeCompare(b.file));
 }
 
@@ -718,7 +725,7 @@ function groupCoverage(coverage) {
     values.push(entry);
     groups.set(slug, values);
   }
-  if (groups.size !== 150) throw new Error(`Expected 150 canonical structures, received ${groups.size}`);
+  if (groups.size !== 193) throw new Error(`Expected 193 canonical structures, received ${groups.size}`);
   return groups;
 }
 
@@ -792,12 +799,12 @@ function zhOrdinalToArabic(numeral) {
 
 function assertCoverage(packValue, regionalCoverage, selectedEntries) {
   const counts = coverageSummary(packValue);
-  if (counts.direct !== 175 || counts.compound !== 4 || counts.context !== 0 || counts.unavailable !== 25) {
+  if (counts.direct !== 175 || counts.compound !== 47 || counts.context !== 0 || counts.unavailable !== 25) {
     throw new Error(`Unexpected canonical coverage: ${JSON.stringify(counts)}`);
   }
   if (selectedEntries.length !== 54) throw new Error(`Unexpected supplemental entry count: ${selectedEntries.length}`);
   const regional = Object.fromEntries(["direct", "compound", "context"].map((mode) => [mode, regionalCoverage.filter((entry) => entry.mode === mode).length]));
-  if (regional.direct !== 123 || regional.compound !== 4 || regional.context !== 25) throw new Error(`Unexpected regional coverage: ${JSON.stringify(regional)}`);
+  if (regional.direct !== 123 || regional.compound !== 47 || regional.context !== 25) throw new Error(`Unexpected regional coverage: ${JSON.stringify(regional)}`);
   for (const slug of ["humerus", "femur"]) {
     const structure = packValue.structures.find((entry) => entry.id === structureId(slug));
     if (structure?.regionIds.length !== 2) throw new Error(`${slug} must be one canonical structure in two regions`);
@@ -894,6 +901,13 @@ function supplementalInstanceLaterality(entryLaterality, elementId, centerX) {
   }
   if (entryLaterality === "left" || entryLaterality === "right") return entryLaterality;
   return "none";
+}
+
+function compoundLaterality(entry) {
+  const elements = entry.meshSources?.flatMap((source) => source.elementIds ?? []) ?? [];
+  const hasM = elements.some((elementId) => elementId?.endsWith("M"));
+  const hasNonM = elements.some((elementId) => elementId && !elementId.endsWith("M"));
+  return hasM && hasNonM ? "paired" : "midline";
 }
 
 function assetId(filename) { return `somakine:asset:bodyparts3d-4:${filename.replace(/\.glb$/u, "")}`; }

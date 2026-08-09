@@ -2034,6 +2034,393 @@
         "name": "assertion:head-neck:zygomatic-bone:name",
         "summary": "assertion:head-neck:zygomatic-bone:summary"
       }
+    },
+    "shoulder:supraspinatus": {
+      "name": "Supraspinatus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:supraspinatus:name",
+        "summary": "assertion:shoulder:supraspinatus:summary"
+      }
+    },
+    "shoulder:infraspinatus": {
+      "name": "Infraspinatus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:infraspinatus:name",
+        "summary": "assertion:shoulder:infraspinatus:summary"
+      }
+    },
+    "shoulder:subscapularis": {
+      "name": "Subscapularis",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:subscapularis:name",
+        "summary": "assertion:shoulder:subscapularis:summary"
+      }
+    },
+    "shoulder:teres-minor": {
+      "name": "Teres minor",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:teres-minor:name",
+        "summary": "assertion:shoulder:teres-minor:summary"
+      }
+    },
+    "shoulder:teres-major": {
+      "name": "Teres major",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:teres-major:name",
+        "summary": "assertion:shoulder:teres-major:summary"
+      }
+    },
+    "shoulder:trapezius": {
+      "name": "Trapezius",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:trapezius:name",
+        "summary": "assertion:shoulder:trapezius:summary"
+      }
+    },
+    "shoulder:serratus-anterior": {
+      "name": "Serratus anterior",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:serratus-anterior:name",
+        "summary": "assertion:shoulder:serratus-anterior:summary"
+      }
+    },
+    "shoulder:levator-scapulae": {
+      "name": "Levator scapulae",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:levator-scapulae:name",
+        "summary": "assertion:shoulder:levator-scapulae:summary"
+      }
+    },
+    "shoulder:rhomboid-major": {
+      "name": "Rhomboid major",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:rhomboid-major:name",
+        "summary": "assertion:shoulder:rhomboid-major:summary"
+      }
+    },
+    "elbow-forearm:triceps-brachii": {
+      "name": "Triceps brachii",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:triceps-brachii:name",
+        "summary": "assertion:elbow-forearm:triceps-brachii:summary"
+      }
+    },
+    "elbow-forearm:brachioradialis": {
+      "name": "Brachioradialis",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:brachioradialis:name",
+        "summary": "assertion:elbow-forearm:brachioradialis:summary"
+      }
+    },
+    "elbow-forearm:extensor-carpi-radialis-longus": {
+      "name": "Extensor carpi radialis longus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:extensor-carpi-radialis-longus:name",
+        "summary": "assertion:elbow-forearm:extensor-carpi-radialis-longus:summary"
+      }
+    },
+    "elbow-forearm:extensor-carpi-radialis-brevis": {
+      "name": "Extensor carpi radialis brevis",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:extensor-carpi-radialis-brevis:name",
+        "summary": "assertion:elbow-forearm:extensor-carpi-radialis-brevis:summary"
+      }
+    },
+    "elbow-forearm:extensor-digitorum": {
+      "name": "Extensor digitorum",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:extensor-digitorum:name",
+        "summary": "assertion:elbow-forearm:extensor-digitorum:summary"
+      }
+    },
+    "elbow-forearm:flexor-carpi-radialis": {
+      "name": "Flexor carpi radialis",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:flexor-carpi-radialis:name",
+        "summary": "assertion:elbow-forearm:flexor-carpi-radialis:summary"
+      }
+    },
+    "elbow-forearm:pronator-quadratus": {
+      "name": "Pronator quadratus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:pronator-quadratus:name",
+        "summary": "assertion:elbow-forearm:pronator-quadratus:summary"
+      }
+    },
+    "wrist-hand:extensor-carpi-ulnaris": {
+      "name": "Extensor carpi ulnaris",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:extensor-carpi-ulnaris:name",
+        "summary": "assertion:wrist-hand:extensor-carpi-ulnaris:summary"
+      }
+    },
+    "wrist-hand:palmaris-longus": {
+      "name": "Palmaris longus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:palmaris-longus:name",
+        "summary": "assertion:wrist-hand:palmaris-longus:summary"
+      }
+    },
+    "wrist-hand:supinator": {
+      "name": "Supinator",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:supinator:name",
+        "summary": "assertion:wrist-hand:supinator:summary"
+      }
+    },
+    "hip-pelvis:gluteus-maximus": {
+      "name": "Gluteus maximus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:gluteus-maximus:name",
+        "summary": "assertion:hip-pelvis:gluteus-maximus:summary"
+      }
+    },
+    "hip-pelvis:gluteus-minimus": {
+      "name": "Gluteus minimus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:gluteus-minimus:name",
+        "summary": "assertion:hip-pelvis:gluteus-minimus:summary"
+      }
+    },
+    "hip-pelvis:psoas-major": {
+      "name": "Psoas major",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:psoas-major:name",
+        "summary": "assertion:hip-pelvis:psoas-major:summary"
+      }
+    },
+    "hip-pelvis:iliacus": {
+      "name": "Iliacus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:iliacus:name",
+        "summary": "assertion:hip-pelvis:iliacus:summary"
+      }
+    },
+    "hip-pelvis:piriformis": {
+      "name": "Piriformis",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:piriformis:name",
+        "summary": "assertion:hip-pelvis:piriformis:summary"
+      }
+    },
+    "hip-pelvis:obturator-internus": {
+      "name": "Obturator internus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:obturator-internus:name",
+        "summary": "assertion:hip-pelvis:obturator-internus:summary"
+      }
+    },
+    "knee:biceps-femoris": {
+      "name": "Biceps femoris",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:biceps-femoris:name",
+        "summary": "assertion:knee:biceps-femoris:summary"
+      }
+    },
+    "knee:semitendinosus": {
+      "name": "Semitendinosus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:semitendinosus:name",
+        "summary": "assertion:knee:semitendinosus:summary"
+      }
+    },
+    "knee:semimembranosus": {
+      "name": "Semimembranosus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:semimembranosus:name",
+        "summary": "assertion:knee:semimembranosus:summary"
+      }
+    },
+    "knee:adductor-longus": {
+      "name": "Adductor longus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:adductor-longus:name",
+        "summary": "assertion:knee:adductor-longus:summary"
+      }
+    },
+    "knee:adductor-brevis": {
+      "name": "Adductor brevis",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:adductor-brevis:name",
+        "summary": "assertion:knee:adductor-brevis:summary"
+      }
+    },
+    "knee:adductor-magnus": {
+      "name": "Adductor magnus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:adductor-magnus:name",
+        "summary": "assertion:knee:adductor-magnus:summary"
+      }
+    },
+    "knee:sartorius": {
+      "name": "Sartorius",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:sartorius:name",
+        "summary": "assertion:knee:sartorius:summary"
+      }
+    },
+    "knee:gracilis": {
+      "name": "Gracilis",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:gracilis:name",
+        "summary": "assertion:knee:gracilis:summary"
+      }
+    },
+    "knee:popliteus": {
+      "name": "Popliteus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:popliteus:name",
+        "summary": "assertion:knee:popliteus:summary"
+      }
+    },
+    "ankle-foot:gastrocnemius": {
+      "name": "Gastrocnemius",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:gastrocnemius:name",
+        "summary": "assertion:ankle-foot:gastrocnemius:summary"
+      }
+    },
+    "ankle-foot:soleus": {
+      "name": "Soleus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:soleus:name",
+        "summary": "assertion:ankle-foot:soleus:summary"
+      }
+    },
+    "ankle-foot:plantaris": {
+      "name": "Plantaris",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:plantaris:name",
+        "summary": "assertion:ankle-foot:plantaris:summary"
+      }
+    },
+    "ankle-foot:tibialis-anterior": {
+      "name": "Tibialis anterior",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:tibialis-anterior:name",
+        "summary": "assertion:ankle-foot:tibialis-anterior:summary"
+      }
+    },
+    "ankle-foot:fibularis-longus": {
+      "name": "Fibularis longus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:fibularis-longus:name",
+        "summary": "assertion:ankle-foot:fibularis-longus:summary"
+      }
+    },
+    "ankle-foot:fibularis-brevis": {
+      "name": "Fibularis brevis",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:fibularis-brevis:name",
+        "summary": "assertion:ankle-foot:fibularis-brevis:summary"
+      }
+    },
+    "ankle-foot:flexor-digitorum-longus": {
+      "name": "Flexor digitorum longus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:flexor-digitorum-longus:name",
+        "summary": "assertion:ankle-foot:flexor-digitorum-longus:summary"
+      }
+    },
+    "ankle-foot:flexor-digitorum-brevis": {
+      "name": "Flexor digitorum brevis",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:flexor-digitorum-brevis:name",
+        "summary": "assertion:ankle-foot:flexor-digitorum-brevis:summary"
+      }
+    },
+    "ankle-foot:extensor-digitorum-longus": {
+      "name": "Extensor digitorum longus",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:extensor-digitorum-longus:name",
+        "summary": "assertion:ankle-foot:extensor-digitorum-longus:summary"
+      }
     }
   }
 }

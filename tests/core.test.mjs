@@ -105,3 +105,35 @@ test("validation caps each runtime asset before allocation", () => {
   assert.equal(result.valid, false);
   assert.ok(result.issues.some(({ path, message }) => path.endsWith(".bytes") && message.includes("runtime limit")));
 });
+
+test("structure groups are optional, validated, and queryable through the catalog", () => {
+  // groups is optional — the stock pack (no groups) still validates.
+  assert.deepEqual(validateDataPack(musculoskeletalBasic), { valid: true, issues: [] });
+  const tagged = structuredClone(musculoskeletalBasic);
+  tagged.structures.find((s) => s.id === "somakine:structure:femur").groups = ["primary", "thigh"];
+  assert.deepEqual(validateDataPack(tagged), { valid: true, issues: [] });
+  const catalog = new SomakineCatalog(tagged);
+  assert.ok(catalog.structures({ groups: ["primary"] }).map((s) => s.id).includes("somakine:structure:femur"));
+  assert.equal(catalog.structures({ groups: ["missing"] }).length, 0);
+  // ANY semantics: matches when the structure carries any requested group, and
+  // composes with the type filter.
+  assert.deepEqual(
+    catalog.structures({ type: "bone", groups: ["thigh"] }).map((s) => s.id),
+    ["somakine:structure:femur"],
+  );
+});
+
+test("invalid structure groups are rejected in packs and extensions", () => {
+  for (const bad of [[""], "primary", [1, 2]]) {
+    const pack = structuredClone(musculoskeletalBasic);
+    pack.structures.find((s) => s.id === "somakine:structure:femur").groups = bad;
+    const result = validateDataPack(pack);
+    assert.equal(result.valid, false, JSON.stringify(bad));
+    assert.ok(result.issues.some((i) => i.path.endsWith(".groups") && i.code === "invalid_type"), JSON.stringify(bad));
+  }
+  const extension = structuredClone(demoExtension);
+  extension.structures[0].groups = [""];
+  const extResult = validateDataExtension(extension, musculoskeletalBasic);
+  assert.equal(extResult.valid, false);
+  assert.ok(extResult.issues.some((i) => i.path.endsWith(".groups")));
+});

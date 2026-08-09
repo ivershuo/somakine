@@ -83,6 +83,63 @@
   ],
   "structures": [
     {
+      "id": "somakine:structure:adductor-brevis",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:knee"
+      ],
+      "externalIds": {
+        "fma": "FMA22442",
+        "bodyParts3D": "BP9100"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "adductors"
+      ]
+    },
+    {
+      "id": "somakine:structure:adductor-longus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:knee"
+      ],
+      "externalIds": {
+        "fma": "FMA22441",
+        "bodyParts3D": "BP8605"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "adductors"
+      ]
+    },
+    {
+      "id": "somakine:structure:adductor-magnus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:knee"
+      ],
+      "externalIds": {
+        "fma": "FMA22443",
+        "bodyParts3D": "BP8973"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "adductors"
+      ]
+    },
+    {
       "id": "somakine:structure:anterior-cruciate-ligament",
       "type": "ligament",
       "laterality": "variable",
@@ -156,7 +213,7 @@
     {
       "id": "somakine:structure:biceps-brachii",
       "type": "muscle",
-      "laterality": "variable",
+      "laterality": "paired",
       "regionIds": [
         "somakine:region:elbow-forearm"
       ],
@@ -165,6 +222,45 @@
         "fma:2": "FMA37683",
         "bodyParts3D": "BP8817",
         "bodyParts3D:2": "BP9154"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "primary"
+      ]
+    },
+    {
+      "id": "somakine:structure:biceps-femoris",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:knee"
+      ],
+      "externalIds": {
+        "fma": "FMA45881",
+        "bodyParts3D": "BP8333"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "primary",
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "somakine:structure:brachioradialis",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:elbow-forearm"
+      ],
+      "externalIds": {
+        "fma": "FMA38485",
+        "bodyParts3D": "BP8245"
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -251,7 +347,7 @@
     {
       "id": "somakine:structure:deltoid",
       "type": "muscle",
-      "laterality": "variable",
+      "laterality": "paired",
       "regionIds": [
         "somakine:region:shoulder"
       ],
@@ -262,7 +358,10 @@
       "sourceIds": [
         "bodyparts3d-4"
       ],
-      "reviewState": "source-reviewed"
+      "reviewState": "source-reviewed",
+      "groups": [
+        "primary"
+      ]
     },
     {
       "id": "somakine:structure:distal-biceps-tendon",
@@ -531,6 +630,86 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:extensor-carpi-radialis-brevis",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:elbow-forearm"
+      ],
+      "externalIds": {
+        "fma": "FMA38497",
+        "bodyParts3D": "BP9288"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:extensor-carpi-radialis-longus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:elbow-forearm"
+      ],
+      "externalIds": {
+        "fma": "FMA38494",
+        "bodyParts3D": "BP9281"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:extensor-carpi-ulnaris",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:wrist-hand"
+      ],
+      "externalIds": {
+        "fma": "FMA38506",
+        "bodyParts3D": "BP7971"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:extensor-digitorum",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:elbow-forearm"
+      ],
+      "externalIds": {
+        "fma": "FMA38500",
+        "bodyParts3D": "BP8561"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:extensor-digitorum-longus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:ankle-foot"
+      ],
+      "externalIds": {
+        "fma": "FMA22534",
+        "bodyParts3D": "BP8163"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:structure:femur",
       "type": "bone",
       "laterality": "paired",
@@ -557,6 +736,38 @@
       "externalIds": {
         "fma": "FMA24479",
         "bodyParts3D": "BP8010"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:fibularis-brevis",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:ankle-foot"
+      ],
+      "externalIds": {
+        "fma": "FMA22540",
+        "bodyParts3D": "BP8978"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:fibularis-longus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:ankle-foot"
+      ],
+      "externalIds": {
+        "fma": "FMA22539",
+        "bodyParts3D": "BP8847"
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -662,7 +873,7 @@
     {
       "id": "somakine:structure:finger-flexors",
       "type": "muscle",
-      "laterality": "variable",
+      "laterality": "paired",
       "regionIds": [
         "somakine:region:wrist-hand"
       ],
@@ -751,6 +962,54 @@
       "externalIds": {
         "fma": "FMA9165",
         "bodyParts3D": "BP8981"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:flexor-carpi-radialis",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:elbow-forearm"
+      ],
+      "externalIds": {
+        "fma": "FMA38459",
+        "bodyParts3D": "BP8941"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:flexor-digitorum-brevis",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:ankle-foot"
+      ],
+      "externalIds": {
+        "fma": "FMA37450",
+        "bodyParts3D": "BP9216"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:flexor-digitorum-longus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:ankle-foot"
+      ],
+      "externalIds": {
+        "fma": "FMA51071",
+        "bodyParts3D": "BP8889"
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -883,6 +1142,26 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:gastrocnemius",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:ankle-foot"
+      ],
+      "externalIds": {
+        "fma": "FMA45950",
+        "bodyParts3D": "BP7941"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "primary",
+        "triceps-surae"
+      ]
+    },
+    {
       "id": "somakine:structure:glenohumeral-joint",
       "type": "joint",
       "laterality": "variable",
@@ -909,6 +1188,25 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:gluteus-maximus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:hip-pelvis"
+      ],
+      "externalIds": {
+        "fma": "FMA22314",
+        "bodyParts3D": "BP8402"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "primary"
+      ]
+    },
+    {
       "id": "somakine:structure:gluteus-medius",
       "type": "muscle",
       "laterality": "paired",
@@ -923,6 +1221,42 @@
         "bodyparts3d-4"
       ],
       "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:gluteus-minimus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:hip-pelvis"
+      ],
+      "externalIds": {
+        "fma": "FMA22317",
+        "bodyParts3D": "BP8624"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:gracilis",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:knee"
+      ],
+      "externalIds": {
+        "fma": "FMA43882",
+        "bodyParts3D": "BP8927"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "primary",
+        "adductors"
+      ]
     },
     {
       "id": "somakine:structure:hamate",
@@ -1016,6 +1350,22 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:iliacus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:hip-pelvis"
+      ],
+      "externalIds": {
+        "fma": "FMA22310",
+        "bodyParts3D": "BP8313"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:structure:iliofemoral-ligament",
       "type": "ligament",
       "laterality": "variable",
@@ -1043,6 +1393,25 @@
         "bodyparts3d-4"
       ],
       "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:infraspinatus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:shoulder"
+      ],
+      "externalIds": {
+        "fma": "FMA32546",
+        "bodyParts3D": "BP8966"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "rotator-cuff"
+      ]
     },
     {
       "id": "somakine:structure:intermediate-cuneiform",
@@ -1086,6 +1455,22 @@
       "externalIds": {
         "fma": "FMA24520",
         "bodyParts3D": "BP8348"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:levator-scapulae",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:shoulder"
+      ],
+      "externalIds": {
+        "fma": "FMA32519",
+        "bodyParts3D": "BP8747"
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -1430,6 +1815,22 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:obturator-internus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:hip-pelvis"
+      ],
+      "externalIds": {
+        "fma": "FMA22298",
+        "bodyParts3D": "BP7987"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:structure:occiput",
       "type": "bone",
       "laterality": "variable",
@@ -1455,6 +1856,22 @@
       "externalIds": {
         "fma": "FMA52746",
         "bodyParts3D": "BP7931"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:palmaris-longus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:wrist-hand"
+      ],
+      "externalIds": {
+        "fma": "FMA38462",
+        "bodyParts3D": "BP7782"
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -1523,6 +1940,22 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:piriformis",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:hip-pelvis"
+      ],
+      "externalIds": {
+        "fma": "FMA19082",
+        "bodyParts3D": "BP8132"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:structure:pisiform",
       "type": "bone",
       "laterality": "paired",
@@ -1532,6 +1965,57 @@
       "externalIds": {
         "fma": "FMA23718",
         "bodyParts3D": "BP8771"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:plantaris",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:ankle-foot"
+      ],
+      "externalIds": {
+        "fma": "FMA22543",
+        "bodyParts3D": "BP8853"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "triceps-surae"
+      ]
+    },
+    {
+      "id": "somakine:structure:popliteus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:knee"
+      ],
+      "externalIds": {
+        "fma": "FMA22590",
+        "bodyParts3D": "BP9242"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:pronator-quadratus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:elbow-forearm"
+      ],
+      "externalIds": {
+        "fma": "FMA38453",
+        "bodyParts3D": "BP7958"
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -1699,9 +2183,25 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:psoas-major",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:hip-pelvis"
+      ],
+      "externalIds": {
+        "fma": "FMA18060",
+        "bodyParts3D": "BP8374"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:structure:quadriceps",
       "type": "muscle",
-      "laterality": "variable",
+      "laterality": "paired",
       "regionIds": [
         "somakine:region:knee"
       ],
@@ -1712,7 +2212,10 @@
       "sourceIds": [
         "bodyparts3d-4"
       ],
-      "reviewState": "source-reviewed"
+      "reviewState": "source-reviewed",
+      "groups": [
+        "primary"
+      ]
     },
     {
       "id": "somakine:structure:radiocarpal-joint",
@@ -1737,6 +2240,22 @@
       "externalIds": {
         "fma": "FMA23463",
         "bodyParts3D": "BP8465"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:rhomboid-major",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:shoulder"
+      ],
+      "externalIds": {
+        "fma": "FMA13379",
+        "bodyParts3D": "BP9246"
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -1771,6 +2290,25 @@
         "bodyparts3d-4"
       ],
       "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:sartorius",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:knee"
+      ],
+      "externalIds": {
+        "fma": "FMA22353",
+        "bodyParts3D": "BP8877"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "primary"
+      ]
     },
     {
       "id": "somakine:structure:scaphoid",
@@ -1898,6 +2436,60 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:semimembranosus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:knee"
+      ],
+      "externalIds": {
+        "fma": "FMA22438",
+        "bodyParts3D": "BP7830"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "somakine:structure:semitendinosus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:knee"
+      ],
+      "externalIds": {
+        "fma": "FMA22357",
+        "bodyParts3D": "BP9067"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "somakine:structure:serratus-anterior",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:shoulder"
+      ],
+      "externalIds": {
+        "fma": "FMA13397",
+        "bodyParts3D": "BP8761"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:structure:sesamoid-bone-of-foot",
       "type": "bone",
       "laterality": "variable",
@@ -2010,6 +2602,26 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:soleus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:ankle-foot"
+      ],
+      "externalIds": {
+        "fma": "FMA22542",
+        "bodyParts3D": "BP8820"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "primary",
+        "triceps-surae"
+      ]
+    },
+    {
       "id": "somakine:structure:sphenoid-bone",
       "type": "bone",
       "laterality": "variable",
@@ -2053,6 +2665,60 @@
         "bodyparts3d-4"
       ],
       "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:subscapularis",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:shoulder"
+      ],
+      "externalIds": {
+        "fma": "FMA13413",
+        "bodyParts3D": "BP8215"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "rotator-cuff"
+      ]
+    },
+    {
+      "id": "somakine:structure:supinator",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:wrist-hand"
+      ],
+      "externalIds": {
+        "fma": "FMA38512",
+        "bodyParts3D": "BP8500"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:supraspinatus",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:shoulder"
+      ],
+      "externalIds": {
+        "fma": "FMA9629",
+        "bodyParts3D": "BP8377"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "rotator-cuff"
+      ]
     },
     {
       "id": "somakine:structure:talus",
@@ -2117,6 +2783,41 @@
         "bodyparts3d-4"
       ],
       "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:teres-major",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:shoulder"
+      ],
+      "externalIds": {
+        "fma": "FMA32549",
+        "bodyParts3D": "BP8288"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:teres-minor",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:shoulder"
+      ],
+      "externalIds": {
+        "fma": "FMA32550",
+        "bodyParts3D": "BP9198"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "rotator-cuff"
+      ]
     },
     {
       "id": "somakine:structure:third-cervical-vertebra",
@@ -2231,6 +2932,22 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:tibialis-anterior",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:ankle-foot"
+      ],
+      "externalIds": {
+        "fma": "FMA22532",
+        "bodyParts3D": "BP8721"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:structure:tibialis-posterior",
       "type": "muscle",
       "laterality": "paired",
@@ -2289,6 +3006,25 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:structure:trapezius",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:shoulder"
+      ],
+      "externalIds": {
+        "fma": "FMA32529",
+        "bodyParts3D": "BP8254"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "primary"
+      ]
+    },
+    {
       "id": "somakine:structure:trapezoid",
       "type": "bone",
       "laterality": "paired",
@@ -2303,6 +3039,29 @@
         "bodyparts3d-4"
       ],
       "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:structure:triceps-brachii",
+      "type": "muscle",
+      "laterality": "paired",
+      "regionIds": [
+        "somakine:region:elbow-forearm"
+      ],
+      "externalIds": {
+        "fma": "FMA37692",
+        "fma:2": "FMA37693",
+        "fma:3": "FMA37694",
+        "bodyParts3D": "BP8258",
+        "bodyParts3D:2": "BP8345",
+        "bodyParts3D:3": "BP8526"
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed",
+      "groups": [
+        "primary"
+      ]
     },
     {
       "id": "somakine:structure:triquetral",
@@ -3447,15 +4206,15 @@
       "licenseId": "CC-BY-4.0"
     },
     {
-      "id": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-biceps-brachii",
+      "id": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
       "kind": "gltf",
-      "uri": "assets/bodyparts3d/supplement-elbow-forearm-biceps-brachii.glb",
+      "uri": "assets/bodyparts3d/supplement-ankle-foot-muscle.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "a57b1701d67ffe7e4d76a9ab8ed53a5f231c0d1e296020397addecd6024b9b90",
-      "bytes": 178064,
+      "sha256": "9285cd6d00193465a03aa4ce76ae8f245ffbbf1ad1fa3e772d780610d0bc9917",
+      "bytes": 1589824,
       "geometry": {
-        "vertices": 5574,
-        "gpuBytes": 173160
+        "vertices": 48766,
+        "gpuBytes": 1565736
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -3463,15 +4222,15 @@
       "licenseId": "CC-BY-4.0"
     },
     {
-      "id": "somakine:asset:bodyparts3d-4:supplement-knee-quadriceps",
+      "id": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
       "kind": "gltf",
-      "uri": "assets/bodyparts3d/supplement-knee-quadriceps.glb",
+      "uri": "assets/bodyparts3d/supplement-elbow-forearm-muscle.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "510ea8ff4336308737b28012cb1c670064d9dc063241f8d53d29ec3bcc832f63",
-      "bytes": 878672,
+      "sha256": "dcd74ca5003944450e80f97ffc3bd273c1f5c1a4b03b5d6a919c496151e0ed47",
+      "bytes": 1245948,
       "geometry": {
-        "vertices": 25638,
-        "gpuBytes": 869568
+        "vertices": 38306,
+        "gpuBytes": 1219752
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -3479,15 +4238,15 @@
       "licenseId": "CC-BY-4.0"
     },
     {
-      "id": "somakine:asset:bodyparts3d-4:supplement-shoulder-deltoid",
+      "id": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
       "kind": "gltf",
-      "uri": "assets/bodyparts3d/supplement-shoulder-deltoid.glb",
+      "uri": "assets/bodyparts3d/supplement-hip-pelvis-muscle.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "c97b46f98922e432ca04697d2b5b01916b0a0b79d43419c3f82736667cd187ce",
-      "bytes": 258004,
+      "sha256": "5b0a2196af10f42f7e2bbeb3009909a428ee5744be5c1e407fe9e2bdd5cf858a",
+      "bytes": 895556,
       "geometry": {
-        "vertices": 8509,
-        "gpuBytes": 251040
+        "vertices": 27764,
+        "gpuBytes": 881184
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -3495,15 +4254,47 @@
       "licenseId": "CC-BY-4.0"
     },
     {
-      "id": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-finger-flexors",
+      "id": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
       "kind": "gltf",
-      "uri": "assets/bodyparts3d/supplement-wrist-hand-finger-flexors.glb",
+      "uri": "assets/bodyparts3d/supplement-knee-muscle.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "a4a0d7608cff843829c928ffea6dbcff7e30b782aff585b207e39a9612970c30",
-      "bytes": 688588,
+      "sha256": "760407c708ae0a389e61a364b9d39b5ca4300faa4bed91f363a9ad58984eb829",
+      "bytes": 2287368,
       "geometry": {
-        "vertices": 21196,
-        "gpuBytes": 681528
+        "vertices": 67520,
+        "gpuBytes": 2254992
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "licenseId": "CC-BY-4.0"
+    },
+    {
+      "id": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "kind": "gltf",
+      "uri": "assets/bodyparts3d/supplement-shoulder-muscle.glb",
+      "mediaType": "model/gltf-binary",
+      "sha256": "396047d88ca927208e4b700abfc487f37055f8b0609d64199b2b3a9b33f33f5b",
+      "bytes": 2754964,
+      "geometry": {
+        "vertices": 84209,
+        "gpuBytes": 2727024
+      },
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "licenseId": "CC-BY-4.0"
+    },
+    {
+      "id": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "kind": "gltf",
+      "uri": "assets/bodyparts3d/supplement-wrist-hand-muscle.glb",
+      "mediaType": "model/gltf-binary",
+      "sha256": "f69be6674e55b80e1a22006dd95abfadd026570a73a77733aae7b5c3b3ba0a24",
+      "bytes": 1360576,
+      "geometry": {
+        "vertices": 43071,
+        "gpuBytes": 1344192
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -3625,6 +4416,60 @@
   ],
   "meshInstances": [
     {
+      "id": "somakine:instance:adductor-brevis-fj1401",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:adductor-brevis:isa:FJ1401"
+      }
+    },
+    {
+      "id": "somakine:instance:adductor-brevis-fj1401m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:adductor-brevis:isa:FJ1401M"
+      }
+    },
+    {
+      "id": "somakine:instance:adductor-longus-fj1402",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:adductor-longus:isa:FJ1402"
+      }
+    },
+    {
+      "id": "somakine:instance:adductor-longus-fj1402m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:adductor-longus:isa:FJ1402M"
+      }
+    },
+    {
+      "id": "somakine:instance:adductor-magnus-fj1403",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:adductor-magnus:isa:FJ1403"
+      }
+    },
+    {
+      "id": "somakine:instance:adductor-magnus-fj1403m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:adductor-magnus:isa:FJ1403M"
+      }
+    },
+    {
       "id": "somakine:instance:atlas",
       "assetId": "somakine:asset:bodyparts3d-4:head-neck",
       "laterality": "none",
@@ -3644,8 +4489,8 @@
     },
     {
       "id": "somakine:instance:biceps-brachii-fj1512",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-biceps-brachii",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "elbow-forearm:biceps-brachii:isa:FJ1512"
@@ -3653,8 +4498,8 @@
     },
     {
       "id": "somakine:instance:biceps-brachii-fj1512m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-biceps-brachii",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "elbow-forearm:biceps-brachii:isa:FJ1512M"
@@ -3662,8 +4507,8 @@
     },
     {
       "id": "somakine:instance:biceps-brachii-fj1478",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-biceps-brachii",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "elbow-forearm:biceps-brachii:isa:FJ1478"
@@ -3671,11 +4516,65 @@
     },
     {
       "id": "somakine:instance:biceps-brachii-fj1478m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-biceps-brachii",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "elbow-forearm:biceps-brachii:isa:FJ1478M"
+      }
+    },
+    {
+      "id": "somakine:instance:biceps-femoris-fj1395",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:biceps-femoris:isa:FJ1395"
+      }
+    },
+    {
+      "id": "somakine:instance:biceps-femoris-fj1395m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:biceps-femoris:isa:FJ1395M"
+      }
+    },
+    {
+      "id": "somakine:instance:biceps-femoris-fj1444",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:biceps-femoris:isa:FJ1444"
+      }
+    },
+    {
+      "id": "somakine:instance:biceps-femoris-fj1444m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:biceps-femoris:isa:FJ1444M"
+      }
+    },
+    {
+      "id": "somakine:instance:brachioradialis-fj1487",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:brachioradialis:isa:FJ1487"
+      }
+    },
+    {
+      "id": "somakine:instance:brachioradialis-fj1487m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:brachioradialis:isa:FJ1487M"
       }
     },
     {
@@ -3752,8 +4651,8 @@
     },
     {
       "id": "somakine:instance:deltoid-fj1467",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-deltoid",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "shoulder:deltoid:isa:FJ1467"
@@ -3761,8 +4660,8 @@
     },
     {
       "id": "somakine:instance:deltoid-fj1467m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-deltoid",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "shoulder:deltoid:isa:FJ1467M"
@@ -3770,8 +4669,8 @@
     },
     {
       "id": "somakine:instance:deltoid-fj1468",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-deltoid",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "shoulder:deltoid:isa:FJ1468"
@@ -3779,8 +4678,8 @@
     },
     {
       "id": "somakine:instance:deltoid-fj1468m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-deltoid",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "shoulder:deltoid:isa:FJ1468M"
@@ -3788,8 +4687,8 @@
     },
     {
       "id": "somakine:instance:deltoid-fj1513",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-deltoid",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "shoulder:deltoid:isa:FJ1513"
@@ -3797,8 +4696,8 @@
     },
     {
       "id": "somakine:instance:deltoid-fj1513m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-deltoid",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "shoulder:deltoid:isa:FJ1513M"
@@ -4048,6 +4947,114 @@
       }
     },
     {
+      "id": "somakine:instance:extensor-carpi-radialis-brevis-fj1489",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:extensor-carpi-radialis-brevis:isa:FJ1489"
+      }
+    },
+    {
+      "id": "somakine:instance:extensor-carpi-radialis-brevis-fj1489m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:extensor-carpi-radialis-brevis:isa:FJ1489M"
+      }
+    },
+    {
+      "id": "somakine:instance:extensor-carpi-radialis-longus-fj1490",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:extensor-carpi-radialis-longus:isa:FJ1490"
+      }
+    },
+    {
+      "id": "somakine:instance:extensor-carpi-radialis-longus-fj1490m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:extensor-carpi-radialis-longus:isa:FJ1490M"
+      }
+    },
+    {
+      "id": "somakine:instance:extensor-carpi-ulnaris-fj1472",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "wrist-hand:extensor-carpi-ulnaris:isa:FJ1472"
+      }
+    },
+    {
+      "id": "somakine:instance:extensor-carpi-ulnaris-fj1472m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "wrist-hand:extensor-carpi-ulnaris:isa:FJ1472M"
+      }
+    },
+    {
+      "id": "somakine:instance:extensor-carpi-ulnaris-fj1517",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "wrist-hand:extensor-carpi-ulnaris:isa:FJ1517"
+      }
+    },
+    {
+      "id": "somakine:instance:extensor-carpi-ulnaris-fj1517m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "wrist-hand:extensor-carpi-ulnaris:isa:FJ1517M"
+      }
+    },
+    {
+      "id": "somakine:instance:extensor-digitorum-fj1492",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:extensor-digitorum:isa:FJ1492"
+      }
+    },
+    {
+      "id": "somakine:instance:extensor-digitorum-fj1492m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:extensor-digitorum:isa:FJ1492M"
+      }
+    },
+    {
+      "id": "somakine:instance:extensor-digitorum-longus-fj1406",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:extensor-digitorum-longus:isa:FJ1406"
+      }
+    },
+    {
+      "id": "somakine:instance:extensor-digitorum-longus-fj1406m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:extensor-digitorum-longus:isa:FJ1406M"
+      }
+    },
+    {
       "id": "somakine:instance:femur-fj3259",
       "assetId": "somakine:asset:bodyparts3d-4:hip-pelvis",
       "laterality": "left",
@@ -4081,6 +5088,42 @@
       "selector": {
         "kind": "node-name",
         "value": "knee:fibula:isa:FJ3366"
+      }
+    },
+    {
+      "id": "somakine:instance:fibularis-brevis-fj1409",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:fibularis-brevis:isa:FJ1409"
+      }
+    },
+    {
+      "id": "somakine:instance:fibularis-brevis-fj1409m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:fibularis-brevis:isa:FJ1409M"
+      }
+    },
+    {
+      "id": "somakine:instance:fibularis-longus-fj1410",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:fibularis-longus:isa:FJ1410"
+      }
+    },
+    {
+      "id": "somakine:instance:fibularis-longus-fj1410m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:fibularis-longus:isa:FJ1410M"
       }
     },
     {
@@ -4166,8 +5209,8 @@
     },
     {
       "id": "somakine:instance:finger-flexors-fj1475",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-finger-flexors",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "wrist-hand:finger-flexors:isa:FJ1475"
@@ -4175,8 +5218,8 @@
     },
     {
       "id": "somakine:instance:finger-flexors-fj1475m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-finger-flexors",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "wrist-hand:finger-flexors:isa:FJ1475M"
@@ -4184,8 +5227,8 @@
     },
     {
       "id": "somakine:instance:finger-flexors-fj1499",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-finger-flexors",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "wrist-hand:finger-flexors:isa:FJ1499"
@@ -4193,8 +5236,8 @@
     },
     {
       "id": "somakine:instance:finger-flexors-fj1499m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-finger-flexors",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "wrist-hand:finger-flexors:isa:FJ1499M"
@@ -4202,8 +5245,8 @@
     },
     {
       "id": "somakine:instance:finger-flexors-fj1497",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-finger-flexors",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "wrist-hand:finger-flexors:isa:FJ1497"
@@ -4211,8 +5254,8 @@
     },
     {
       "id": "somakine:instance:finger-flexors-fj1497m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-finger-flexors",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "wrist-hand:finger-flexors:isa:FJ1497M"
@@ -4288,6 +5331,60 @@
       "selector": {
         "kind": "node-name",
         "value": "spine-trunk:first-thoracic-vertebra"
+      }
+    },
+    {
+      "id": "somakine:instance:flexor-carpi-radialis-fj1496",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:flexor-carpi-radialis:isa:FJ1496"
+      }
+    },
+    {
+      "id": "somakine:instance:flexor-carpi-radialis-fj1496m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:flexor-carpi-radialis:isa:FJ1496M"
+      }
+    },
+    {
+      "id": "somakine:instance:flexor-digitorum-brevis-fj1413",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:flexor-digitorum-brevis:isa:FJ1413"
+      }
+    },
+    {
+      "id": "somakine:instance:flexor-digitorum-brevis-fj1413m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:flexor-digitorum-brevis:isa:FJ1413M"
+      }
+    },
+    {
+      "id": "somakine:instance:flexor-digitorum-longus-fj1414",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:flexor-digitorum-longus:isa:FJ1414"
+      }
+    },
+    {
+      "id": "somakine:instance:flexor-digitorum-longus-fj1414m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:flexor-digitorum-longus:isa:FJ1414M"
       }
     },
     {
@@ -4381,6 +5478,60 @@
       }
     },
     {
+      "id": "somakine:instance:gastrocnemius-fj1394",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:gastrocnemius:isa:FJ1394"
+      }
+    },
+    {
+      "id": "somakine:instance:gastrocnemius-fj1394m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:gastrocnemius:isa:FJ1394M"
+      }
+    },
+    {
+      "id": "somakine:instance:gastrocnemius-fj1397",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:gastrocnemius:isa:FJ1397"
+      }
+    },
+    {
+      "id": "somakine:instance:gastrocnemius-fj1397m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:gastrocnemius:isa:FJ1397M"
+      }
+    },
+    {
+      "id": "somakine:instance:gluteus-maximus-fj1418",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:gluteus-maximus:isa:FJ1418"
+      }
+    },
+    {
+      "id": "somakine:instance:gluteus-maximus-fj1418m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:gluteus-maximus:isa:FJ1418M"
+      }
+    },
+    {
       "id": "somakine:instance:gluteus-medius-fj1419m",
       "assetId": "somakine:asset:bodyparts3d-4:hip-pelvis",
       "laterality": "left",
@@ -4396,6 +5547,42 @@
       "selector": {
         "kind": "node-name",
         "value": "hip-pelvis:gluteus-medius:isa:FJ1419"
+      }
+    },
+    {
+      "id": "somakine:instance:gluteus-minimus-fj1420",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:gluteus-minimus:isa:FJ1420"
+      }
+    },
+    {
+      "id": "somakine:instance:gluteus-minimus-fj1420m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:gluteus-minimus:isa:FJ1420M"
+      }
+    },
+    {
+      "id": "somakine:instance:gracilis-fj1421",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:gracilis:isa:FJ1421"
+      }
+    },
+    {
+      "id": "somakine:instance:gracilis-fj1421m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:gracilis:isa:FJ1421M"
       }
     },
     {
@@ -4462,6 +5649,24 @@
       }
     },
     {
+      "id": "somakine:instance:iliacus-fj1422",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:iliacus:isa:FJ1422"
+      }
+    },
+    {
+      "id": "somakine:instance:iliacus-fj1422m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:iliacus:isa:FJ1422M"
+      }
+    },
+    {
       "id": "somakine:instance:inferior-nasal-concha-fj3263",
       "assetId": "somakine:asset:bodyparts3d-4:head-neck",
       "laterality": "left",
@@ -4477,6 +5682,24 @@
       "selector": {
         "kind": "node-name",
         "value": "head-neck:inferior-nasal-concha:isa:FJ3369"
+      }
+    },
+    {
+      "id": "somakine:instance:infraspinatus-fj1500",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:infraspinatus:isa:FJ1500"
+      }
+    },
+    {
+      "id": "somakine:instance:infraspinatus-fj1500m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:infraspinatus:isa:FJ1500M"
       }
     },
     {
@@ -4531,6 +5754,24 @@
       "selector": {
         "kind": "node-name",
         "value": "ankle-foot:lateral-cuneiform-bone:isa:FJ3373"
+      }
+    },
+    {
+      "id": "somakine:instance:levator-scapulae-fj1532",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:levator-scapulae:isa:FJ1532"
+      }
+    },
+    {
+      "id": "somakine:instance:levator-scapulae-fj1532m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:levator-scapulae:isa:FJ1532M"
       }
     },
     {
@@ -4804,6 +6045,24 @@
       }
     },
     {
+      "id": "somakine:instance:obturator-internus-fj1426",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:obturator-internus:isa:FJ1426"
+      }
+    },
+    {
+      "id": "somakine:instance:obturator-internus-fj1426m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:obturator-internus:isa:FJ1426M"
+      }
+    },
+    {
       "id": "somakine:instance:occiput",
       "assetId": "somakine:asset:bodyparts3d-4:head-neck",
       "laterality": "none",
@@ -4828,6 +6087,24 @@
       "selector": {
         "kind": "node-name",
         "value": "head-neck:palatine-bone:isa:FJ3379"
+      }
+    },
+    {
+      "id": "somakine:instance:palmaris-longus-fj1502",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "wrist-hand:palmaris-longus:isa:FJ1502"
+      }
+    },
+    {
+      "id": "somakine:instance:palmaris-longus-fj1502m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "wrist-hand:palmaris-longus:isa:FJ1502M"
       }
     },
     {
@@ -4876,6 +6153,24 @@
       }
     },
     {
+      "id": "somakine:instance:piriformis-fj1428",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:piriformis:isa:FJ1428"
+      }
+    },
+    {
+      "id": "somakine:instance:piriformis-fj1428m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:piriformis:isa:FJ1428M"
+      }
+    },
+    {
       "id": "somakine:instance:pisiform-fj3276",
       "assetId": "somakine:asset:bodyparts3d-4:wrist-hand",
       "laterality": "left",
@@ -4891,6 +6186,60 @@
       "selector": {
         "kind": "node-name",
         "value": "wrist-hand:pisiform:isa:FJ3382"
+      }
+    },
+    {
+      "id": "somakine:instance:plantaris-fj1429",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:plantaris:isa:FJ1429"
+      }
+    },
+    {
+      "id": "somakine:instance:plantaris-fj1429m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:plantaris:isa:FJ1429M"
+      }
+    },
+    {
+      "id": "somakine:instance:popliteus-fj1430",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:popliteus:isa:FJ1430"
+      }
+    },
+    {
+      "id": "somakine:instance:popliteus-fj1430m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:popliteus:isa:FJ1430M"
+      }
+    },
+    {
+      "id": "somakine:instance:pronator-quadratus-fj1503",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:pronator-quadratus:isa:FJ1503"
+      }
+    },
+    {
+      "id": "somakine:instance:pronator-quadratus-fj1503m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:pronator-quadratus:isa:FJ1503M"
       }
     },
     {
@@ -5074,9 +6423,27 @@
       }
     },
     {
+      "id": "somakine:instance:psoas-major-fj1431",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:psoas-major:isa:FJ1431"
+      }
+    },
+    {
+      "id": "somakine:instance:psoas-major-fj1431m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-hip-pelvis-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "hip-pelvis:psoas-major:isa:FJ1431M"
+      }
+    },
+    {
       "id": "somakine:instance:quadriceps-fj1433",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-quadriceps",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "knee:quadriceps:isa:FJ1433"
@@ -5084,8 +6451,8 @@
     },
     {
       "id": "somakine:instance:quadriceps-fj1433m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-quadriceps",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "knee:quadriceps:isa:FJ1433M"
@@ -5093,8 +6460,8 @@
     },
     {
       "id": "somakine:instance:quadriceps-fj1441",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-quadriceps",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "knee:quadriceps:isa:FJ1441"
@@ -5102,8 +6469,8 @@
     },
     {
       "id": "somakine:instance:quadriceps-fj1441m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-quadriceps",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "knee:quadriceps:isa:FJ1441M"
@@ -5111,8 +6478,8 @@
     },
     {
       "id": "somakine:instance:quadriceps-fj1442",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-quadriceps",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "knee:quadriceps:isa:FJ1442"
@@ -5120,8 +6487,8 @@
     },
     {
       "id": "somakine:instance:quadriceps-fj1442m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-quadriceps",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "knee:quadriceps:isa:FJ1442M"
@@ -5129,8 +6496,8 @@
     },
     {
       "id": "somakine:instance:quadriceps-fj1443",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-quadriceps",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
       "selector": {
         "kind": "node-name",
         "value": "knee:quadriceps:isa:FJ1443"
@@ -5138,8 +6505,8 @@
     },
     {
       "id": "somakine:instance:quadriceps-fj1443m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-quadriceps",
-      "laterality": "none",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
       "selector": {
         "kind": "node-name",
         "value": "knee:quadriceps:isa:FJ1443M"
@@ -5164,12 +6531,48 @@
       }
     },
     {
+      "id": "somakine:instance:rhomboid-major-fj1536",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:rhomboid-major:isa:FJ1536"
+      }
+    },
+    {
+      "id": "somakine:instance:rhomboid-major-fj1536m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:rhomboid-major:isa:FJ1536M"
+      }
+    },
+    {
       "id": "somakine:instance:sacrum",
       "assetId": "somakine:asset:bodyparts3d-4:spine-trunk",
       "laterality": "none",
       "selector": {
         "kind": "node-name",
         "value": "spine-trunk:sacrum"
+      }
+    },
+    {
+      "id": "somakine:instance:sartorius-fj1434",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:sartorius:isa:FJ1434"
+      }
+    },
+    {
+      "id": "somakine:instance:sartorius-fj1434m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:sartorius:isa:FJ1434M"
       }
     },
     {
@@ -5281,6 +6684,60 @@
       }
     },
     {
+      "id": "somakine:instance:semimembranosus-fj1435",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:semimembranosus:isa:FJ1435"
+      }
+    },
+    {
+      "id": "somakine:instance:semimembranosus-fj1435m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:semimembranosus:isa:FJ1435M"
+      }
+    },
+    {
+      "id": "somakine:instance:semitendinosus-fj1436",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:semitendinosus:isa:FJ1436"
+      }
+    },
+    {
+      "id": "somakine:instance:semitendinosus-fj1436m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-knee-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "knee:semitendinosus:isa:FJ1436M"
+      }
+    },
+    {
+      "id": "somakine:instance:serratus-anterior-fj1459",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:serratus-anterior:isa:FJ1459"
+      }
+    },
+    {
+      "id": "somakine:instance:serratus-anterior-fj1459m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:serratus-anterior:isa:FJ1459M"
+      }
+    },
+    {
       "id": "somakine:instance:sesamoid-bone-of-foot",
       "assetId": "somakine:asset:bodyparts3d-4:ankle-foot",
       "laterality": "none",
@@ -5362,6 +6819,24 @@
       }
     },
     {
+      "id": "somakine:instance:soleus-fj1437",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:soleus:isa:FJ1437"
+      }
+    },
+    {
+      "id": "somakine:instance:soleus-fj1437m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:soleus:isa:FJ1437M"
+      }
+    },
+    {
       "id": "somakine:instance:sphenoid-bone",
       "assetId": "somakine:asset:bodyparts3d-4:head-neck",
       "laterality": "none",
@@ -5377,6 +6852,60 @@
       "selector": {
         "kind": "node-name",
         "value": "head-neck:sternocleidomastoid"
+      }
+    },
+    {
+      "id": "somakine:instance:subscapularis-fj1504",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:subscapularis:isa:FJ1504"
+      }
+    },
+    {
+      "id": "somakine:instance:subscapularis-fj1504m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:subscapularis:isa:FJ1504M"
+      }
+    },
+    {
+      "id": "somakine:instance:supinator-fj1505",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "wrist-hand:supinator:isa:FJ1505"
+      }
+    },
+    {
+      "id": "somakine:instance:supinator-fj1505m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-wrist-hand-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "wrist-hand:supinator:isa:FJ1505M"
+      }
+    },
+    {
+      "id": "somakine:instance:supraspinatus-fj1506",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:supraspinatus:isa:FJ1506"
+      }
+    },
+    {
+      "id": "somakine:instance:supraspinatus-fj1506m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:supraspinatus:isa:FJ1506M"
       }
     },
     {
@@ -5440,6 +6969,42 @@
       "selector": {
         "kind": "node-name",
         "value": "spine-trunk:tenth-thoracic-vertebra"
+      }
+    },
+    {
+      "id": "somakine:instance:teres-major-fj1507",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:teres-major:isa:FJ1507"
+      }
+    },
+    {
+      "id": "somakine:instance:teres-major-fj1507m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:teres-major:isa:FJ1507M"
+      }
+    },
+    {
+      "id": "somakine:instance:teres-minor-fj1508",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:teres-minor:isa:FJ1508"
+      }
+    },
+    {
+      "id": "somakine:instance:teres-minor-fj1508m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:teres-minor:isa:FJ1508M"
       }
     },
     {
@@ -5542,6 +7107,24 @@
       }
     },
     {
+      "id": "somakine:instance:tibialis-anterior-fj1439",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:tibialis-anterior:isa:FJ1439"
+      }
+    },
+    {
+      "id": "somakine:instance:tibialis-anterior-fj1439m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "ankle-foot:tibialis-anterior:isa:FJ1439M"
+      }
+    },
+    {
       "id": "somakine:instance:tibialis-posterior-fj1440m",
       "assetId": "somakine:asset:bodyparts3d-4:ankle-foot",
       "laterality": "left",
@@ -5578,6 +7161,24 @@
       }
     },
     {
+      "id": "somakine:instance:trapezius-fj1554",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:trapezius:isa:FJ1554"
+      }
+    },
+    {
+      "id": "somakine:instance:trapezius-fj1554m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-shoulder-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "shoulder:trapezius:isa:FJ1554M"
+      }
+    },
+    {
       "id": "somakine:instance:trapezoid-fj3284",
       "assetId": "somakine:asset:bodyparts3d-4:wrist-hand",
       "laterality": "left",
@@ -5593,6 +7194,60 @@
       "selector": {
         "kind": "node-name",
         "value": "wrist-hand:trapezoid:isa:FJ3389"
+      }
+    },
+    {
+      "id": "somakine:instance:triceps-brachii-fj1479",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:triceps-brachii:isa:FJ1479"
+      }
+    },
+    {
+      "id": "somakine:instance:triceps-brachii-fj1479m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:triceps-brachii:isa:FJ1479M"
+      }
+    },
+    {
+      "id": "somakine:instance:triceps-brachii-fj1480",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:triceps-brachii:isa:FJ1480"
+      }
+    },
+    {
+      "id": "somakine:instance:triceps-brachii-fj1480m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:triceps-brachii:isa:FJ1480M"
+      }
+    },
+    {
+      "id": "somakine:instance:triceps-brachii-fj1477",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "right",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:triceps-brachii:isa:FJ1477"
+      }
+    },
+    {
+      "id": "somakine:instance:triceps-brachii-fj1477m",
+      "assetId": "somakine:asset:bodyparts3d-4:supplement-elbow-forearm-muscle",
+      "laterality": "left",
+      "selector": {
+        "kind": "node-name",
+        "value": "elbow-forearm:triceps-brachii:isa:FJ1477M"
       }
     },
     {
@@ -6246,6 +7901,48 @@
   ],
   "representations": [
     {
+      "id": "somakine:representation:adductor-brevis",
+      "structureId": "somakine:structure:adductor-brevis",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:adductor-brevis-fj1401",
+        "somakine:instance:adductor-brevis-fj1401m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:adductor-longus",
+      "structureId": "somakine:structure:adductor-longus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:adductor-longus-fj1402",
+        "somakine:instance:adductor-longus-fj1402m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:adductor-magnus",
+      "structureId": "somakine:structure:adductor-magnus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:adductor-magnus-fj1403",
+        "somakine:instance:adductor-magnus-fj1403m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:anterior-cruciate-ligament",
       "structureId": "somakine:structure:anterior-cruciate-ligament",
       "mode": "unavailable",
@@ -6313,6 +8010,36 @@
         "somakine:instance:biceps-brachii-fj1512m",
         "somakine:instance:biceps-brachii-fj1478",
         "somakine:instance:biceps-brachii-fj1478m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:biceps-femoris",
+      "structureId": "somakine:structure:biceps-femoris",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:biceps-femoris-fj1395",
+        "somakine:instance:biceps-femoris-fj1395m",
+        "somakine:instance:biceps-femoris-fj1444",
+        "somakine:instance:biceps-femoris-fj1444m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:brachioradialis",
+      "structureId": "somakine:structure:brachioradialis",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:brachioradialis-fj1487",
+        "somakine:instance:brachioradialis-fj1487m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -6635,6 +8362,78 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:extensor-carpi-radialis-brevis",
+      "structureId": "somakine:structure:extensor-carpi-radialis-brevis",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:extensor-carpi-radialis-brevis-fj1489",
+        "somakine:instance:extensor-carpi-radialis-brevis-fj1489m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:extensor-carpi-radialis-longus",
+      "structureId": "somakine:structure:extensor-carpi-radialis-longus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:extensor-carpi-radialis-longus-fj1490",
+        "somakine:instance:extensor-carpi-radialis-longus-fj1490m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:extensor-carpi-ulnaris",
+      "structureId": "somakine:structure:extensor-carpi-ulnaris",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:extensor-carpi-ulnaris-fj1472",
+        "somakine:instance:extensor-carpi-ulnaris-fj1472m",
+        "somakine:instance:extensor-carpi-ulnaris-fj1517",
+        "somakine:instance:extensor-carpi-ulnaris-fj1517m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:extensor-digitorum",
+      "structureId": "somakine:structure:extensor-digitorum",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:extensor-digitorum-fj1492",
+        "somakine:instance:extensor-digitorum-fj1492m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:extensor-digitorum-longus",
+      "structureId": "somakine:structure:extensor-digitorum-longus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:extensor-digitorum-longus-fj1406",
+        "somakine:instance:extensor-digitorum-longus-fj1406m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:femur",
       "structureId": "somakine:structure:femur",
       "mode": "direct",
@@ -6655,6 +8454,34 @@
       "instanceIds": [
         "somakine:instance:fibula-fj3260",
         "somakine:instance:fibula-fj3366"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:fibularis-brevis",
+      "structureId": "somakine:structure:fibularis-brevis",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:fibularis-brevis-fj1409",
+        "somakine:instance:fibularis-brevis-fj1409m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:fibularis-longus",
+      "structureId": "somakine:structure:fibularis-longus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:fibularis-longus-fj1410",
+        "somakine:instance:fibularis-longus-fj1410m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -6830,6 +8657,48 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:flexor-carpi-radialis",
+      "structureId": "somakine:structure:flexor-carpi-radialis",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:flexor-carpi-radialis-fj1496",
+        "somakine:instance:flexor-carpi-radialis-fj1496m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:flexor-digitorum-brevis",
+      "structureId": "somakine:structure:flexor-digitorum-brevis",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:flexor-digitorum-brevis-fj1413",
+        "somakine:instance:flexor-digitorum-brevis-fj1413m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:flexor-digitorum-longus",
+      "structureId": "somakine:structure:flexor-digitorum-longus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:flexor-digitorum-longus-fj1414",
+        "somakine:instance:flexor-digitorum-longus-fj1414m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:flexor-tendons",
       "structureId": "somakine:structure:flexor-tendons",
       "mode": "unavailable",
@@ -6935,6 +8804,22 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:gastrocnemius",
+      "structureId": "somakine:structure:gastrocnemius",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:gastrocnemius-fj1394",
+        "somakine:instance:gastrocnemius-fj1394m",
+        "somakine:instance:gastrocnemius-fj1397",
+        "somakine:instance:gastrocnemius-fj1397m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:glenohumeral-joint",
       "structureId": "somakine:structure:glenohumeral-joint",
       "mode": "unavailable",
@@ -6957,12 +8842,54 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:gluteus-maximus",
+      "structureId": "somakine:structure:gluteus-maximus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:gluteus-maximus-fj1418",
+        "somakine:instance:gluteus-maximus-fj1418m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:gluteus-medius",
       "structureId": "somakine:structure:gluteus-medius",
       "mode": "direct",
       "instanceIds": [
         "somakine:instance:gluteus-medius-fj1419m",
         "somakine:instance:gluteus-medius-fj1419"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:gluteus-minimus",
+      "structureId": "somakine:structure:gluteus-minimus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:gluteus-minimus-fj1420",
+        "somakine:instance:gluteus-minimus-fj1420m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:gracilis",
+      "structureId": "somakine:structure:gracilis",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:gracilis-fj1421",
+        "somakine:instance:gracilis-fj1421m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -7048,6 +8975,20 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:iliacus",
+      "structureId": "somakine:structure:iliacus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:iliacus-fj1422",
+        "somakine:instance:iliacus-fj1422m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:iliofemoral-ligament",
       "structureId": "somakine:structure:iliofemoral-ligament",
       "mode": "unavailable",
@@ -7065,6 +9006,20 @@
       "instanceIds": [
         "somakine:instance:inferior-nasal-concha-fj3263",
         "somakine:instance:inferior-nasal-concha-fj3369"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:infraspinatus",
+      "structureId": "somakine:structure:infraspinatus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:infraspinatus-fj1500",
+        "somakine:instance:infraspinatus-fj1500m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -7107,6 +9062,20 @@
       "instanceIds": [
         "somakine:instance:lateral-cuneiform-bone-fj3267",
         "somakine:instance:lateral-cuneiform-bone-fj3373"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:levator-scapulae",
+      "structureId": "somakine:structure:levator-scapulae",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:levator-scapulae-fj1532",
+        "somakine:instance:levator-scapulae-fj1532m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -7404,6 +9373,20 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:obturator-internus",
+      "structureId": "somakine:structure:obturator-internus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:obturator-internus-fj1426",
+        "somakine:instance:obturator-internus-fj1426m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:occiput",
       "structureId": "somakine:structure:occiput",
       "mode": "direct",
@@ -7423,6 +9406,20 @@
       "instanceIds": [
         "somakine:instance:palatine-bone-fj3273",
         "somakine:instance:palatine-bone-fj3379"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:palmaris-longus",
+      "structureId": "somakine:structure:palmaris-longus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:palmaris-longus-fj1502",
+        "somakine:instance:palmaris-longus-fj1502m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -7483,12 +9480,68 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:piriformis",
+      "structureId": "somakine:structure:piriformis",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:piriformis-fj1428",
+        "somakine:instance:piriformis-fj1428m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:pisiform",
       "structureId": "somakine:structure:pisiform",
       "mode": "direct",
       "instanceIds": [
         "somakine:instance:pisiform-fj3276",
         "somakine:instance:pisiform-fj3382"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:plantaris",
+      "structureId": "somakine:structure:plantaris",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:plantaris-fj1429",
+        "somakine:instance:plantaris-fj1429m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:popliteus",
+      "structureId": "somakine:structure:popliteus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:popliteus-fj1430",
+        "somakine:instance:popliteus-fj1430m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:pronator-quadratus",
+      "structureId": "somakine:structure:pronator-quadratus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:pronator-quadratus-fj1503",
+        "somakine:instance:pronator-quadratus-fj1503m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -7637,6 +9690,20 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:psoas-major",
+      "structureId": "somakine:structure:psoas-major",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:psoas-major-fj1431",
+        "somakine:instance:psoas-major-fj1431m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:quadriceps",
       "structureId": "somakine:structure:quadriceps",
       "mode": "compound",
@@ -7682,6 +9749,20 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:rhomboid-major",
+      "structureId": "somakine:structure:rhomboid-major",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:rhomboid-major-fj1536",
+        "somakine:instance:rhomboid-major-fj1536m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:rotator-cuff-tendons",
       "structureId": "somakine:structure:rotator-cuff-tendons",
       "mode": "unavailable",
@@ -7698,6 +9779,20 @@
       "mode": "direct",
       "instanceIds": [
         "somakine:instance:sacrum"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:sartorius",
+      "structureId": "somakine:structure:sartorius",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:sartorius-fj1434",
+        "somakine:instance:sartorius-fj1434m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -7813,6 +9908,48 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:semimembranosus",
+      "structureId": "somakine:structure:semimembranosus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:semimembranosus-fj1435",
+        "somakine:instance:semimembranosus-fj1435m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:semitendinosus",
+      "structureId": "somakine:structure:semitendinosus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:semitendinosus-fj1436",
+        "somakine:instance:semitendinosus-fj1436m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:serratus-anterior",
+      "structureId": "somakine:structure:serratus-anterior",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:serratus-anterior-fj1459",
+        "somakine:instance:serratus-anterior-fj1459m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:sesamoid-bone-of-foot",
       "structureId": "somakine:structure:sesamoid-bone-of-foot",
       "mode": "direct",
@@ -7906,6 +10043,20 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:soleus",
+      "structureId": "somakine:structure:soleus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:soleus-fj1437",
+        "somakine:instance:soleus-fj1437m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:sphenoid-bone",
       "structureId": "somakine:structure:sphenoid-bone",
       "mode": "direct",
@@ -7936,6 +10087,48 @@
       "structureId": "somakine:structure:sternocleidomastoid-tendon",
       "mode": "unavailable",
       "instanceIds": [],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:subscapularis",
+      "structureId": "somakine:structure:subscapularis",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:subscapularis-fj1504",
+        "somakine:instance:subscapularis-fj1504m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:supinator",
+      "structureId": "somakine:structure:supinator",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:supinator-fj1505",
+        "somakine:instance:supinator-fj1505m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:supraspinatus",
+      "structureId": "somakine:structure:supraspinatus",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:supraspinatus-fj1506",
+        "somakine:instance:supraspinatus-fj1506m"
+      ],
       "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
@@ -7990,6 +10183,34 @@
       "mode": "direct",
       "instanceIds": [
         "somakine:instance:tenth-thoracic-vertebra"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:teres-major",
+      "structureId": "somakine:structure:teres-major",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:teres-major-fj1507",
+        "somakine:instance:teres-major-fj1507m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:teres-minor",
+      "structureId": "somakine:structure:teres-minor",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:teres-minor-fj1508",
+        "somakine:instance:teres-minor-fj1508m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -8093,6 +10314,20 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:tibialis-anterior",
+      "structureId": "somakine:structure:tibialis-anterior",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:tibialis-anterior-fj1439",
+        "somakine:instance:tibialis-anterior-fj1439m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:tibialis-posterior",
       "structureId": "somakine:structure:tibialis-posterior",
       "mode": "direct",
@@ -8143,12 +10378,44 @@
       "reviewState": "source-reviewed"
     },
     {
+      "id": "somakine:representation:trapezius",
+      "structureId": "somakine:structure:trapezius",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:trapezius-fj1554",
+        "somakine:instance:trapezius-fj1554m"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
       "id": "somakine:representation:trapezoid",
       "structureId": "somakine:structure:trapezoid",
       "mode": "direct",
       "instanceIds": [
         "somakine:instance:trapezoid-fj3284",
         "somakine:instance:trapezoid-fj3389"
+      ],
+      "contextStructureIds": [],
+      "sourceIds": [
+        "bodyparts3d-4"
+      ],
+      "reviewState": "source-reviewed"
+    },
+    {
+      "id": "somakine:representation:triceps-brachii",
+      "structureId": "somakine:structure:triceps-brachii",
+      "mode": "compound",
+      "instanceIds": [
+        "somakine:instance:triceps-brachii-fj1479",
+        "somakine:instance:triceps-brachii-fj1479m",
+        "somakine:instance:triceps-brachii-fj1480",
+        "somakine:instance:triceps-brachii-fj1480m",
+        "somakine:instance:triceps-brachii-fj1477",
+        "somakine:instance:triceps-brachii-fj1477m"
       ],
       "contextStructureIds": [],
       "sourceIds": [
@@ -9122,6 +11389,49 @@
         "somakine:structure:twelfth-thoracic-vertebra": "Twelfth Thoracic Vertebra",
         "somakine:structure:vomer": "Vomer",
         "somakine:structure:zygomatic-bone": "Zygomatic Bone",
+        "somakine:structure:supraspinatus": "Supraspinatus",
+        "somakine:structure:infraspinatus": "Infraspinatus",
+        "somakine:structure:subscapularis": "Subscapularis",
+        "somakine:structure:teres-minor": "Teres minor",
+        "somakine:structure:teres-major": "Teres major",
+        "somakine:structure:trapezius": "Trapezius",
+        "somakine:structure:serratus-anterior": "Serratus anterior",
+        "somakine:structure:levator-scapulae": "Levator scapulae",
+        "somakine:structure:rhomboid-major": "Rhomboid major",
+        "somakine:structure:triceps-brachii": "Triceps brachii",
+        "somakine:structure:brachioradialis": "Brachioradialis",
+        "somakine:structure:extensor-carpi-radialis-longus": "Extensor carpi radialis longus",
+        "somakine:structure:extensor-carpi-radialis-brevis": "Extensor carpi radialis brevis",
+        "somakine:structure:extensor-digitorum": "Extensor digitorum",
+        "somakine:structure:flexor-carpi-radialis": "Flexor carpi radialis",
+        "somakine:structure:pronator-quadratus": "Pronator quadratus",
+        "somakine:structure:extensor-carpi-ulnaris": "Extensor carpi ulnaris",
+        "somakine:structure:palmaris-longus": "Palmaris longus",
+        "somakine:structure:supinator": "Supinator",
+        "somakine:structure:gluteus-maximus": "Gluteus maximus",
+        "somakine:structure:gluteus-minimus": "Gluteus minimus",
+        "somakine:structure:psoas-major": "Psoas major",
+        "somakine:structure:iliacus": "Iliacus",
+        "somakine:structure:piriformis": "Piriformis",
+        "somakine:structure:obturator-internus": "Obturator internus",
+        "somakine:structure:biceps-femoris": "Biceps femoris",
+        "somakine:structure:semitendinosus": "Semitendinosus",
+        "somakine:structure:semimembranosus": "Semimembranosus",
+        "somakine:structure:adductor-longus": "Adductor longus",
+        "somakine:structure:adductor-brevis": "Adductor brevis",
+        "somakine:structure:adductor-magnus": "Adductor magnus",
+        "somakine:structure:sartorius": "Sartorius",
+        "somakine:structure:gracilis": "Gracilis",
+        "somakine:structure:popliteus": "Popliteus",
+        "somakine:structure:gastrocnemius": "Gastrocnemius",
+        "somakine:structure:soleus": "Soleus",
+        "somakine:structure:plantaris": "Plantaris",
+        "somakine:structure:tibialis-anterior": "Tibialis anterior",
+        "somakine:structure:fibularis-longus": "Fibularis longus",
+        "somakine:structure:fibularis-brevis": "Fibularis brevis",
+        "somakine:structure:flexor-digitorum-longus": "Flexor digitorum longus",
+        "somakine:structure:flexor-digitorum-brevis": "Flexor digitorum brevis",
+        "somakine:structure:extensor-digitorum-longus": "Extensor digitorum longus",
         "somakine:structure:intervertebral-symphysis": "Intervertebral symphysis",
         "somakine:structure:intervertebral-symphysis-of-axis": "Intervertebral symphysis of axis",
         "somakine:structure:third-cervical-intervertebral-symphysis": "Third cervical intervertebral symphysis",
@@ -9382,6 +11692,49 @@
         "somakine:structure:twelfth-thoracic-vertebra": "第12胸椎",
         "somakine:structure:vomer": "犁骨",
         "somakine:structure:zygomatic-bone": "颧骨",
+        "somakine:structure:supraspinatus": "冈上肌",
+        "somakine:structure:infraspinatus": "冈下肌",
+        "somakine:structure:subscapularis": "肩胛下肌",
+        "somakine:structure:teres-minor": "小圆肌",
+        "somakine:structure:teres-major": "大圆肌",
+        "somakine:structure:trapezius": "斜方肌",
+        "somakine:structure:serratus-anterior": "前锯肌",
+        "somakine:structure:levator-scapulae": "肩胛提肌",
+        "somakine:structure:rhomboid-major": "菱形肌",
+        "somakine:structure:triceps-brachii": "肱三头肌",
+        "somakine:structure:brachioradialis": "肱桡肌",
+        "somakine:structure:extensor-carpi-radialis-longus": "桡侧腕长伸肌",
+        "somakine:structure:extensor-carpi-radialis-brevis": "桡侧腕短伸肌",
+        "somakine:structure:extensor-digitorum": "指总伸肌",
+        "somakine:structure:flexor-carpi-radialis": "桡侧腕屈肌",
+        "somakine:structure:pronator-quadratus": "旋前方肌",
+        "somakine:structure:extensor-carpi-ulnaris": "尺侧腕伸肌",
+        "somakine:structure:palmaris-longus": "掌长肌",
+        "somakine:structure:supinator": "旋后肌",
+        "somakine:structure:gluteus-maximus": "臀大肌",
+        "somakine:structure:gluteus-minimus": "臀小肌",
+        "somakine:structure:psoas-major": "腰大肌",
+        "somakine:structure:iliacus": "髂肌",
+        "somakine:structure:piriformis": "梨状肌",
+        "somakine:structure:obturator-internus": "闭孔内肌",
+        "somakine:structure:biceps-femoris": "股二头肌",
+        "somakine:structure:semitendinosus": "半腱肌",
+        "somakine:structure:semimembranosus": "半膜肌",
+        "somakine:structure:adductor-longus": "长收肌",
+        "somakine:structure:adductor-brevis": "短收肌",
+        "somakine:structure:adductor-magnus": "大收肌",
+        "somakine:structure:sartorius": "缝匠肌",
+        "somakine:structure:gracilis": "股薄肌",
+        "somakine:structure:popliteus": "腘肌",
+        "somakine:structure:gastrocnemius": "腓肠肌",
+        "somakine:structure:soleus": "比目鱼肌",
+        "somakine:structure:plantaris": "跖肌",
+        "somakine:structure:tibialis-anterior": "胫骨前肌",
+        "somakine:structure:fibularis-longus": "腓骨长肌",
+        "somakine:structure:fibularis-brevis": "腓骨短肌",
+        "somakine:structure:flexor-digitorum-longus": "趾长屈肌",
+        "somakine:structure:flexor-digitorum-brevis": "趾短屈肌",
+        "somakine:structure:extensor-digitorum-longus": "趾长伸肌",
         "somakine:structure:intervertebral-symphysis": "椎间联合",
         "somakine:structure:intervertebral-symphysis-of-axis": "寰枢椎间联合",
         "somakine:structure:third-cervical-intervertebral-symphysis": "第3颈椎椎间联合",

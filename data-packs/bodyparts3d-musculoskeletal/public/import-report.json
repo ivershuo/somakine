@@ -43,24 +43,34 @@
       "sha256": "7cfc11d9e4895bf3df0c3bf610c2cfec705592e2f690b61493199a92e9f5ad3c"
     },
     {
-      "uri": "assets/bodyparts3d/supplement-elbow-forearm-biceps-brachii.glb",
-      "bytes": 178064,
-      "sha256": "a57b1701d67ffe7e4d76a9ab8ed53a5f231c0d1e296020397addecd6024b9b90"
+      "uri": "assets/bodyparts3d/supplement-ankle-foot-muscle.glb",
+      "bytes": 1589824,
+      "sha256": "9285cd6d00193465a03aa4ce76ae8f245ffbbf1ad1fa3e772d780610d0bc9917"
     },
     {
-      "uri": "assets/bodyparts3d/supplement-knee-quadriceps.glb",
-      "bytes": 878672,
-      "sha256": "510ea8ff4336308737b28012cb1c670064d9dc063241f8d53d29ec3bcc832f63"
+      "uri": "assets/bodyparts3d/supplement-elbow-forearm-muscle.glb",
+      "bytes": 1245948,
+      "sha256": "dcd74ca5003944450e80f97ffc3bd273c1f5c1a4b03b5d6a919c496151e0ed47"
     },
     {
-      "uri": "assets/bodyparts3d/supplement-shoulder-deltoid.glb",
-      "bytes": 258004,
-      "sha256": "c97b46f98922e432ca04697d2b5b01916b0a0b79d43419c3f82736667cd187ce"
+      "uri": "assets/bodyparts3d/supplement-hip-pelvis-muscle.glb",
+      "bytes": 895556,
+      "sha256": "5b0a2196af10f42f7e2bbeb3009909a428ee5744be5c1e407fe9e2bdd5cf858a"
     },
     {
-      "uri": "assets/bodyparts3d/supplement-wrist-hand-finger-flexors.glb",
-      "bytes": 688588,
-      "sha256": "a4a0d7608cff843829c928ffea6dbcff7e30b782aff585b207e39a9612970c30"
+      "uri": "assets/bodyparts3d/supplement-knee-muscle.glb",
+      "bytes": 2287368,
+      "sha256": "760407c708ae0a389e61a364b9d39b5ca4300faa4bed91f363a9ad58984eb829"
+    },
+    {
+      "uri": "assets/bodyparts3d/supplement-shoulder-muscle.glb",
+      "bytes": 2754964,
+      "sha256": "396047d88ca927208e4b700abfc487f37055f8b0609d64199b2b3a9b33f33f5b"
+    },
+    {
+      "uri": "assets/bodyparts3d/supplement-wrist-hand-muscle.glb",
+      "bytes": 1360576,
+      "sha256": "f69be6674e55b80e1a22006dd95abfadd026570a73a77733aae7b5c3b3ba0a24"
     },
     {
       "uri": "assets/bodyparts3d/wrist-hand.glb",
@@ -1784,7 +1794,7 @@
   ],
   "coverage": {
     "direct": 175,
-    "compound": 4,
+    "compound": 47,
     "context": 0,
     "unavailable": 25
   }

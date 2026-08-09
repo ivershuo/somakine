@@ -34,10 +34,11 @@ export class SomakineCatalog {
   }
 
   regions(): readonly Region[] { return [...this.#regions.values()].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id)) }
-  structures(options: { regionId?: RegionId; type?: StructureType } = {}): readonly Structure[] {
+  structures(options: { regionId?: RegionId; type?: StructureType; groups?: readonly string[] } = {}): readonly Structure[] {
     return [...this.#structures.values()]
       .filter((structure) => !options.regionId || structure.regionIds.includes(options.regionId))
       .filter((structure) => !options.type || structure.type === options.type)
+      .filter((structure) => !options.groups || (structure.groups?.some((group) => options.groups!.includes(group)) ?? false))
       .sort((a, b) => a.id.localeCompare(b.id));
   }
   structure(id: StructureId): Structure | null { return this.#structures.get(id) ?? null }

@@ -73,10 +73,12 @@ try {
     assets.regions[regionId] = await exportAsset(stagingRoot, regionId, nodes);
   }
 
-  for (const node of compoundEntries) {
-    const id = `supplement-${node.regionId}-${node.nodeId.slice(node.nodeId.indexOf(":") + 1)}`;
-    const asset = await exportAsset(stagingRoot, id, [node]);
-    (assets.supplements[node.regionId] ??= []).push(asset);
+  const compoundByRegion = new Map(graph.regions.map((region) => [region.id, []]));
+  for (const node of compoundEntries) compoundByRegion.get(node.regionId)?.push(node);
+  for (const [regionId, nodes] of compoundByRegion) {
+    if (nodes.length === 0) continue;
+    const asset = await exportAsset(stagingRoot, `supplement-${regionId}-muscle`, nodes);
+    (assets.supplements[regionId] ??= []).push(asset);
   }
 
   const coverage = resolved.map(

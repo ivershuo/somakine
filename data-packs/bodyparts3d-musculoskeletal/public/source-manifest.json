@@ -15,7 +15,7 @@
     "transform": "rotate -90 degrees around X, then scale by 0.001"
   },
   "modifications": [
-    "Mapped all 152 public graph structures: 123 direct, 4 compound, and 25 contextual.",
+    "Mapped all 195 public graph structures: 123 direct, 47 compound, and 25 contextual.",
     "Selected exact source elements from the verified BodyParts3D 4.0 IS-A and PART-OF archives.",
     "Combined direct meshes into eight region GLBs and packaged compound structures as lazy region supplements.",
     "Applied a reviewed 18% vertex-removal web LOD to shoulder meshes so base plus first supplement stays inside the cumulative region budget.",
@@ -2741,6 +2741,892 @@
           ]
         }
       ]
+    },
+    {
+      "nodeId": "shoulder:supraspinatus",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9629",
+          "representationId": "BP8377",
+          "name": "supraspinatus",
+          "elementIds": [
+            "FJ1506",
+            "FJ1506M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "shoulder:infraspinatus",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32546",
+          "representationId": "BP8966",
+          "name": "infraspinatus",
+          "elementIds": [
+            "FJ1500",
+            "FJ1500M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "shoulder:subscapularis",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13413",
+          "representationId": "BP8215",
+          "name": "subscapularis",
+          "elementIds": [
+            "FJ1504",
+            "FJ1504M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "shoulder:teres-minor",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32550",
+          "representationId": "BP9198",
+          "name": "teres minor",
+          "elementIds": [
+            "FJ1508",
+            "FJ1508M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "shoulder:teres-major",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32549",
+          "representationId": "BP8288",
+          "name": "teres major",
+          "elementIds": [
+            "FJ1507",
+            "FJ1507M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "shoulder:trapezius",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32529",
+          "representationId": "BP8254",
+          "name": "zone of trapezius",
+          "elementIds": [
+            "FJ1554",
+            "FJ1554M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "shoulder:serratus-anterior",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13397",
+          "representationId": "BP8761",
+          "name": "serratus anterior",
+          "elementIds": [
+            "FJ1459",
+            "FJ1459M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "shoulder:levator-scapulae",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32519",
+          "representationId": "BP8747",
+          "name": "levator scapulae",
+          "elementIds": [
+            "FJ1532",
+            "FJ1532M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "shoulder:rhomboid-major",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13379",
+          "representationId": "BP9246",
+          "name": "rhomboid major",
+          "elementIds": [
+            "FJ1536",
+            "FJ1536M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "elbow-forearm:triceps-brachii",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA37692",
+          "representationId": "BP8345",
+          "name": "long head of triceps brachii",
+          "elementIds": [
+            "FJ1479",
+            "FJ1479M"
+          ]
+        },
+        {
+          "tree": "isa",
+          "fmaId": "FMA37693",
+          "representationId": "BP8258",
+          "name": "medial head of triceps brachii",
+          "elementIds": [
+            "FJ1480",
+            "FJ1480M"
+          ]
+        },
+        {
+          "tree": "isa",
+          "fmaId": "FMA37694",
+          "representationId": "BP8526",
+          "name": "lateral head of triceps brachii",
+          "elementIds": [
+            "FJ1477",
+            "FJ1477M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "elbow-forearm:brachioradialis",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38485",
+          "representationId": "BP8245",
+          "name": "brachioradialis",
+          "elementIds": [
+            "FJ1487",
+            "FJ1487M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "elbow-forearm:extensor-carpi-radialis-longus",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38494",
+          "representationId": "BP9281",
+          "name": "extensor carpi radialis longus",
+          "elementIds": [
+            "FJ1490",
+            "FJ1490M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "elbow-forearm:extensor-carpi-radialis-brevis",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38497",
+          "representationId": "BP9288",
+          "name": "extensor carpi radialis brevis",
+          "elementIds": [
+            "FJ1489",
+            "FJ1489M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "elbow-forearm:extensor-digitorum",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38500",
+          "representationId": "BP8561",
+          "name": "extensor digitorum",
+          "elementIds": [
+            "FJ1492",
+            "FJ1492M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "elbow-forearm:flexor-carpi-radialis",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38459",
+          "representationId": "BP8941",
+          "name": "flexor carpi radialis",
+          "elementIds": [
+            "FJ1496",
+            "FJ1496M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "elbow-forearm:pronator-quadratus",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38453",
+          "representationId": "BP7958",
+          "name": "pronator quadratus",
+          "elementIds": [
+            "FJ1503",
+            "FJ1503M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "wrist-hand:extensor-carpi-ulnaris",
+      "regionId": "wrist-hand",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38506",
+          "representationId": "BP7971",
+          "name": "extensor carpi ulnaris",
+          "elementIds": [
+            "FJ1472",
+            "FJ1472M",
+            "FJ1517",
+            "FJ1517M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "wrist-hand:palmaris-longus",
+      "regionId": "wrist-hand",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38462",
+          "representationId": "BP7782",
+          "name": "palmaris longus",
+          "elementIds": [
+            "FJ1502",
+            "FJ1502M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "wrist-hand:supinator",
+      "regionId": "wrist-hand",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38512",
+          "representationId": "BP8500",
+          "name": "supinator",
+          "elementIds": [
+            "FJ1505",
+            "FJ1505M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "hip-pelvis:gluteus-maximus",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22314",
+          "representationId": "BP8402",
+          "name": "gluteus maximus",
+          "elementIds": [
+            "FJ1418",
+            "FJ1418M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "hip-pelvis:gluteus-minimus",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22317",
+          "representationId": "BP8624",
+          "name": "gluteus minimus",
+          "elementIds": [
+            "FJ1420",
+            "FJ1420M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "hip-pelvis:psoas-major",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA18060",
+          "representationId": "BP8374",
+          "name": "psoas major",
+          "elementIds": [
+            "FJ1431",
+            "FJ1431M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "hip-pelvis:iliacus",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22310",
+          "representationId": "BP8313",
+          "name": "iliacus",
+          "elementIds": [
+            "FJ1422",
+            "FJ1422M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "hip-pelvis:piriformis",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA19082",
+          "representationId": "BP8132",
+          "name": "piriformis",
+          "elementIds": [
+            "FJ1428",
+            "FJ1428M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "hip-pelvis:obturator-internus",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22298",
+          "representationId": "BP7987",
+          "name": "obturator internus",
+          "elementIds": [
+            "FJ1426",
+            "FJ1426M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "knee:biceps-femoris",
+      "regionId": "knee",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA45881",
+          "representationId": "BP8333",
+          "name": "head of biceps femoris",
+          "elementIds": [
+            "FJ1395",
+            "FJ1395M",
+            "FJ1444",
+            "FJ1444M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "knee:semitendinosus",
+      "regionId": "knee",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22357",
+          "representationId": "BP9067",
+          "name": "semitendinosus",
+          "elementIds": [
+            "FJ1436",
+            "FJ1436M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "knee:semimembranosus",
+      "regionId": "knee",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22438",
+          "representationId": "BP7830",
+          "name": "semimembranosus",
+          "elementIds": [
+            "FJ1435",
+            "FJ1435M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "knee:adductor-longus",
+      "regionId": "knee",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22441",
+          "representationId": "BP8605",
+          "name": "adductor longus",
+          "elementIds": [
+            "FJ1402",
+            "FJ1402M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "knee:adductor-brevis",
+      "regionId": "knee",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22442",
+          "representationId": "BP9100",
+          "name": "adductor brevis",
+          "elementIds": [
+            "FJ1401",
+            "FJ1401M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "knee:adductor-magnus",
+      "regionId": "knee",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22443",
+          "representationId": "BP8973",
+          "name": "adductor magnus",
+          "elementIds": [
+            "FJ1403",
+            "FJ1403M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "knee:sartorius",
+      "regionId": "knee",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22353",
+          "representationId": "BP8877",
+          "name": "sartorius",
+          "elementIds": [
+            "FJ1434",
+            "FJ1434M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "knee:gracilis",
+      "regionId": "knee",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA43882",
+          "representationId": "BP8927",
+          "name": "gracilis",
+          "elementIds": [
+            "FJ1421",
+            "FJ1421M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "knee:popliteus",
+      "regionId": "knee",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22590",
+          "representationId": "BP9242",
+          "name": "popliteus",
+          "elementIds": [
+            "FJ1430",
+            "FJ1430M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "ankle-foot:gastrocnemius",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA45950",
+          "representationId": "BP7941",
+          "name": "head of gastrocnemius",
+          "elementIds": [
+            "FJ1394",
+            "FJ1394M",
+            "FJ1397",
+            "FJ1397M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "ankle-foot:soleus",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22542",
+          "representationId": "BP8820",
+          "name": "soleus",
+          "elementIds": [
+            "FJ1437",
+            "FJ1437M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "ankle-foot:plantaris",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22543",
+          "representationId": "BP8853",
+          "name": "plantaris",
+          "elementIds": [
+            "FJ1429",
+            "FJ1429M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "ankle-foot:tibialis-anterior",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22532",
+          "representationId": "BP8721",
+          "name": "tibialis anterior",
+          "elementIds": [
+            "FJ1439",
+            "FJ1439M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "ankle-foot:fibularis-longus",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22539",
+          "representationId": "BP8847",
+          "name": "fibularis longus",
+          "elementIds": [
+            "FJ1410",
+            "FJ1410M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "ankle-foot:fibularis-brevis",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22540",
+          "representationId": "BP8978",
+          "name": "fibularis brevis",
+          "elementIds": [
+            "FJ1409",
+            "FJ1409M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "ankle-foot:flexor-digitorum-longus",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA51071",
+          "representationId": "BP8889",
+          "name": "flexor digitorum longus",
+          "elementIds": [
+            "FJ1414",
+            "FJ1414M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "ankle-foot:flexor-digitorum-brevis",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA37450",
+          "representationId": "BP9216",
+          "name": "flexor digitorum brevis",
+          "elementIds": [
+            "FJ1413",
+            "FJ1413M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
+    },
+    {
+      "nodeId": "ankle-foot:extensor-digitorum-longus",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "mode": "compound",
+      "hasDirectMesh": true,
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22534",
+          "representationId": "BP8163",
+          "name": "extensor digitorum longus",
+          "elementIds": [
+            "FJ1406",
+            "FJ1406M"
+          ]
+        }
+      ],
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes."
     }
   ],
   "assets": {
@@ -5532,13 +6418,13 @@
     "supplements": {
       "shoulder": [
         {
-          "file": "/static/bodyparts3d/supplement-shoulder-deltoid.glb",
-          "bytes": 258004,
-          "sha256": "c97b46f98922e432ca04697d2b5b01916b0a0b79d43419c3f82736667cd187ce",
+          "file": "/static/bodyparts3d/supplement-shoulder-muscle.glb",
+          "bytes": 2754964,
+          "sha256": "396047d88ca927208e4b700abfc487f37055f8b0609d64199b2b3a9b33f33f5b",
           "geometry": {
-            "vertices": 8509,
-            "triangles": 7804,
-            "gpuBytes": 251040
+            "vertices": 84209,
+            "triangles": 117668,
+            "gpuBytes": 2727024
           },
           "entities": [
             {
@@ -5570,19 +6456,217 @@
                 "FJ1513",
                 "FJ1513M"
               ]
+            },
+            {
+              "nodeId": "shoulder:supraspinatus",
+              "regionId": "shoulder",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA9629",
+                  "representationId": "BP8377",
+                  "name": "supraspinatus",
+                  "elementIds": [
+                    "FJ1506",
+                    "FJ1506M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1506",
+                "FJ1506M"
+              ]
+            },
+            {
+              "nodeId": "shoulder:infraspinatus",
+              "regionId": "shoulder",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA32546",
+                  "representationId": "BP8966",
+                  "name": "infraspinatus",
+                  "elementIds": [
+                    "FJ1500",
+                    "FJ1500M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1500",
+                "FJ1500M"
+              ]
+            },
+            {
+              "nodeId": "shoulder:subscapularis",
+              "regionId": "shoulder",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA13413",
+                  "representationId": "BP8215",
+                  "name": "subscapularis",
+                  "elementIds": [
+                    "FJ1504",
+                    "FJ1504M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1504",
+                "FJ1504M"
+              ]
+            },
+            {
+              "nodeId": "shoulder:teres-minor",
+              "regionId": "shoulder",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA32550",
+                  "representationId": "BP9198",
+                  "name": "teres minor",
+                  "elementIds": [
+                    "FJ1508",
+                    "FJ1508M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1508",
+                "FJ1508M"
+              ]
+            },
+            {
+              "nodeId": "shoulder:teres-major",
+              "regionId": "shoulder",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA32549",
+                  "representationId": "BP8288",
+                  "name": "teres major",
+                  "elementIds": [
+                    "FJ1507",
+                    "FJ1507M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1507",
+                "FJ1507M"
+              ]
+            },
+            {
+              "nodeId": "shoulder:trapezius",
+              "regionId": "shoulder",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA32529",
+                  "representationId": "BP8254",
+                  "name": "zone of trapezius",
+                  "elementIds": [
+                    "FJ1554",
+                    "FJ1554M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1554",
+                "FJ1554M"
+              ]
+            },
+            {
+              "nodeId": "shoulder:serratus-anterior",
+              "regionId": "shoulder",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA13397",
+                  "representationId": "BP8761",
+                  "name": "serratus anterior",
+                  "elementIds": [
+                    "FJ1459",
+                    "FJ1459M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1459",
+                "FJ1459M"
+              ]
+            },
+            {
+              "nodeId": "shoulder:levator-scapulae",
+              "regionId": "shoulder",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA32519",
+                  "representationId": "BP8747",
+                  "name": "levator scapulae",
+                  "elementIds": [
+                    "FJ1532",
+                    "FJ1532M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1532",
+                "FJ1532M"
+              ]
+            },
+            {
+              "nodeId": "shoulder:rhomboid-major",
+              "regionId": "shoulder",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA13379",
+                  "representationId": "BP9246",
+                  "name": "rhomboid major",
+                  "elementIds": [
+                    "FJ1536",
+                    "FJ1536M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1536",
+                "FJ1536M"
+              ]
             }
           ]
         }
       ],
       "elbow-forearm": [
         {
-          "file": "/static/bodyparts3d/supplement-elbow-forearm-biceps-brachii.glb",
-          "bytes": 178064,
-          "sha256": "a57b1701d67ffe7e4d76a9ab8ed53a5f231c0d1e296020397addecd6024b9b90",
+          "file": "/static/bodyparts3d/supplement-elbow-forearm-muscle.glb",
+          "bytes": 1245948,
+          "sha256": "dcd74ca5003944450e80f97ffc3bd273c1f5c1a4b03b5d6a919c496151e0ed47",
           "geometry": {
-            "vertices": 5574,
-            "triangles": 6564,
-            "gpuBytes": 173160
+            "vertices": 38306,
+            "triangles": 50068,
+            "gpuBytes": 1219752
           },
           "entities": [
             {
@@ -5618,19 +6702,197 @@
                 "FJ1478",
                 "FJ1478M"
               ]
+            },
+            {
+              "nodeId": "elbow-forearm:triceps-brachii",
+              "regionId": "elbow-forearm",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA37692",
+                  "representationId": "BP8345",
+                  "name": "long head of triceps brachii",
+                  "elementIds": [
+                    "FJ1479",
+                    "FJ1479M"
+                  ]
+                },
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA37693",
+                  "representationId": "BP8258",
+                  "name": "medial head of triceps brachii",
+                  "elementIds": [
+                    "FJ1480",
+                    "FJ1480M"
+                  ]
+                },
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA37694",
+                  "representationId": "BP8526",
+                  "name": "lateral head of triceps brachii",
+                  "elementIds": [
+                    "FJ1477",
+                    "FJ1477M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1479",
+                "FJ1479M",
+                "FJ1480",
+                "FJ1480M",
+                "FJ1477",
+                "FJ1477M"
+              ]
+            },
+            {
+              "nodeId": "elbow-forearm:brachioradialis",
+              "regionId": "elbow-forearm",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA38485",
+                  "representationId": "BP8245",
+                  "name": "brachioradialis",
+                  "elementIds": [
+                    "FJ1487",
+                    "FJ1487M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1487",
+                "FJ1487M"
+              ]
+            },
+            {
+              "nodeId": "elbow-forearm:extensor-carpi-radialis-longus",
+              "regionId": "elbow-forearm",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA38494",
+                  "representationId": "BP9281",
+                  "name": "extensor carpi radialis longus",
+                  "elementIds": [
+                    "FJ1490",
+                    "FJ1490M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1490",
+                "FJ1490M"
+              ]
+            },
+            {
+              "nodeId": "elbow-forearm:extensor-carpi-radialis-brevis",
+              "regionId": "elbow-forearm",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA38497",
+                  "representationId": "BP9288",
+                  "name": "extensor carpi radialis brevis",
+                  "elementIds": [
+                    "FJ1489",
+                    "FJ1489M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1489",
+                "FJ1489M"
+              ]
+            },
+            {
+              "nodeId": "elbow-forearm:extensor-digitorum",
+              "regionId": "elbow-forearm",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA38500",
+                  "representationId": "BP8561",
+                  "name": "extensor digitorum",
+                  "elementIds": [
+                    "FJ1492",
+                    "FJ1492M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1492",
+                "FJ1492M"
+              ]
+            },
+            {
+              "nodeId": "elbow-forearm:flexor-carpi-radialis",
+              "regionId": "elbow-forearm",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA38459",
+                  "representationId": "BP8941",
+                  "name": "flexor carpi radialis",
+                  "elementIds": [
+                    "FJ1496",
+                    "FJ1496M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1496",
+                "FJ1496M"
+              ]
+            },
+            {
+              "nodeId": "elbow-forearm:pronator-quadratus",
+              "regionId": "elbow-forearm",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA38453",
+                  "representationId": "BP7958",
+                  "name": "pronator quadratus",
+                  "elementIds": [
+                    "FJ1503",
+                    "FJ1503M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1503",
+                "FJ1503M"
+              ]
             }
           ]
         }
       ],
       "wrist-hand": [
         {
-          "file": "/static/bodyparts3d/supplement-wrist-hand-finger-flexors.glb",
-          "bytes": 688588,
-          "sha256": "a4a0d7608cff843829c928ffea6dbcff7e30b782aff585b207e39a9612970c30",
+          "file": "/static/bodyparts3d/supplement-wrist-hand-muscle.glb",
+          "bytes": 1360576,
+          "sha256": "f69be6674e55b80e1a22006dd95abfadd026570a73a77733aae7b5c3b3ba0a24",
           "geometry": {
-            "vertices": 21196,
-            "triangles": 28804,
-            "gpuBytes": 681528
+            "vertices": 43071,
+            "triangles": 51748,
+            "gpuBytes": 1344192
           },
           "entities": [
             {
@@ -5670,19 +6932,235 @@
                 "FJ1497",
                 "FJ1497M"
               ]
+            },
+            {
+              "nodeId": "wrist-hand:extensor-carpi-ulnaris",
+              "regionId": "wrist-hand",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA38506",
+                  "representationId": "BP7971",
+                  "name": "extensor carpi ulnaris",
+                  "elementIds": [
+                    "FJ1472",
+                    "FJ1472M",
+                    "FJ1517",
+                    "FJ1517M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1472",
+                "FJ1472M",
+                "FJ1517",
+                "FJ1517M"
+              ]
+            },
+            {
+              "nodeId": "wrist-hand:palmaris-longus",
+              "regionId": "wrist-hand",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA38462",
+                  "representationId": "BP7782",
+                  "name": "palmaris longus",
+                  "elementIds": [
+                    "FJ1502",
+                    "FJ1502M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1502",
+                "FJ1502M"
+              ]
+            },
+            {
+              "nodeId": "wrist-hand:supinator",
+              "regionId": "wrist-hand",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA38512",
+                  "representationId": "BP8500",
+                  "name": "supinator",
+                  "elementIds": [
+                    "FJ1505",
+                    "FJ1505M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1505",
+                "FJ1505M"
+              ]
+            }
+          ]
+        }
+      ],
+      "hip-pelvis": [
+        {
+          "file": "/static/bodyparts3d/supplement-hip-pelvis-muscle.glb",
+          "bytes": 895556,
+          "sha256": "5b0a2196af10f42f7e2bbeb3009909a428ee5744be5c1e407fe9e2bdd5cf858a",
+          "geometry": {
+            "vertices": 27764,
+            "triangles": 35808,
+            "gpuBytes": 881184
+          },
+          "entities": [
+            {
+              "nodeId": "hip-pelvis:gluteus-maximus",
+              "regionId": "hip-pelvis",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22314",
+                  "representationId": "BP8402",
+                  "name": "gluteus maximus",
+                  "elementIds": [
+                    "FJ1418",
+                    "FJ1418M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1418",
+                "FJ1418M"
+              ]
+            },
+            {
+              "nodeId": "hip-pelvis:gluteus-minimus",
+              "regionId": "hip-pelvis",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22317",
+                  "representationId": "BP8624",
+                  "name": "gluteus minimus",
+                  "elementIds": [
+                    "FJ1420",
+                    "FJ1420M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1420",
+                "FJ1420M"
+              ]
+            },
+            {
+              "nodeId": "hip-pelvis:psoas-major",
+              "regionId": "hip-pelvis",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA18060",
+                  "representationId": "BP8374",
+                  "name": "psoas major",
+                  "elementIds": [
+                    "FJ1431",
+                    "FJ1431M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1431",
+                "FJ1431M"
+              ]
+            },
+            {
+              "nodeId": "hip-pelvis:iliacus",
+              "regionId": "hip-pelvis",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22310",
+                  "representationId": "BP8313",
+                  "name": "iliacus",
+                  "elementIds": [
+                    "FJ1422",
+                    "FJ1422M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1422",
+                "FJ1422M"
+              ]
+            },
+            {
+              "nodeId": "hip-pelvis:piriformis",
+              "regionId": "hip-pelvis",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA19082",
+                  "representationId": "BP8132",
+                  "name": "piriformis",
+                  "elementIds": [
+                    "FJ1428",
+                    "FJ1428M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1428",
+                "FJ1428M"
+              ]
+            },
+            {
+              "nodeId": "hip-pelvis:obturator-internus",
+              "regionId": "hip-pelvis",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22298",
+                  "representationId": "BP7987",
+                  "name": "obturator internus",
+                  "elementIds": [
+                    "FJ1426",
+                    "FJ1426M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1426",
+                "FJ1426M"
+              ]
             }
           ]
         }
       ],
       "knee": [
         {
-          "file": "/static/bodyparts3d/supplement-knee-quadriceps.glb",
-          "bytes": 878672,
-          "sha256": "510ea8ff4336308737b28012cb1c670064d9dc063241f8d53d29ec3bcc832f63",
+          "file": "/static/bodyparts3d/supplement-knee-muscle.glb",
+          "bytes": 2287368,
+          "sha256": "760407c708ae0a389e61a364b9d39b5ca4300faa4bed91f363a9ad58984eb829",
           "geometry": {
-            "vertices": 25638,
-            "triangles": 42376,
-            "gpuBytes": 869568
+            "vertices": 67520,
+            "triangles": 105752,
+            "gpuBytes": 2254992
           },
           "entities": [
             {
@@ -5717,6 +7195,424 @@
                 "FJ1442M",
                 "FJ1443",
                 "FJ1443M"
+              ]
+            },
+            {
+              "nodeId": "knee:biceps-femoris",
+              "regionId": "knee",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA45881",
+                  "representationId": "BP8333",
+                  "name": "head of biceps femoris",
+                  "elementIds": [
+                    "FJ1395",
+                    "FJ1395M",
+                    "FJ1444",
+                    "FJ1444M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1395",
+                "FJ1395M",
+                "FJ1444",
+                "FJ1444M"
+              ]
+            },
+            {
+              "nodeId": "knee:semitendinosus",
+              "regionId": "knee",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22357",
+                  "representationId": "BP9067",
+                  "name": "semitendinosus",
+                  "elementIds": [
+                    "FJ1436",
+                    "FJ1436M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1436",
+                "FJ1436M"
+              ]
+            },
+            {
+              "nodeId": "knee:semimembranosus",
+              "regionId": "knee",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22438",
+                  "representationId": "BP7830",
+                  "name": "semimembranosus",
+                  "elementIds": [
+                    "FJ1435",
+                    "FJ1435M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1435",
+                "FJ1435M"
+              ]
+            },
+            {
+              "nodeId": "knee:adductor-longus",
+              "regionId": "knee",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22441",
+                  "representationId": "BP8605",
+                  "name": "adductor longus",
+                  "elementIds": [
+                    "FJ1402",
+                    "FJ1402M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1402",
+                "FJ1402M"
+              ]
+            },
+            {
+              "nodeId": "knee:adductor-brevis",
+              "regionId": "knee",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22442",
+                  "representationId": "BP9100",
+                  "name": "adductor brevis",
+                  "elementIds": [
+                    "FJ1401",
+                    "FJ1401M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1401",
+                "FJ1401M"
+              ]
+            },
+            {
+              "nodeId": "knee:adductor-magnus",
+              "regionId": "knee",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22443",
+                  "representationId": "BP8973",
+                  "name": "adductor magnus",
+                  "elementIds": [
+                    "FJ1403",
+                    "FJ1403M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1403",
+                "FJ1403M"
+              ]
+            },
+            {
+              "nodeId": "knee:sartorius",
+              "regionId": "knee",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22353",
+                  "representationId": "BP8877",
+                  "name": "sartorius",
+                  "elementIds": [
+                    "FJ1434",
+                    "FJ1434M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1434",
+                "FJ1434M"
+              ]
+            },
+            {
+              "nodeId": "knee:gracilis",
+              "regionId": "knee",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA43882",
+                  "representationId": "BP8927",
+                  "name": "gracilis",
+                  "elementIds": [
+                    "FJ1421",
+                    "FJ1421M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1421",
+                "FJ1421M"
+              ]
+            },
+            {
+              "nodeId": "knee:popliteus",
+              "regionId": "knee",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22590",
+                  "representationId": "BP9242",
+                  "name": "popliteus",
+                  "elementIds": [
+                    "FJ1430",
+                    "FJ1430M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1430",
+                "FJ1430M"
+              ]
+            }
+          ]
+        }
+      ],
+      "ankle-foot": [
+        {
+          "file": "/static/bodyparts3d/supplement-ankle-foot-muscle.glb",
+          "bytes": 1589824,
+          "sha256": "9285cd6d00193465a03aa4ce76ae8f245ffbbf1ad1fa3e772d780610d0bc9917",
+          "geometry": {
+            "vertices": 48766,
+            "triangles": 65892,
+            "gpuBytes": 1565736
+          },
+          "entities": [
+            {
+              "nodeId": "ankle-foot:gastrocnemius",
+              "regionId": "ankle-foot",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA45950",
+                  "representationId": "BP7941",
+                  "name": "head of gastrocnemius",
+                  "elementIds": [
+                    "FJ1394",
+                    "FJ1394M",
+                    "FJ1397",
+                    "FJ1397M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1394",
+                "FJ1394M",
+                "FJ1397",
+                "FJ1397M"
+              ]
+            },
+            {
+              "nodeId": "ankle-foot:soleus",
+              "regionId": "ankle-foot",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22542",
+                  "representationId": "BP8820",
+                  "name": "soleus",
+                  "elementIds": [
+                    "FJ1437",
+                    "FJ1437M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1437",
+                "FJ1437M"
+              ]
+            },
+            {
+              "nodeId": "ankle-foot:plantaris",
+              "regionId": "ankle-foot",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22543",
+                  "representationId": "BP8853",
+                  "name": "plantaris",
+                  "elementIds": [
+                    "FJ1429",
+                    "FJ1429M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1429",
+                "FJ1429M"
+              ]
+            },
+            {
+              "nodeId": "ankle-foot:tibialis-anterior",
+              "regionId": "ankle-foot",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22532",
+                  "representationId": "BP8721",
+                  "name": "tibialis anterior",
+                  "elementIds": [
+                    "FJ1439",
+                    "FJ1439M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1439",
+                "FJ1439M"
+              ]
+            },
+            {
+              "nodeId": "ankle-foot:fibularis-longus",
+              "regionId": "ankle-foot",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22539",
+                  "representationId": "BP8847",
+                  "name": "fibularis longus",
+                  "elementIds": [
+                    "FJ1410",
+                    "FJ1410M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1410",
+                "FJ1410M"
+              ]
+            },
+            {
+              "nodeId": "ankle-foot:fibularis-brevis",
+              "regionId": "ankle-foot",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22540",
+                  "representationId": "BP8978",
+                  "name": "fibularis brevis",
+                  "elementIds": [
+                    "FJ1409",
+                    "FJ1409M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1409",
+                "FJ1409M"
+              ]
+            },
+            {
+              "nodeId": "ankle-foot:flexor-digitorum-longus",
+              "regionId": "ankle-foot",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA51071",
+                  "representationId": "BP8889",
+                  "name": "flexor digitorum longus",
+                  "elementIds": [
+                    "FJ1414",
+                    "FJ1414M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1414",
+                "FJ1414M"
+              ]
+            },
+            {
+              "nodeId": "ankle-foot:flexor-digitorum-brevis",
+              "regionId": "ankle-foot",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA37450",
+                  "representationId": "BP9216",
+                  "name": "flexor digitorum brevis",
+                  "elementIds": [
+                    "FJ1413",
+                    "FJ1413M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1413",
+                "FJ1413M"
+              ]
+            },
+            {
+              "nodeId": "ankle-foot:extensor-digitorum-longus",
+              "regionId": "ankle-foot",
+              "type": "muscle",
+              "mode": "compound",
+              "meshSources": [
+                {
+                  "tree": "isa",
+                  "fmaId": "FMA22534",
+                  "representationId": "BP8163",
+                  "name": "extensor digitorum longus",
+                  "elementIds": [
+                    "FJ1406",
+                    "FJ1406M"
+                  ]
+                }
+              ],
+              "elementIds": [
+                "FJ1406",
+                "FJ1406M"
               ]
             }
           ]

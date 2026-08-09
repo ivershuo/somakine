@@ -2009,6 +2009,393 @@
         "name": "assertion:head-neck:zygomatic-bone:name",
         "summary": "assertion:head-neck:zygomatic-bone:summary"
       }
+    },
+    "shoulder:supraspinatus": {
+      "name": "冈上肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:supraspinatus:name",
+        "summary": "assertion:shoulder:supraspinatus:summary"
+      }
+    },
+    "shoulder:infraspinatus": {
+      "name": "冈下肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:infraspinatus:name",
+        "summary": "assertion:shoulder:infraspinatus:summary"
+      }
+    },
+    "shoulder:subscapularis": {
+      "name": "肩胛下肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:subscapularis:name",
+        "summary": "assertion:shoulder:subscapularis:summary"
+      }
+    },
+    "shoulder:teres-minor": {
+      "name": "小圆肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:teres-minor:name",
+        "summary": "assertion:shoulder:teres-minor:summary"
+      }
+    },
+    "shoulder:teres-major": {
+      "name": "大圆肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:teres-major:name",
+        "summary": "assertion:shoulder:teres-major:summary"
+      }
+    },
+    "shoulder:trapezius": {
+      "name": "斜方肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:trapezius:name",
+        "summary": "assertion:shoulder:trapezius:summary"
+      }
+    },
+    "shoulder:serratus-anterior": {
+      "name": "前锯肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:serratus-anterior:name",
+        "summary": "assertion:shoulder:serratus-anterior:summary"
+      }
+    },
+    "shoulder:levator-scapulae": {
+      "name": "肩胛提肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:levator-scapulae:name",
+        "summary": "assertion:shoulder:levator-scapulae:summary"
+      }
+    },
+    "shoulder:rhomboid-major": {
+      "name": "菱形肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:shoulder:rhomboid-major:name",
+        "summary": "assertion:shoulder:rhomboid-major:summary"
+      }
+    },
+    "elbow-forearm:triceps-brachii": {
+      "name": "肱三头肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:triceps-brachii:name",
+        "summary": "assertion:elbow-forearm:triceps-brachii:summary"
+      }
+    },
+    "elbow-forearm:brachioradialis": {
+      "name": "肱桡肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:brachioradialis:name",
+        "summary": "assertion:elbow-forearm:brachioradialis:summary"
+      }
+    },
+    "elbow-forearm:extensor-carpi-radialis-longus": {
+      "name": "桡侧腕长伸肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:extensor-carpi-radialis-longus:name",
+        "summary": "assertion:elbow-forearm:extensor-carpi-radialis-longus:summary"
+      }
+    },
+    "elbow-forearm:extensor-carpi-radialis-brevis": {
+      "name": "桡侧腕短伸肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:extensor-carpi-radialis-brevis:name",
+        "summary": "assertion:elbow-forearm:extensor-carpi-radialis-brevis:summary"
+      }
+    },
+    "elbow-forearm:extensor-digitorum": {
+      "name": "指总伸肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:extensor-digitorum:name",
+        "summary": "assertion:elbow-forearm:extensor-digitorum:summary"
+      }
+    },
+    "elbow-forearm:flexor-carpi-radialis": {
+      "name": "桡侧腕屈肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:flexor-carpi-radialis:name",
+        "summary": "assertion:elbow-forearm:flexor-carpi-radialis:summary"
+      }
+    },
+    "elbow-forearm:pronator-quadratus": {
+      "name": "旋前方肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:elbow-forearm:pronator-quadratus:name",
+        "summary": "assertion:elbow-forearm:pronator-quadratus:summary"
+      }
+    },
+    "wrist-hand:extensor-carpi-ulnaris": {
+      "name": "尺侧腕伸肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:extensor-carpi-ulnaris:name",
+        "summary": "assertion:wrist-hand:extensor-carpi-ulnaris:summary"
+      }
+    },
+    "wrist-hand:palmaris-longus": {
+      "name": "掌长肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:palmaris-longus:name",
+        "summary": "assertion:wrist-hand:palmaris-longus:summary"
+      }
+    },
+    "wrist-hand:supinator": {
+      "name": "旋后肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:wrist-hand:supinator:name",
+        "summary": "assertion:wrist-hand:supinator:summary"
+      }
+    },
+    "hip-pelvis:gluteus-maximus": {
+      "name": "臀大肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:gluteus-maximus:name",
+        "summary": "assertion:hip-pelvis:gluteus-maximus:summary"
+      }
+    },
+    "hip-pelvis:gluteus-minimus": {
+      "name": "臀小肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:gluteus-minimus:name",
+        "summary": "assertion:hip-pelvis:gluteus-minimus:summary"
+      }
+    },
+    "hip-pelvis:psoas-major": {
+      "name": "腰大肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:psoas-major:name",
+        "summary": "assertion:hip-pelvis:psoas-major:summary"
+      }
+    },
+    "hip-pelvis:iliacus": {
+      "name": "髂肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:iliacus:name",
+        "summary": "assertion:hip-pelvis:iliacus:summary"
+      }
+    },
+    "hip-pelvis:piriformis": {
+      "name": "梨状肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:piriformis:name",
+        "summary": "assertion:hip-pelvis:piriformis:summary"
+      }
+    },
+    "hip-pelvis:obturator-internus": {
+      "name": "闭孔内肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:hip-pelvis:obturator-internus:name",
+        "summary": "assertion:hip-pelvis:obturator-internus:summary"
+      }
+    },
+    "knee:biceps-femoris": {
+      "name": "股二头肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:biceps-femoris:name",
+        "summary": "assertion:knee:biceps-femoris:summary"
+      }
+    },
+    "knee:semitendinosus": {
+      "name": "半腱肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:semitendinosus:name",
+        "summary": "assertion:knee:semitendinosus:summary"
+      }
+    },
+    "knee:semimembranosus": {
+      "name": "半膜肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:semimembranosus:name",
+        "summary": "assertion:knee:semimembranosus:summary"
+      }
+    },
+    "knee:adductor-longus": {
+      "name": "长收肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:adductor-longus:name",
+        "summary": "assertion:knee:adductor-longus:summary"
+      }
+    },
+    "knee:adductor-brevis": {
+      "name": "短收肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:adductor-brevis:name",
+        "summary": "assertion:knee:adductor-brevis:summary"
+      }
+    },
+    "knee:adductor-magnus": {
+      "name": "大收肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:adductor-magnus:name",
+        "summary": "assertion:knee:adductor-magnus:summary"
+      }
+    },
+    "knee:sartorius": {
+      "name": "缝匠肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:sartorius:name",
+        "summary": "assertion:knee:sartorius:summary"
+      }
+    },
+    "knee:gracilis": {
+      "name": "股薄肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:gracilis:name",
+        "summary": "assertion:knee:gracilis:summary"
+      }
+    },
+    "knee:popliteus": {
+      "name": "腘肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:knee:popliteus:name",
+        "summary": "assertion:knee:popliteus:summary"
+      }
+    },
+    "ankle-foot:gastrocnemius": {
+      "name": "腓肠肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:gastrocnemius:name",
+        "summary": "assertion:ankle-foot:gastrocnemius:summary"
+      }
+    },
+    "ankle-foot:soleus": {
+      "name": "比目鱼肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:soleus:name",
+        "summary": "assertion:ankle-foot:soleus:summary"
+      }
+    },
+    "ankle-foot:plantaris": {
+      "name": "跖肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:plantaris:name",
+        "summary": "assertion:ankle-foot:plantaris:summary"
+      }
+    },
+    "ankle-foot:tibialis-anterior": {
+      "name": "胫骨前肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:tibialis-anterior:name",
+        "summary": "assertion:ankle-foot:tibialis-anterior:summary"
+      }
+    },
+    "ankle-foot:fibularis-longus": {
+      "name": "腓骨长肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:fibularis-longus:name",
+        "summary": "assertion:ankle-foot:fibularis-longus:summary"
+      }
+    },
+    "ankle-foot:fibularis-brevis": {
+      "name": "腓骨短肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:fibularis-brevis:name",
+        "summary": "assertion:ankle-foot:fibularis-brevis:summary"
+      }
+    },
+    "ankle-foot:flexor-digitorum-longus": {
+      "name": "趾长屈肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:flexor-digitorum-longus:name",
+        "summary": "assertion:ankle-foot:flexor-digitorum-longus:summary"
+      }
+    },
+    "ankle-foot:flexor-digitorum-brevis": {
+      "name": "趾短屈肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:flexor-digitorum-brevis:name",
+        "summary": "assertion:ankle-foot:flexor-digitorum-brevis:summary"
+      }
+    },
+    "ankle-foot:extensor-digitorum-longus": {
+      "name": "趾长伸肌",
+      "summary": "",
+      "aliases": [],
+      "assertionIds": {
+        "name": "assertion:ankle-foot:extensor-digitorum-longus:name",
+        "summary": "assertion:ankle-foot:extensor-digitorum-longus:summary"
+      }
     }
   }
 }

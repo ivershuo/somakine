@@ -249,7 +249,10 @@
       "regionId": "shoulder",
       "type": "muscle",
       "role": "",
-      "externalIds": {}
+      "externalIds": {},
+      "groups": [
+        "primary"
+      ]
     },
     {
       "id": "shoulder:rotator-cuff-tendons",
@@ -343,7 +346,10 @@
       "regionId": "elbow-forearm",
       "type": "muscle",
       "role": "",
-      "externalIds": {}
+      "externalIds": {},
+      "groups": [
+        "primary"
+      ]
     },
     {
       "id": "elbow-forearm:distal-biceps-tendon",
@@ -722,7 +728,10 @@
       "regionId": "knee",
       "type": "muscle",
       "role": "",
-      "externalIds": {}
+      "externalIds": {},
+      "groups": [
+        "primary"
+      ]
     },
     {
       "id": "knee:patellar-tendon",
@@ -2012,6 +2021,408 @@
         "fma": "FMA52747",
         "bodyParts3D": "BP8496"
       }
+    },
+    {
+      "id": "shoulder:supraspinatus",
+      "slug": "shoulder-supraspinatus",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "rotator-cuff"
+      ]
+    },
+    {
+      "id": "shoulder:infraspinatus",
+      "slug": "shoulder-infraspinatus",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "rotator-cuff"
+      ]
+    },
+    {
+      "id": "shoulder:subscapularis",
+      "slug": "shoulder-subscapularis",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "rotator-cuff"
+      ]
+    },
+    {
+      "id": "shoulder:teres-minor",
+      "slug": "shoulder-teres-minor",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "rotator-cuff"
+      ]
+    },
+    {
+      "id": "shoulder:teres-major",
+      "slug": "shoulder-teres-major",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:trapezius",
+      "slug": "shoulder-trapezius",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "primary"
+      ]
+    },
+    {
+      "id": "shoulder:serratus-anterior",
+      "slug": "shoulder-serratus-anterior",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:levator-scapulae",
+      "slug": "shoulder-levator-scapulae",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "shoulder:rhomboid-major",
+      "slug": "shoulder-rhomboid-major",
+      "regionId": "shoulder",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:triceps-brachii",
+      "slug": "elbow-forearm-triceps-brachii",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "primary"
+      ]
+    },
+    {
+      "id": "elbow-forearm:brachioradialis",
+      "slug": "elbow-forearm-brachioradialis",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:extensor-carpi-radialis-longus",
+      "slug": "elbow-forearm-extensor-carpi-radialis-longus",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:extensor-carpi-radialis-brevis",
+      "slug": "elbow-forearm-extensor-carpi-radialis-brevis",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:extensor-digitorum",
+      "slug": "elbow-forearm-extensor-digitorum",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:flexor-carpi-radialis",
+      "slug": "elbow-forearm-flexor-carpi-radialis",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "elbow-forearm:pronator-quadratus",
+      "slug": "elbow-forearm-pronator-quadratus",
+      "regionId": "elbow-forearm",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:extensor-carpi-ulnaris",
+      "slug": "wrist-hand-extensor-carpi-ulnaris",
+      "regionId": "wrist-hand",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:palmaris-longus",
+      "slug": "wrist-hand-palmaris-longus",
+      "regionId": "wrist-hand",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "wrist-hand:supinator",
+      "slug": "wrist-hand-supinator",
+      "regionId": "wrist-hand",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:gluteus-maximus",
+      "slug": "hip-pelvis-gluteus-maximus",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "primary"
+      ]
+    },
+    {
+      "id": "hip-pelvis:gluteus-minimus",
+      "slug": "hip-pelvis-gluteus-minimus",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:psoas-major",
+      "slug": "hip-pelvis-psoas-major",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:iliacus",
+      "slug": "hip-pelvis-iliacus",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:piriformis",
+      "slug": "hip-pelvis-piriformis",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "hip-pelvis:obturator-internus",
+      "slug": "hip-pelvis-obturator-internus",
+      "regionId": "hip-pelvis",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "knee:biceps-femoris",
+      "slug": "knee-biceps-femoris",
+      "regionId": "knee",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "primary",
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "knee:semitendinosus",
+      "slug": "knee-semitendinosus",
+      "regionId": "knee",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "knee:semimembranosus",
+      "slug": "knee-semimembranosus",
+      "regionId": "knee",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "knee:adductor-longus",
+      "slug": "knee-adductor-longus",
+      "regionId": "knee",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "adductors"
+      ]
+    },
+    {
+      "id": "knee:adductor-brevis",
+      "slug": "knee-adductor-brevis",
+      "regionId": "knee",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "adductors"
+      ]
+    },
+    {
+      "id": "knee:adductor-magnus",
+      "slug": "knee-adductor-magnus",
+      "regionId": "knee",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "adductors"
+      ]
+    },
+    {
+      "id": "knee:sartorius",
+      "slug": "knee-sartorius",
+      "regionId": "knee",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "primary"
+      ]
+    },
+    {
+      "id": "knee:gracilis",
+      "slug": "knee-gracilis",
+      "regionId": "knee",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "primary",
+        "adductors"
+      ]
+    },
+    {
+      "id": "knee:popliteus",
+      "slug": "knee-popliteus",
+      "regionId": "knee",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:gastrocnemius",
+      "slug": "ankle-foot-gastrocnemius",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "primary",
+        "triceps-surae"
+      ]
+    },
+    {
+      "id": "ankle-foot:soleus",
+      "slug": "ankle-foot-soleus",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "primary",
+        "triceps-surae"
+      ]
+    },
+    {
+      "id": "ankle-foot:plantaris",
+      "slug": "ankle-foot-plantaris",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {},
+      "groups": [
+        "triceps-surae"
+      ]
+    },
+    {
+      "id": "ankle-foot:tibialis-anterior",
+      "slug": "ankle-foot-tibialis-anterior",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:fibularis-longus",
+      "slug": "ankle-foot-fibularis-longus",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:fibularis-brevis",
+      "slug": "ankle-foot-fibularis-brevis",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:flexor-digitorum-longus",
+      "slug": "ankle-foot-flexor-digitorum-longus",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:flexor-digitorum-brevis",
+      "slug": "ankle-foot-flexor-digitorum-brevis",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
+    },
+    {
+      "id": "ankle-foot:extensor-digitorum-longus",
+      "slug": "ankle-foot-extensor-digitorum-longus",
+      "regionId": "ankle-foot",
+      "type": "muscle",
+      "role": "",
+      "externalIds": {}
     }
   ],
   "edges": [

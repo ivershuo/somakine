@@ -1632,6 +1632,532 @@
           "representationId": "BP8496"
         }
       ]
+    },
+    {
+      "nodeId": "shoulder:supraspinatus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA9629",
+          "representationId": "BP8377"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:infraspinatus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32546",
+          "representationId": "BP8966"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:subscapularis",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13413",
+          "representationId": "BP8215"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:teres-minor",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32550",
+          "representationId": "BP9198"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:teres-major",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32549",
+          "representationId": "BP8288"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:trapezius",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32529",
+          "representationId": "BP8254"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:serratus-anterior",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13397",
+          "representationId": "BP8761"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:levator-scapulae",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA32519",
+          "representationId": "BP8747"
+        }
+      ]
+    },
+    {
+      "nodeId": "shoulder:rhomboid-major",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA13379",
+          "representationId": "BP9246"
+        }
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:triceps-brachii",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA37692",
+          "representationId": "BP8345"
+        },
+        {
+          "tree": "isa",
+          "fmaId": "FMA37693",
+          "representationId": "BP8258"
+        },
+        {
+          "tree": "isa",
+          "fmaId": "FMA37694",
+          "representationId": "BP8526"
+        }
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:brachioradialis",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38485",
+          "representationId": "BP8245"
+        }
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:extensor-carpi-radialis-longus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38494",
+          "representationId": "BP9281"
+        }
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:extensor-carpi-radialis-brevis",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38497",
+          "representationId": "BP9288"
+        }
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:extensor-digitorum",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38500",
+          "representationId": "BP8561"
+        }
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:flexor-carpi-radialis",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38459",
+          "representationId": "BP8941"
+        }
+      ]
+    },
+    {
+      "nodeId": "elbow-forearm:pronator-quadratus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38453",
+          "representationId": "BP7958"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:extensor-carpi-ulnaris",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38506",
+          "representationId": "BP7971"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:palmaris-longus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38462",
+          "representationId": "BP7782"
+        }
+      ]
+    },
+    {
+      "nodeId": "wrist-hand:supinator",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA38512",
+          "representationId": "BP8500"
+        }
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:gluteus-maximus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22314",
+          "representationId": "BP8402"
+        }
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:gluteus-minimus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22317",
+          "representationId": "BP8624"
+        }
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:psoas-major",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA18060",
+          "representationId": "BP8374"
+        }
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:iliacus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22310",
+          "representationId": "BP8313"
+        }
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:piriformis",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA19082",
+          "representationId": "BP8132"
+        }
+      ]
+    },
+    {
+      "nodeId": "hip-pelvis:obturator-internus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22298",
+          "representationId": "BP7987"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:biceps-femoris",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA45881",
+          "representationId": "BP8333"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:semitendinosus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22357",
+          "representationId": "BP9067"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:semimembranosus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22438",
+          "representationId": "BP7830"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:adductor-longus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22441",
+          "representationId": "BP8605"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:adductor-brevis",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22442",
+          "representationId": "BP9100"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:adductor-magnus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22443",
+          "representationId": "BP8973"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:sartorius",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22353",
+          "representationId": "BP8877"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:gracilis",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA43882",
+          "representationId": "BP8927"
+        }
+      ]
+    },
+    {
+      "nodeId": "knee:popliteus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22590",
+          "representationId": "BP9242"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:gastrocnemius",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA45950",
+          "representationId": "BP7941"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:soleus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22542",
+          "representationId": "BP8820"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:plantaris",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22543",
+          "representationId": "BP8853"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:tibialis-anterior",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22532",
+          "representationId": "BP8721"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:fibularis-longus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22539",
+          "representationId": "BP8847"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:fibularis-brevis",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22540",
+          "representationId": "BP8978"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:flexor-digitorum-longus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA51071",
+          "representationId": "BP8889"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:flexor-digitorum-brevis",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA37450",
+          "representationId": "BP9216"
+        }
+      ]
+    },
+    {
+      "nodeId": "ankle-foot:extensor-digitorum-longus",
+      "mode": "compound",
+      "reviewReason": "Compound muscle derived from the verified BodyParts3D source OBJ meshes.",
+      "meshSources": [
+        {
+          "tree": "isa",
+          "fmaId": "FMA22534",
+          "representationId": "BP8163"
+        }
+      ]
     }
   ]
 }
