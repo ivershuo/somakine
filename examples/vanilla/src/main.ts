@@ -39,6 +39,9 @@ let layerFilter: StructureType | null = null;
 let selectedStructureId: StructureId | null = null;
 let interactionMode: InteractionMode = "rotate";
 let ghostMuscles = false;
+// Primary-muscles-only scope: muscles outside the curated "primary" group are
+// hidden unless the host opts them back in. Matches the initial render set.
+let muscleFilter: "all" | "primary" = "primary";
 const viewer = await createSomakine(viewerHost, {
   dataset: bodyParts3DMusculoskeletal,
   locale,
@@ -92,8 +95,10 @@ localeSelect.addEventListener("change", () => {
   viewer.setLocale(locale);
   regionFilter = "body";
   layerFilter = null;
+  muscleFilter = "primary";
   renderControls();
   viewer.reset();
+  applyFilters();
   clearSelection();
   setViewerAccessibility();
 });
@@ -112,9 +117,11 @@ structureSelect.addEventListener("change", () => {
 resetButton.addEventListener("click", () => {
   regionFilter = "body";
   layerFilter = null;
+  muscleFilter = "primary";
   clearSelection();
   renderControls();
   viewer.reset();
+  applyFilters();
 });
 
 demoSideButton.addEventListener("click", () => {
@@ -163,6 +170,16 @@ function renderControls(): void {
       renderControls();
     });
     layers.append(ghost);
+    const primaryToggle = document.createElement("button");
+    primaryToggle.type = "button";
+    primaryToggle.dataset.muscleScope = "";
+    primaryToggle.setAttribute("aria-pressed", String(muscleFilter === "primary"));
+    primaryToggle.addEventListener("click", () => {
+      muscleFilter = muscleFilter === "primary" ? "all" : "primary";
+      renderControls();
+      applyFilters();
+    });
+    layers.append(primaryToggle);
   }
   const layerLabels = locale === "zh-CN"
     ? { all: "全部", bone: "骨骼", muscle: "肌肉", joint: "关节", ligament: "韧带", tendon: "肌腱" }
@@ -171,6 +188,11 @@ function renderControls(): void {
     if (button.dataset.ghost !== undefined) {
       button.textContent = locale === "zh-CN" ? "半透明肌肉" : "Ghost muscles";
       button.setAttribute("aria-pressed", String(ghostMuscles));
+      continue;
+    }
+    if (button.dataset.muscleScope !== undefined) {
+      button.textContent = locale === "zh-CN" ? "主要肌肉" : "Primary muscles";
+      button.setAttribute("aria-pressed", String(muscleFilter === "primary"));
       continue;
     }
     const key = button.dataset.layer as keyof typeof layerLabels;
@@ -220,6 +242,7 @@ function applyFilters(): void {
       const mode = catalog.representation(structure.id)?.mode;
       return mode === "direct" || mode === "compound";
     })
+    .filter((structure) => structure.type !== "muscle" || muscleFilter === "all" || (structure.groups?.includes("primary") ?? false))
     .map((structure) => structure.id);
   viewer.setVisible(visibleIds);
 }
@@ -241,6 +264,7 @@ function chooseStructure(id: StructureId): void {
   selectedStructureId = id;
   if (!structureMatchesRegion(id, regionFilter)) regionFilter = structure.regionIds[0] ?? "body";
   if (!structureMatchesLayer(id, layerFilter)) layerFilter = structure.type;
+  if (muscleFilter === "primary" && structure.type === "muscle" && !structure.groups?.includes("primary")) muscleFilter = "all";
   renderControls();
   applyFilters();
   viewer.selectStructure(id);
@@ -250,6 +274,9 @@ function handleSelection(selection: ViewerSelection): void {
   selectedStructureId = selection.structure.id;
   if (!structureMatchesRegion(selection.structure.id, regionFilter)) regionFilter = selection.structure.regionIds[0] ?? "body";
   if (!structureMatchesLayer(selection.structure.id, layerFilter)) layerFilter = null;
+  if (muscleFilter === "primary" && selection.structure.type === "muscle" && !selection.structure.groups?.includes("primary")) {
+    muscleFilter = "all";
+  }
   renderControls();
   // Prefix the localized label with the resolved side (左侧/右侧 · Left/Right).
   const sidePrefix = (selection.side === "left" || selection.side === "right") ? sideDisplay(selection.side, locale) : "";
