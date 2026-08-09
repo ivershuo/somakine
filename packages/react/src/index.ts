@@ -13,4 +13,6 @@ export type {
   ViewerSelection,
   ViewerSelectionGroup,
   ViewerState,
+  ViewerAssetProgress,
+  ViewerLoadingOptions,
 } from "./types.js";

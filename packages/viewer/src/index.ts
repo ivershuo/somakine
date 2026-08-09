@@ -9,12 +9,14 @@ import {
   type DataPack,
   type GltfAsset,
   type LateralSide,
+  type MeshInstance,
   type PrimitiveAsset,
   type RegionId,
   type Structure,
   type StructureId,
   type StructureType,
 } from "@somakine/core";
+import { AssetLoadQueue } from "./loading.js";
 
 export type StructureSide = "none" | "left" | "right" | "bilateral";
 
@@ -96,6 +98,27 @@ export interface ViewerState {
 
 export type AssetResolver = (asset: GltfAsset, signal: AbortSignal) => Promise<ArrayBuffer>;
 
+export type ViewerLoadingMode = "eager" | "visible";
+
+export interface ViewerLoadingOptions {
+  /** Load all renderable assets during creation, or load only requested visibility. Defaults to `eager`. */
+  mode?: ViewerLoadingMode;
+  /** Maximum number of asset fetch/verify/parse jobs active at once. Defaults to `3`. */
+  concurrency?: number;
+}
+
+export type ViewerAssetLoadingPhase = "queued" | "fetching" | "decoding" | "ready" | "error";
+
+export interface ViewerAssetProgress {
+  assetId: string;
+  phase: ViewerAssetLoadingPhase;
+  /** Number of successfully decoded GLB assets in this data pack. */
+  completed: number;
+  /** Number of unique GLB assets referenced by renderable structures. */
+  total: number;
+  error?: unknown;
+}
+
 export interface CreateSomakineOptions {
   dataset: DataPack;
   accessibleLabel: string;
@@ -111,11 +134,14 @@ export interface CreateSomakineOptions {
    * (context/unavailable) are ignored. Omit to show the whole body.
    */
   initialVisibleStructureIds?: readonly StructureId[];
+  /** Demand-driven loading and asset-level concurrency controls. */
+  loading?: ViewerLoadingOptions;
   signal?: AbortSignal;
   assetResolver?: AssetResolver;
   onSelection?: (selection: ViewerSelection) => void;
   onSelectionGroup?: (selections: ViewerSelectionGroup) => void;
   onStateChange?: (state: ViewerState) => void;
+  onAssetProgress?: (progress: ViewerAssetProgress) => void;
   /**
    * Canvas clear colour. Pass `null` when the host wants the canvas to inherit
    * its own surface colour through the renderer's alpha channel.
@@ -133,11 +159,14 @@ export interface SomakineViewer {
   focusStructure(id: StructureId, options?: StructureSelectionOptions): void;
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
+  /** Load the geometry needed by the listed direct, compound, or context structures. */
+  preloadStructures(ids: readonly StructureId[]): Promise<void>;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   /**
    * Apply a style to every structure of a type (e.g. ghost all muscles with
    * `{ opacity: 0.2, transparent: true }` so underlying tissue shows through).
-   * `null` resets the whole type to its base appearance.
+   * Structure- and side-level fields override the corresponding layer fields;
+   * `null` removes the layer defaults and restores each structure's own style.
    */
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
   /**
@@ -274,6 +303,15 @@ export function structureHighlightObjects(
   return filtered.length > 0 ? filtered : baseGroups;
 }
 
+function isObjectVisible(object: THREE.Object3D): boolean {
+  let node: THREE.Object3D | null = object;
+  while (node) {
+    if (node.visible === false) return false;
+    node = node.parent;
+  }
+  return true;
+}
+
 /**
  * Pick the nearest raycast hit that belongs to a visible structure.
  *
@@ -281,8 +319,8 @@ export function structureHighlightObjects(
  * a structure hidden by `setLayer`/`setVisible`/`focusRegion`/`focusStructure`
  * would still be selectable — for example clicking a bone and selecting an
  * overlapped, hidden muscle. Pass a predicate that reports whether a structure's
- * group is currently shown; hits with no `structureId` (or hidden ones) are
- * skipped.
+ * group is currently shown; hits with no `structureId` or a hidden object/
+ * ancestor are skipped.
  */
 export function pickStructureHit(
   hits: ReadonlyArray<THREE.Intersection>,
@@ -290,7 +328,7 @@ export function pickStructureHit(
 ): { object: THREE.Object3D; structureId: StructureId } | undefined {
   for (const hit of hits) {
     const id = hit.object?.userData?.structureId;
-    if (typeof id === "string" && isVisible(id as StructureId)) {
+    if (typeof id === "string" && isObjectVisible(hit.object) && isVisible(id as StructureId)) {
       return { object: hit.object, structureId: id as StructureId };
     }
   }
@@ -308,8 +346,9 @@ export interface StructureHit {
  * All visible hits for occlusion-aware picking, deduplicated per
  * structure-and-side and ordered nearest-first (raycast order). Hits on
  * structures hidden by `setLayer`/`setVisible`/`focus*` and hits without a
- * structure id are skipped; occluded-but-visible structures are kept so a host
- * can cycle through or list what lies beneath overlapping muscles.
+ * structure id or a hidden object/ancestor are skipped; occluded-but-visible
+ * structures are kept so a host can cycle through or list what lies beneath
+ * overlapping muscles.
  */
 export function visibleStructureHits(
   hits: ReadonlyArray<THREE.Intersection>,
@@ -319,7 +358,7 @@ export function visibleStructureHits(
   const seen = new Set<string>();
   for (const hit of hits) {
     const id = hit.object?.userData?.structureId as StructureId | undefined;
-    if (typeof id !== "string" || !isVisible(id)) continue;
+    if (!isObjectVisible(hit.object) || typeof id !== "string" || !isVisible(id)) continue;
     const side = hit.object.userData.somakineSide as StructureSide | undefined;
     const key = `${id}|${side ?? ""}`;
     if (seen.has(key)) continue;
@@ -334,6 +373,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   if (!options.accessibleLabel.trim()) throw new TypeError("Somakine accessibleLabel is required");
   if (options.signal?.aborted) throw abortError();
 
+  const loading = normalizeViewerLoading(options.loading);
   const catalog = new SomakineCatalog(options.dataset);
   let locale = options.locale ?? "en";
   const internalAbort = new AbortController();
@@ -404,15 +444,33 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   applyInteractionMode(controls, interactionMode);
   const initialViewDirectionVector = new THREE.Vector3(...initialViewDirection);
   const groups = new Map<StructureId, THREE.Group>();
+  const structureInstances = new Map<StructureId, readonly MeshInstance[]>();
+  const structureAssets = new Map<StructureId, readonly Asset[]>();
+  const assetStructureIds = new Map<string, Set<StructureId>>();
+  const renderableStructureIds: StructureId[] = [];
+  const allGltfAssets = new Map<string, GltfAsset>();
+  const loadedStructures = new Set<StructureId>();
+  const structureLoads = new Map<StructureId, Promise<void>>();
   const sourceScenes = new Map<string, Promise<THREE.Object3D>>();
+  const assetQueue = new AssetLoadQueue({ concurrency: loading.concurrency });
+  const completedAssetIds = new Set<string>();
+  const layerStyles = new Map<StructureType, StructureStyle | null>();
+  const structureStyles = new Map<StructureId, {
+    whole?: StructureStyle | null;
+    sides: Map<LateralSide, StructureStyle | null>;
+  }>();
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let initialView: { position: THREE.Vector3; target: THREE.Vector3 } | null = null;
+  let initialBodyView: { position: THREE.Vector3; target: THREE.Vector3 } | null = null;
   let selectedTargets: HighlightTarget[] = [];
   let pointerDown: { x: number; y: number } | null = null;
   let pointerDragged = false;
+  let operationRevision = 0;
 
   const onExternalAbort = () => internalAbort.abort(options.signal?.reason);
+  const onInternalAbort = () => assetQueue.close(abortError());
+  internalAbort.signal.addEventListener("abort", onInternalAbort, { once: true });
   options.signal?.addEventListener("abort", onExternalAbort, { once: true });
   const onControlsChange = () => render();
   controls.addEventListener("change", onControlsChange);
@@ -447,41 +505,59 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
       const group = new THREE.Group();
       group.name = structure.id;
       group.userData.structureId = structure.id;
-      for (const instance of catalog.instancesFor(structure.id)) {
-        const asset = catalog.asset(instance.assetId);
-        if (!asset) throw new Error(`Missing asset ${instance.assetId}`);
-        let object: THREE.Object3D;
-        if (asset.kind === "primitive") object = createPrimitiveObject(asset);
-        else if (instance.selector.kind === "node-name") {
-          const source = await loadGltf(asset);
-          const selected = findGltfNode(source, instance.selector.value ?? "");
-          if (!selected) throw new Error(`Missing glTF node ${instance.selector.value ?? ""}`);
-          object = cloneRenderable(selected);
-        } else object = cloneRenderable(await loadGltf(asset));
-        applyTransform(object, instance.transform);
-        markStructure(object, structure.id, instance.laterality);
-        group.add(object);
-      }
       groups.set(structure.id, group);
       model.add(group);
+      renderableStructureIds.push(structure.id);
+      const instances = catalog.instancesFor(structure.id);
+      structureInstances.set(structure.id, instances);
+      const assets: Asset[] = [];
+      for (const instance of instances) {
+        const asset = catalog.asset(instance.assetId);
+        if (!asset) throw new Error(`Missing asset ${instance.assetId}`);
+        assets.push(asset);
+        if (asset.kind === "gltf") {
+          allGltfAssets.set(asset.id, asset);
+          const users = assetStructureIds.get(asset.id) ?? new Set<StructureId>();
+          users.add(structure.id);
+          assetStructureIds.set(asset.id, users);
+        }
+      }
+      structureAssets.set(structure.id, assets);
     }
+
+    const initialVisible = options.initialVisibleStructureIds ? new Set(options.initialVisibleStructureIds) : null;
+    for (const [id, group] of groups) group.visible = initialVisible ? initialVisible.has(id) : true;
+    const initialLoadIds = loading.mode === "visible" && initialVisible
+      ? renderableStructureIds.filter((id) => initialVisible.has(id))
+      : renderableStructureIds;
+    await preloadStructureIds(initialLoadIds, 0);
     if (internalAbort.signal.aborted) throw abortError();
     restoreInstanceVisibility();
     clearHighlight();
-    const initialVisible = options.initialVisibleStructureIds ? new Set(options.initialVisibleStructureIds) : null;
-    for (const [id, group] of groups) group.visible = initialVisible ? initialVisible.has(id) : true;
     const visible = visibleGroups();
     if (visible.length > 0) frameObjects(visible, false);
-    emitState(visible.length > 0 ? "ready" : "empty", "Anatomy ready");
-    initialView = { position: camera.position.clone(), target: controls.target.clone() };
+    initialView = snapshotView();
+    if (initialVisible && loading.mode === "eager") {
+      // Keep a separate full-body camera snapshot for reset(). The displayed
+      // initial subset may be too small to frame the whole body correctly.
+      for (const group of groups.values()) group.visible = true;
+      const allVisible = visibleGroups();
+      if (allVisible.length > 0) {
+        frameObjects(allVisible, false);
+        initialBodyView = snapshotView();
+      }
+      for (const [id, group] of groups) group.visible = initialVisible.has(id);
+      if (visible.length > 0) frameObjects(visible, false);
+    } else if (!initialVisible || loading.mode === "eager") {
+      initialBodyView = initialView;
+    }
+    emitState(visible.length > 0 ? "ready" : "empty", visible.length > 0 ? "Anatomy ready" : "No visible geometry");
     render();
   } catch (error) {
     const wasAborted = internalAbort.signal.aborted || (error instanceof DOMException && error.name === "AbortError");
     dispose();
     if (wasAborted) throw abortError();
     throw error;
-  } finally {
-    for (const source of sourceScenes.values()) source.then(disposeObject3D).catch(() => undefined);
   }
 
   return {
@@ -494,6 +570,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     focusStructure,
     focusRegion,
     setVisible,
+    preloadStructures,
     setStructureStyle,
     setLayerStyle,
     pickAt,
@@ -516,31 +593,153 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     render();
   }
 
-  async function loadGltf(asset: GltfAsset): Promise<THREE.Object3D> {
-    let pending = sourceScenes.get(asset.id);
-    if (!pending) {
-      pending = (async () => {
+  function loadGltf(asset: GltfAsset, priority = 0): Promise<THREE.Object3D> {
+    const existing = sourceScenes.get(asset.id);
+    if (existing) return existing;
+    reportAssetProgress(asset, "queued");
+    const pending = assetQueue.enqueue(asset.id, async () => {
+      try {
+        reportAssetProgress(asset, "fetching");
         const resolver = options.assetResolver ?? defaultAssetResolver;
         const bytes = await resolver(asset, internalAbort.signal);
+        if (internalAbort.signal.aborted) throw abortError();
         await verifyAssetBytes(asset, bytes);
         if (asset.mediaType !== "model/gltf-binary") throw new Error("Default Somakine viewer accepts self-contained binary GLB assets only");
         assertSelfContainedGlb(bytes);
+        reportAssetProgress(asset, "decoding");
         const gltf = await new GLTFLoader().parseAsync(bytes, "");
+        if (internalAbort.signal.aborted) throw abortError();
+        completedAssetIds.add(asset.id);
+        reportAssetProgress(asset, "ready");
         return gltf.scene;
-      })();
-      sourceScenes.set(asset.id, pending);
-    }
+      } catch (error) {
+        reportAssetProgress(asset, "error", error);
+        throw error;
+      }
+    }, priority);
+    sourceScenes.set(asset.id, pending);
+    pending.catch(() => {
+      if (sourceScenes.get(asset.id) === pending) sourceScenes.delete(asset.id);
+    });
     return pending;
+  }
+
+  async function loadStructure(id: StructureId, priority = 0): Promise<void> {
+    if (loadedStructures.has(id)) return;
+    const existing = structureLoads.get(id);
+    if (existing) return existing;
+    const pending = (async () => {
+      const assets = structureAssets.get(id) ?? [];
+      const gltfAssets = assets.filter((asset): asset is GltfAsset => asset.kind === "gltf");
+      await Promise.all(gltfAssets.map((asset) => loadGltf(asset, priority)));
+      const group = groups.get(id);
+      if (!group || loadedStructures.has(id)) return;
+      for (const instance of structureInstances.get(id) ?? []) {
+        const asset = catalog.asset(instance.assetId);
+        if (!asset) throw new Error(`Missing asset ${instance.assetId}`);
+        let object: THREE.Object3D;
+        if (asset.kind === "primitive") object = createPrimitiveObject(asset);
+        else if (instance.selector.kind === "node-name") {
+          const source = await loadGltf(asset, priority);
+          const selected = findGltfNode(source, instance.selector.value ?? "");
+          if (!selected) throw new Error(`Missing glTF node ${instance.selector.value ?? ""}`);
+          object = cloneRenderable(selected);
+        } else object = cloneRenderable(await loadGltf(asset, priority));
+        applyTransform(object, instance.transform);
+        markStructure(object, id, instance.laterality);
+        group.add(object);
+      }
+      applyStoredStyles(id);
+      loadedStructures.add(id);
+      releaseUnusedSourceScenes(id);
+    })().catch((error) => {
+      structureLoads.delete(id);
+      throw error;
+    });
+    structureLoads.set(id, pending);
+    return pending;
+  }
+
+  async function preloadStructureIds(ids: readonly StructureId[], priority: number): Promise<void> {
+    const renderableIds = expandRenderableStructureIds(ids);
+    await Promise.all(renderableIds.map((id) => loadStructure(id, priority)));
+    if (internalAbort.signal.aborted) throw abortError();
+  }
+
+  function preloadStructures(ids: readonly StructureId[]): Promise<void> {
+    ensureActive();
+    return preloadStructureIds(ids, 5).then(() => {
+      if (!disposed) render();
+    });
+  }
+
+  function releaseUnusedSourceScenes(structureId: StructureId): void {
+    for (const asset of structureAssets.get(structureId) ?? []) {
+      if (asset.kind !== "gltf") continue;
+      const users = assetStructureIds.get(asset.id);
+      if (!users || ![...users].every((id) => loadedStructures.has(id))) continue;
+      const source = sourceScenes.get(asset.id);
+      if (!source) continue;
+      sourceScenes.delete(asset.id);
+      source.then(disposeObject3D).catch(() => undefined);
+    }
+  }
+
+  function expandRenderableStructureIds(ids: readonly StructureId[]): StructureId[] {
+    const expanded = new Set<StructureId>();
+    for (const id of ids) {
+      const representation = catalog.representation(id);
+      if (!representation) continue;
+      if ((representation.mode === "direct" || representation.mode === "compound") && groups.has(id)) {
+        expanded.add(id);
+      } else if (representation.mode === "context") {
+        for (const contextId of representation.contextStructureIds) if (groups.has(contextId)) expanded.add(contextId);
+      }
+    }
+    return [...expanded];
+  }
+
+  function runAfterStructures(
+    ids: readonly StructureId[],
+    revision: number,
+    message: string,
+    onReady: () => void,
+  ): void {
+    const renderableIds = expandRenderableStructureIds(ids);
+    const missing = renderableIds.filter((id) => !loadedStructures.has(id));
+    if (missing.length === 0) {
+      onReady();
+      return;
+    }
+    emitState("loading", `${message} · loading ${missing.length} structure group${missing.length === 1 ? "" : "s"}`);
+    render();
+    void preloadStructureIds(renderableIds, 10).then(() => {
+      if (!disposed && revision === operationRevision) onReady();
+    }).catch((error: unknown) => {
+      if (disposed || internalAbort.signal.aborted || revision !== operationRevision) return;
+      emitState("error", loadingErrorMessage(error));
+      render();
+    });
   }
 
   function setLayer(type: StructureType | null): void {
     ensureActive();
+    const revision = ++operationRevision;
     restoreInstanceVisibility();
     clearHighlight();
+    const ids = type === null ? renderableStructureIds : renderableStructureIds.filter((id) => catalog.structure(id)?.type === type);
+    for (const [id, group] of groups) group.visible = type === null || catalog.structure(id)?.type === type;
+    runAfterStructures(ids, revision, type ? `Loading ${type} layer` : "Loading anatomy", () => applyLayerState(type));
+  }
+
+  function applyLayerState(type: StructureType | null): void {
+    restoreInstanceVisibility();
     for (const [id, group] of groups) group.visible = type === null || catalog.structure(id)?.type === type;
     const visible = visibleGroups();
-    if (visible.length > 0) { frameObjects(visible, true); emitState("ready", type ? `${type} layer` : "All layers") }
-    else emitState("empty", type ? `No direct ${type} geometry` : "No visible geometry");
+    if (visible.length > 0) {
+      frameObjects(visible, true);
+      emitState("ready", type ? `${type} layer` : "All layers");
+    } else emitState("empty", type ? `No direct ${type} geometry` : "No visible geometry");
     render();
   }
 
@@ -550,7 +749,13 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
 
   function selectStructures(entries: readonly StructureSelectionEntry[], selectionOptions?: StructureSelectionOptions): void {
     ensureActive();
+    const revision = ++operationRevision;
     clearHighlight();
+    const ids = entries.map((entry) => typeof entry === "string" ? entry : entry.id);
+    runAfterStructures(ids, revision, "Loading selected structures", () => selectStructuresLoaded(entries, selectionOptions));
+  }
+
+  function selectStructuresLoaded(entries: readonly StructureSelectionEntry[], selectionOptions?: StructureSelectionOptions): void {
     const defaultSide = selectionOptions?.side;
     const targetSet = new Map<THREE.Object3D, HighlightTarget>();
     const selections: ViewerSelection[] = [];
@@ -565,9 +770,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
       const representation = catalog.representation(id);
       if (!structure || !representation) continue;
       const objects = structureHighlightObjects(groups, id, representation, side);
-      for (const object of objects) {
-        targetSet.set(object, { object, structureId: targetStructureId(object, id) });
-      }
+      for (const object of objects) targetSet.set(object, { object, structureId: targetStructureId(object, id) });
       selections.push(selectionRecord(structure, representation, combineStructureSides(sidesOfObjects(objects))));
     }
     const targets = [...targetSet.values()];
@@ -589,6 +792,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
 
   function selectPickedObject(object: THREE.Object3D, id: StructureId, additive: boolean): void {
     ensureActive();
+    operationRevision += 1;
     const structure = catalog.structure(id);
     const representation = catalog.representation(id);
     if (!structure || !representation) return;
@@ -651,31 +855,47 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     const structure = catalog.structure(id);
     const representation = catalog.representation(id);
     if (!structure || !representation) return;
+    const revision = ++operationRevision;
     const side = selectionOptions?.side;
     clearHighlight();
+    restoreInstanceVisibility();
+    const wanted = new Set(expandRenderableStructureIds([id]));
+    for (const [groupId, group] of groups) group.visible = wanted.has(groupId);
+    runAfterStructures([id], revision, `Loading ${catalog.label(id, locale)}`, () => applyFocusStructure(id, representation, side));
+  }
+
+  function applyFocusStructure(
+    id: StructureId,
+    representation: import("@somakine/core").Representation,
+    side: LateralSide | undefined,
+  ): void {
     restoreInstanceVisibility();
     const targets = structureHighlightObjects(groups, id, representation, side);
     const visibleGroupIds = new Set<StructureId>();
     for (const object of targets) visibleGroupIds.add(targetStructureId(object, id));
     for (const [groupId, group] of groups) group.visible = visibleGroupIds.has(groupId);
-    // When a side is requested, hide the non-matching children of each shown
-    // group so focus isolates to that side; frameObjects then bounds only it.
     if (side !== undefined) {
-      for (const group of groups.values()) {
-        if (group.visible) applySideVisibility(group, side);
-      }
+      for (const group of groups.values()) if (group.visible) applySideVisibility(group, side);
     }
     for (const object of targets) setHighlighted(object, true);
     selectedTargets = targets.map((object) => ({ object, structureId: targetStructureId(object, id) }));
     if (targets.length > 0) frameObjects(targets, true);
-    announceSelection(structure, representation, targets);
+    announceSelection(catalog.structure(id)!, representation, targets);
   }
 
   function focusRegion(id: RegionId): void {
     ensureActive();
+    const revision = ++operationRevision;
     restoreInstanceVisibility();
     clearHighlight();
     const regionStructures = new Set(catalog.structures({ regionId: id }).map((structure) => structure.id));
+    const requested = renderableStructureIds.filter((structureId) => regionStructures.has(structureId));
+    for (const [structureId, group] of groups) group.visible = regionStructures.has(structureId);
+    runAfterStructures(requested, revision, `Loading ${catalog.label(id, locale)}`, () => applyFocusRegion(id, regionStructures));
+  }
+
+  function applyFocusRegion(id: RegionId, regionStructures: ReadonlySet<StructureId>): void {
+    restoreInstanceVisibility();
     for (const [structureId, group] of groups) group.visible = regionStructures.has(structureId);
     const visible = visibleGroups();
     if (visible.length > 0) { frameObjects(visible, true); emitState("ready", catalog.label(id, locale)) }
@@ -685,15 +905,21 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
 
   function setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void {
     ensureActive();
+    const revision = ++operationRevision;
     restoreInstanceVisibility();
     clearHighlight();
     const wanted = new Set(ids);
     const side = options?.side;
+    const requested = renderableStructureIds.filter((id) => wanted.has(id));
+    for (const [id, group] of groups) group.visible = wanted.has(id);
+    runAfterStructures(requested, revision, "Loading visible structures", () => applyVisibleState(wanted, side));
+  }
+
+  function applyVisibleState(wanted: ReadonlySet<StructureId>, side: LateralSide | undefined): void {
+    restoreInstanceVisibility();
     for (const [id, group] of groups) group.visible = wanted.has(id);
     if (side !== undefined) {
-      for (const group of groups.values()) {
-        if (group.visible) applySideVisibility(group, side);
-      }
+      for (const group of groups.values()) if (group.visible) applySideVisibility(group, side);
     }
     const visible = visibleGroups();
     if (visible.length > 0) {
@@ -706,56 +932,122 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     render();
   }
 
-  function setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void {
+  function setStructureStyle(id: StructureId, style: StructureStyle | null, selectionOptions?: StructureSelectionOptions): void {
     ensureActive();
-    applyStructureStyle(id, style, options);
+    const normalized = style === null ? null : normalizeStructureStyle(style);
+    const stored = structureStyles.get(id) ?? { sides: new Map<LateralSide, StructureStyle | null>() };
+    if (selectionOptions?.side === undefined) stored.whole = normalized;
+    else stored.sides.set(selectionOptions.side, normalized);
+    structureStyles.set(id, stored);
+    applyStructureStyle(id, normalized, selectionOptions);
     render();
   }
 
   function setLayerStyle(type: StructureType, style: StructureStyle | null): void {
     ensureActive();
+    const normalized = style === null ? null : normalizeStructureStyle(style);
+    layerStyles.set(type, normalized);
     for (const id of groups.keys()) {
-      if (catalog.structure(id)?.type === type) applyStructureStyle(id, style);
+      if (catalog.structure(id)?.type === type) applyLayerStyle(id, normalized);
     }
     render();
   }
 
-  function applyStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void {
+  function applyLayerStyle(id: StructureId, style: StructureStyle | null): void {
+    const group = groups.get(id);
+    if (!group) return;
+    if (style === null) delete group.userData.somakineLayerStyle;
+    else group.userData.somakineLayerStyle = style;
+    setHighlighted(group, false);
+    for (const target of selectedTargets) if (target.structureId === id) setHighlightedTarget(target, true);
+  }
+
+  function applyStructureStyle(id: StructureId, style: StructureStyle | null, selectionOptions?: StructureSelectionOptions): void {
     const structure = catalog.structure(id);
     const representation = catalog.representation(id);
     if (!structure || !representation) return;
     // No side addresses the whole structure (style stored on the group as the
     // base); a side addresses one instance subtree and overrides the base.
-    const targets = structureHighlightObjects(groups, id, representation, options?.side);
+    const targets = structureHighlightObjects(groups, id, representation, selectionOptions?.side);
     for (const object of targets) {
       if (style === null) delete object.userData.somakineStyle;
-      else object.userData.somakineStyle = normalizeStructureStyle(style);
+      else object.userData.somakineStyle = style;
     }
     for (const object of targets) setHighlighted(object, false);
     for (const target of selectedTargets) if (target.structureId === id) setHighlightedTarget(target, true);
   }
 
-  function showBody(): void {
+  function applyStoredStyles(id: StructureId): void {
+    const group = groups.get(id);
+    const structure = catalog.structure(id);
+    if (!group || !structure) return;
+    const layerStyle = layerStyles.get(structure.type);
+    if (layerStyle !== undefined) applyLayerStyle(id, layerStyle);
+    const stored = structureStyles.get(id);
+    if (stored) applyStoredStyleRecord(group, stored);
+    // Context representations style their declared context geometry. Apply
+    // those deferred overrides when the context group is materialized.
+    for (const context of catalog.structures()) {
+      const representation = catalog.representation(context.id);
+      if (representation?.mode !== "context" || !representation.contextStructureIds.includes(id)) continue;
+      const contextStyle = structureStyles.get(context.id);
+      if (contextStyle) applyStoredStyleRecord(group, contextStyle);
+    }
+  }
+
+  function applyStoredStyleRecord(group: THREE.Group, stored: { whole?: StructureStyle | null; sides: Map<LateralSide, StructureStyle | null> }): void {
+    if (stored.whole !== undefined) {
+      if (stored.whole === null) delete group.userData.somakineStyle;
+      else group.userData.somakineStyle = stored.whole;
+    }
+    for (const [side, style] of stored.sides) {
+      const matching = group.children.filter((child) => matchesSide(child.userData.somakineSide, side));
+      const targets = matching.length > 0 ? matching : [group];
+      for (const target of targets) {
+        if (style === null) delete target.userData.somakineStyle;
+        else target.userData.somakineStyle = style;
+      }
+    }
+  }
+
+  function runWholeBodyOperation(resetCamera: boolean): void {
     ensureActive();
+    const revision = ++operationRevision;
     restoreInstanceVisibility();
     clearHighlight();
     for (const group of groups.values()) group.visible = true;
+    runAfterStructures(renderableStructureIds, revision, "Loading whole anatomy", () => applyWholeBodyState(resetCamera));
+  }
+
+  function applyWholeBodyState(resetCamera: boolean): void {
+    restoreInstanceVisibility();
+    for (const group of groups.values()) group.visible = true;
     const visible = visibleGroups();
-    if (visible.length > 0) frameObjects(visible, true);
-    emitState(visible.length > 0 ? "ready" : "empty", "Anatomy ready");
+    if (visible.length > 0) {
+      // A lazy initial subset has no full-body snapshot yet. Build it from the
+      // pack's initial direction the first time reset() materializes the body.
+      frameObjects(visible, true, resetCamera && !initialBodyView ? initialViewDirectionVector : undefined);
+    }
+    if (resetCamera) {
+      if (initialBodyView) restoreView(initialBodyView);
+      else if (visible.length > 0) initialBodyView = snapshotView();
+    }
+    emitState(visible.length > 0 ? "ready" : "empty", visible.length > 0 ? "Anatomy ready" : "No visible geometry");
     render();
   }
 
-  function reset(): void {
-    ensureActive();
-    showBody();
-    if (initialView) {
-      camera.position.copy(initialView.position);
-      controls.target.copy(initialView.target);
-      controls.update();
-    } else frameObjects([...groups.values()], false);
-    emitState("ready", "Anatomy ready");
-    render();
+  function showBody(): void { runWholeBodyOperation(false); }
+
+  function reset(): void { runWholeBodyOperation(true); }
+
+  function snapshotView(): { position: THREE.Vector3; target: THREE.Vector3 } {
+    return { position: camera.position.clone(), target: controls.target.clone() };
+  }
+
+  function restoreView(view: { position: THREE.Vector3; target: THREE.Vector3 }): void {
+    camera.position.copy(view.position);
+    controls.target.copy(view.target);
+    controls.update();
   }
 
   function render(): void {
@@ -768,12 +1060,12 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     renderer.render(scene, camera);
   }
 
-  function frameObjects(objects: readonly THREE.Object3D[], animate: boolean): void {
+  function frameObjects(objects: readonly THREE.Object3D[], animate: boolean, viewDirection?: THREE.Vector3): void {
     const box = new THREE.Box3();
     for (const object of objects) if (object.visible) box.expandByObject(object);
     if (box.isEmpty()) return;
     const sphere = box.getBoundingSphere(new THREE.Sphere());
-    const direction = camera.position.clone().sub(controls.target);
+    const direction = viewDirection?.clone() ?? camera.position.clone().sub(controls.target);
     if (direction.lengthSq() === 0) direction.copy(initialViewDirectionVector);
     direction.normalize();
     const fit = calculateViewFit(sphere.radius, camera.fov, camera.aspect);
@@ -858,13 +1150,33 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     render();
   }
 
-  function visibleGroups(): THREE.Group[] { return [...groups.values()].filter((group) => group.visible) }
+  function reportAssetProgress(asset: GltfAsset, phase: ViewerAssetLoadingPhase, error?: unknown): void {
+    if (disposed) return;
+    options.onAssetProgress?.({
+      assetId: asset.id,
+      phase,
+      completed: completedAssetIds.size,
+      total: allGltfAssets.size,
+      ...(error === undefined ? {} : { error }),
+    });
+  }
+
+  function visibleGroups(): THREE.Group[] {
+    return [...groups.values()].filter((group) => group.visible && group.children.length > 0);
+  }
+
+  function loadingErrorMessage(error: unknown): string {
+    return error instanceof Error && error.message ? error.message : "Anatomy asset loading failed";
+  }
+
   function ensureActive(): void { if (disposed) throw new Error("Somakine viewer is disposed") }
   function emitState(phase: ViewerPhase, message: string): void { options.onStateChange?.({ phase, message }) }
 
   function dispose(): void {
     if (disposed) return;
     disposed = true;
+    operationRevision += 1;
+    assetQueue.close(abortError());
     internalAbort.abort();
     options.signal?.removeEventListener("abort", onExternalAbort);
     resizeObserver.disconnect();
@@ -877,6 +1189,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     canvas.removeEventListener("contextmenu", onContextMenu);
     canvas.removeEventListener("click", onClick);
     disposeObject3D(model);
+    for (const source of sourceScenes.values()) source.then(disposeObject3D).catch(() => undefined);
     renderer.dispose();
     renderer.forceContextLoss();
     canvas.remove();
@@ -1082,16 +1395,23 @@ function setHighlighted(root: THREE.Object3D, highlighted: boolean): void {
   });
 }
 
-// Nearest authored style on the mesh or an ancestor: a per-side style on an
-// instance subtree overrides the structure's base style stored on its group.
+// Merge layer defaults with structure/side overrides from the root to the
+// mesh. More specific fields win without erasing unrelated fields.
 function effectiveStyle(object: THREE.Object3D): StructureStyle | undefined {
+  const chain: THREE.Object3D[] = [];
   let node: THREE.Object3D | null = object;
   while (node) {
-    const style = node.userData?.somakineStyle as StructureStyle | undefined;
-    if (style) return style;
+    chain.unshift(node);
     node = node.parent;
   }
-  return undefined;
+  const merged: StructureStyle = {};
+  for (const item of chain) {
+    const layerStyle = item.userData?.somakineLayerStyle as StructureStyle | undefined;
+    const structureStyle = item.userData?.somakineStyle as StructureStyle | undefined;
+    if (layerStyle) Object.assign(merged, layerStyle);
+    if (structureStyle) Object.assign(merged, structureStyle);
+  }
+  return Object.keys(merged).length > 0 ? merged : undefined;
 }
 
 function asHighlightMaterial(material: THREE.Material): HighlightMaterial | null {
@@ -1131,6 +1451,17 @@ function captureBaseStyle(material: HighlightMaterial): BaseMaterialStyle {
 }
 
 function isGroup(value: THREE.Group | undefined): value is THREE.Group { return value instanceof THREE.Group }
+
+function normalizeViewerLoading(options: ViewerLoadingOptions | undefined): Required<ViewerLoadingOptions> {
+  const mode = options?.mode ?? "eager";
+  if (mode !== "eager" && mode !== "visible") throw new TypeError("Somakine loading mode must be eager or visible");
+  const concurrency = options?.concurrency ?? 3;
+  if (!Number.isInteger(concurrency) || concurrency < 1) {
+    throw new TypeError("Somakine asset loading concurrency must be a positive integer");
+  }
+  return { mode, concurrency };
+}
+
 function abortError(): DOMException { return new DOMException("Somakine initialization aborted", "AbortError") }
 
 export type { Asset, LateralSide };

@@ -7,8 +7,10 @@ import {
   type ViewerSelection,
   type ViewerSelectionGroup,
   type ViewerState,
+  type ViewerAssetProgress,
+  type ViewerLoadingOptions,
 } from "@somakine/viewer";
-import type { DataPack } from "@somakine/core";
+import type { DataPack, StructureId } from "@somakine/core";
 import type { SomakineViewerHandle } from "./types.js";
 
 /**
@@ -41,12 +43,15 @@ export const SomakineViewer = defineComponent({
     background: { type: String as PropType<string | null> },
     initialViewDirection: { type: Array as unknown as PropType<readonly [number, number, number]> },
     initialViewUp: { type: Array as unknown as PropType<readonly [number, number, number]> },
+    initialVisibleStructureIds: { type: Array as unknown as PropType<readonly StructureId[]> },
+    loading: { type: Object as PropType<ViewerLoadingOptions> },
     assetResolver: { type: Function as PropType<AssetResolver> },
   },
   emits: {
     selection: (_payload: ViewerSelection) => true,
     selectionGroup: (_payload: ViewerSelectionGroup) => true,
     stateChange: (_payload: ViewerState) => true,
+    assetProgress: (_payload: ViewerAssetProgress) => true,
     error: (_payload: unknown) => true,
   },
   setup(props, { expose, emit }) {
@@ -70,6 +75,9 @@ export const SomakineViewer = defineComponent({
         onStateChange: (state) => {
           emit("stateChange", state);
         },
+        onAssetProgress: (progress) => {
+          emit("assetProgress", progress);
+        },
       };
       // Optional value props are assigned only when defined so the viewer's own
       // defaults apply otherwise (and to respect `exactOptionalPropertyTypes`).
@@ -77,6 +85,8 @@ export const SomakineViewer = defineComponent({
       if (props.background !== undefined) options.background = props.background;
       if (props.initialViewDirection) options.initialViewDirection = props.initialViewDirection;
       if (props.initialViewUp) options.initialViewUp = props.initialViewUp;
+      if (props.initialVisibleStructureIds) options.initialVisibleStructureIds = props.initialVisibleStructureIds;
+      if (props.loading !== undefined) options.loading = props.loading;
       if (props.assetResolver) options.assetResolver = props.assetResolver;
 
       createSomakine(element, options)
@@ -129,6 +139,7 @@ export const SomakineViewer = defineComponent({
       setVisible: (ids, options) => {
         viewer?.setVisible(ids, options);
       },
+      preloadStructures: (ids) => viewer?.preloadStructures(ids) ?? Promise.resolve(),
       setStructureStyle: (id, style, options) => {
         viewer?.setStructureStyle(id, style, options);
       },

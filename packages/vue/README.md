@@ -44,6 +44,8 @@ labels, panels, and educational content.
 | `background` | `string \| null` | Clear colour, or `null` for transparent. |
 | `initial-view-direction` | `[number, number, number]` | Initial camera direction. |
 | `initial-view-up` | `[number, number, number]` | Camera up axis. |
+| `initial-visible-structure-ids` | `readonly StructureId[]` | Initial semantic subset; with `loading.mode: "visible"`, only this subset loads initially. |
+| `loading` | `ViewerLoadingOptions` | Demand-driven mode and asset concurrency. |
 | `asset-resolver` | `AssetResolver` | Custom GLB byte resolver. |
 
 `class` and `style` are inherited by the host element automatically (Vue's
@@ -56,6 +58,7 @@ default attribute fallthrough).
 | `selection` | `ViewerSelection` | When exactly one structure is selected. |
 | `selection-group` | `readonly ViewerSelection[]` | For every selection change. |
 | `state-change` | `ViewerState` | Lifecycle state transitions. |
+| `asset-progress` | `ViewerAssetProgress` | Per-asset loading phases and aggregate progress. |
 | `error` | `unknown` | Creation failure (not unmount). |
 
 Creation-time props (`dataset`, `background`, `initial-view-*`, `asset-resolver`,
@@ -72,6 +75,7 @@ viewer.value?.setLocale("zh-CN");
 viewer.value?.setInteractionMode("pan");
 viewer.value?.selectStructure("femur");
 viewer.value?.focusRegion("lower-limb");
+await viewer.value?.preloadStructures(["somakine:structure:femur"]);
 viewer.value?.reset();
 ```
 

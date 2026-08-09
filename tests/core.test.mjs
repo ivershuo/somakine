@@ -124,7 +124,7 @@ test("structure groups are optional, validated, and queryable through the catalo
 });
 
 test("invalid structure groups are rejected in packs and extensions", () => {
-  for (const bad of [[""], "primary", [1, 2]]) {
+  for (const bad of [[""], ["primary", "primary"], "primary", [1, 2]]) {
     const pack = structuredClone(musculoskeletalBasic);
     pack.structures.find((s) => s.id === "somakine:structure:femur").groups = bad;
     const result = validateDataPack(pack);

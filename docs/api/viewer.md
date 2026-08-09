@@ -13,6 +13,7 @@ application owns the surrounding markup, controls, navigation, and content.
 - [`createSomakine(container, options)`](#createsomakinecontainer-options)
 - [Options and types](#options-and-types)
   - [`CreateSomakineOptions`](#createsomakineoptions)
+  - [`ViewerLoadingOptions` / `ViewerAssetProgress`](#viewerloadingoptions--viewerassetprogress)
   - [`AssetResolver`](#assetresolver)
   - [`ViewerSelection` / `ViewerSelectionGroup`](#viewerselection--viewerselectiongroup)
   - [`ViewerState` / `ViewerPhase`](#viewerstate--viewerphase)
@@ -35,8 +36,11 @@ function createSomakine(
 ```
 
 The single entry point. Validates the dataset via `SomakineCatalog`, creates a
-canvas inside `container`, loads every direct and compound structure, frames the
-model, and resolves to a `SomakineViewer` once the scene is ready.
+canvas inside `container`, loads the initial asset set, frames the model, and
+resolves to a `SomakineViewer` once the requested initial scene is ready.
+`loading.mode` defaults to `"eager"` for compatibility; `"visible"` loads only
+the structures in `initialVisibleStructureIds` and fills later requests on
+demand.
 
 - Throws `TypeError` if `container` is not an `HTMLElement` or `accessibleLabel`
   is empty.
@@ -81,11 +85,13 @@ interface CreateSomakineOptions {
   initialViewDirection?: readonly [number, number, number];
   initialViewUp?: readonly [number, number, number];
   initialVisibleStructureIds?: readonly StructureId[]; // default: whole body
+  loading?: ViewerLoadingOptions;
   signal?: AbortSignal;
   assetResolver?: AssetResolver;
   onSelection?: (selection: ViewerSelection) => void;
   onSelectionGroup?: (selections: ViewerSelectionGroup) => void;
   onStateChange?: (state: ViewerState) => void;
+  onAssetProgress?: (progress: ViewerAssetProgress) => void;
   background?: string | null;
 }
 ```
@@ -98,16 +104,48 @@ interface CreateSomakineOptions {
 | `initialViewDirection` | Initial camera direction in the pack's coordinate system. Defaults to `[0, 0.2, 1]`. |
 | `initialViewUp` | Up axis used by `OrbitControls`. Defaults to `[0, 1, 0]`. Pass a non-parallel vector for Z-up packs (for example `[0, 0, 1]` for BodyParts3D). |
 | `initialVisibleStructureIds` | Structures visible immediately on load; everything else starts hidden — e.g. bones plus only the primary muscles — so a sparse default render never flashes a fully-covered body. Ids with no geometry (`context`/`unavailable`) are ignored. Omit to show the whole body. |
+| `loading` | Controls demand-driven loading and the maximum number of asset fetch/verify/parse jobs active at once. Defaults to `{ mode: "eager", concurrency: 3 }`. |
 | `signal` | Abort the entire initialization. An aborted init disposes everything and rejects with `AbortError`. |
 | `assetResolver` | Custom GLB byte loader. Falls back to `defaultAssetResolver`. |
 | `onSelection` | Fires for single-structure selections (programmatic or click). |
 | `onSelectionGroup` | Fires for canvas/programmatic selection changes and receives the complete group. An empty group is emitted when `selectStructures([])` clears the selection or Ctrl/Cmd-click removes the last picked mesh; visibility, layer, focus, and reset operations clear highlighting without emitting a selection callback. |
 | `onStateChange` | Lifecycle/state updates for spinners, status text, and `aria-busy`. |
+| `onAssetProgress` | Fires for each requested GLB asset at `queued`, `fetching`, `decoding`, `ready`, or `error`; `completed`/`total` count unique GLB assets referenced by renderable structures. |
 | `background` | Canvas clear colour as a hex string. Pass `null` to make the canvas transparent so the host surface shows through. Defaults to a dark teal (`#0f1717`). |
 
 `initialViewDirection` and `initialViewUp` are normalized and validated; a
 non-finite or zero vector falls back to the default, and an up vector parallel
 to the direction is auto-corrected.
+
+### `ViewerLoadingOptions` / `ViewerAssetProgress`
+
+```ts
+interface ViewerLoadingOptions {
+  mode?: "eager" | "visible"; // default: "eager"
+  concurrency?: number;        // default: 3, positive integer
+}
+
+interface ViewerAssetProgress {
+  assetId: string;
+  phase: "queued" | "fetching" | "decoding" | "ready" | "error";
+  completed: number;
+  total: number;
+  error?: unknown;
+}
+```
+
+`"visible"` uses the pack's semantic structure and region relationships, not
+example-specific IDs. The initial visible list is optional: omitting it keeps
+whole-body startup behavior, while providing it makes creation load only that
+subset. `setVisible`, `setLayer`, `focus*`, `showBody`, and `reset` automatically
+load any missing geometry they need. Use `preloadStructures` when a host wants
+to warm a route or interaction before making it visible.
+
+The concurrency limit covers the resolver, byte verification, and GLB parse
+job. It bounds network pressure and the number of outstanding parse jobs; GLTF
+scene construction remains on the main thread in P0. Moving decode and Three.js
+object creation to a worker requires a transferable intermediate scene format
+and is a separate follow-up, not an implicit behavior of this option.
 
 ### `AssetResolver`
 
@@ -244,6 +282,7 @@ interface SomakineViewer {
   focusStructure(id: StructureId, options?: StructureSelectionOptions): void;
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
+  preloadStructures(ids: readonly StructureId[]): Promise<void>;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
@@ -283,6 +322,18 @@ entries that do not specify their own.
 
 Every method except `dispose()` throws `"Somakine viewer is disposed"` after
 `dispose()` is called. `dispose()` itself is idempotent.
+
+#### `.preloadStructures(ids)`
+
+```ts
+preloadStructures(ids: readonly StructureId[]): Promise<void>
+```
+
+Loads the geometry required by the listed direct/compound structures. Context
+structures resolve to their declared context geometry. Preloading does not
+change visibility or camera state, and resolves after the structures have been
+decoded and attached to the scene. It rejects if a resolver, verification, or
+GLB parse fails.
 
 #### `.canvas`
 
@@ -420,11 +471,12 @@ setStructureStyle(id: StructureId, style: StructureStyle | null, options?: Struc
 Applies (or, with `null`, clears) a per-structure material style. The viewer
 captures each compatible material's base style when it first applies an
 appearance and restores it on `null`. Each call replaces the previous override;
-omitted fields fall back to the captured base style. A no-op if the structure
-has no group (for example, an `unavailable` structure). Without a `side` the
-style is the structure's base; pass `{ side }` to style one side of a paired
-structure, where a per-side style overrides the base (clear it by passing `null`
-with the same `{ side }`).
+omitted fields fall back to the matching layer default, if any, and then to the
+captured base style. A no-op if the structure has no group (for example, an
+`unavailable` structure). Without a `side` the style is the structure's base;
+pass `{ side }` to style one side of a paired structure, where a per-side style
+overrides the corresponding base/layer fields (clear it by passing `null` with
+the same `{ side }`).
 
 ```ts
 viewer.setStructureStyle("somakine:structure:femur", {
@@ -440,9 +492,10 @@ viewer.setStructureStyle("somakine:structure:femur", { color: "#e19a5b" }, { sid
 setLayerStyle(type: StructureType, style: StructureStyle | null): void
 ```
 
-Applies (or, with `null`, resets) a material style to **every** structure of a
-type in one call — the bulk form of `setStructureStyle`. Use it to ghost an
-occluding layer so the tissue underneath shows through:
+Applies (or, with `null`, removes) material defaults to **every** structure of a
+type in one call — the bulk form of `setStructureStyle`. Structure- and
+side-level fields override only the corresponding layer fields. Use it to ghost
+an occluding layer so the tissue underneath shows through:
 
 ```ts
 viewer.setLayerStyle("muscle", { opacity: 0.2, transparent: true }); // ghost all muscles
@@ -475,9 +528,11 @@ viewer.canvas.addEventListener("click", (event) => {
 showBody(): void
 ```
 
-Restores the whole-body view: every loaded structure is made visible, the current
-highlight is cleared, and the visible bounds are framed. Framing may move the
-camera; use `reset()` when you also want the initial camera position and target.
+Restores the whole-body view: every required structure is loaded, made visible,
+the current highlight is cleared, and the visible bounds are framed. In
+`loading.mode: "visible"`, this may emit loading progress before the operation
+completes. Framing may move the camera; use `reset()` when you also want the
+initial camera position and target.
 
 #### `.reset()`
 
@@ -485,8 +540,11 @@ camera; use `reset()` when you also want the initial camera position and target.
 reset(): void
 ```
 
-`showBody()` plus a return to the initial camera position and target captured at
-load. Use this for a "reset view" control.
+`showBody()` plus a return to the initial full-body camera position and target.
+When `initialVisibleStructureIds` is provided, the viewer keeps a separate
+full-body fit for reset instead of restoring a camera framed only to that sparse
+initial subset. In demand-driven mode, `reset()` first loads the full body if it
+has not been loaded yet. Use this for a "reset view" control.
 
 #### `.dispose()`
 
@@ -563,7 +621,8 @@ function pickStructureHit(
 
 Returns the nearest raycast hit that belongs to a currently visible structure.
 Three.js raycasting ignores `Object3D.visible`, so without this filter a hit on a
-structure hidden by `setLayer`/`setVisible`/`focus*` would still be selectable.
+structure hidden by `setLayer`/`setVisible`/`focus*` (including a hidden object
+ancestor) would still be selectable.
 
 ### `visibleStructureHits(hits, isVisible)`
 
@@ -582,8 +641,8 @@ function visibleStructureHits(
 
 All visible hits, deduplicated per structure-and-side and ordered nearest-first
 (raycast order) — the core of `pickAt`. Occluded-but-visible structures are kept
-so hosts can reach past overlapping muscles; hits on hidden structures and hits
-without a structure id are skipped.
+so hosts can reach past overlapping muscles; hits on hidden structures/ancestors
+and hits without a structure id are skipped.
 
 ## Camera helpers
 

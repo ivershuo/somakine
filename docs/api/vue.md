@@ -64,6 +64,8 @@ const viewer = ref<SomakineViewerHandle>();
 | `background` | `string \| null` | Clear colour (hex), or `null` for a transparent canvas. |
 | `initial-view-direction` | `[number, number, number]` | Initial camera direction in the pack coordinate system. |
 | `initial-view-up` | `[number, number, number]` | Camera up axis in the pack coordinate system. |
+| `initial-visible-structure-ids` | `readonly StructureId[]` | Initial semantic subset; with `loading.mode: "visible"`, only this subset loads initially. |
+| `loading` | `ViewerLoadingOptions` | Demand-driven mode and asset concurrency. |
 | `asset-resolver` | `AssetResolver` | Custom GLB byte resolver. The default resolver fetches `asset.uri`. |
 
 These mirror `CreateSomakineOptions`; see the
@@ -78,6 +80,7 @@ for `background`.
 | `selection` | `ViewerSelection` | When exactly one structure is selected. |
 | `selection-group` | `readonly ViewerSelection[]` | For every selection change, including multi-select and clears. |
 | `state-change` | `ViewerState` | For every lifecycle state transition (`phase` + `message`). |
+| `asset-progress` | `ViewerAssetProgress` | Per-asset loading phases and aggregate progress. |
 | `error` | `unknown` | When `createSomakine` rejects for a reason other than unmounting. |
 
 The events mirror `createSomakine`'s `onSelection`, `onSelectionGroup`, and
@@ -97,6 +100,7 @@ interface SomakineViewerHandle {
   focusStructure(id: StructureId, options?: StructureSelectionOptions): void;
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
+  preloadStructures(ids: readonly StructureId[]): Promise<void>;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   showBody(): void;
   reset(): void;
@@ -113,6 +117,7 @@ viewer.value?.setLocale("zh-CN");
 viewer.value?.setInteractionMode("pan");
 viewer.value?.selectStructure("somakine:structure:femur");
 viewer.value?.focusRegion("somakine:region:lower-limb");
+await viewer.value?.preloadStructures(["somakine:structure:femur"]);
 viewer.value?.reset();
 ```
 
@@ -127,7 +132,8 @@ The viewer is created in `onMounted` and disposed in `onBeforeUnmount`. An
 loading is safe.
 
 Creation-time props (`dataset`, `background`, `initial-view-direction`,
-`initial-view-up`, `asset-resolver`, `locale`) are read when the viewer is
+`initial-view-up`, `initial-visible-structure-ids`, `loading`, `asset-resolver`,
+`locale`) are read when the viewer is
 created. To change any of them, remount the component — for example with a
 `:key`.
 

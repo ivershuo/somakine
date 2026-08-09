@@ -65,10 +65,13 @@ interface SomakineViewerProps {
   background?: string | null;
   initialViewDirection?: readonly [number, number, number];
   initialViewUp?: readonly [number, number, number];
+  initialVisibleStructureIds?: readonly StructureId[];
+  loading?: ViewerLoadingOptions;
   assetResolver?: AssetResolver;
   onSelection?: (selection: ViewerSelection) => void;
   onSelectionGroup?: (selections: ViewerSelectionGroup) => void;
   onStateChange?: (state: ViewerState) => void;
+  onAssetProgress?: (progress: ViewerAssetProgress) => void;
   onError?: (error: unknown) => void;
   className?: string;
   style?: CSSProperties;
@@ -83,6 +86,8 @@ interface SomakineViewerProps {
 | `background` | `string \| null` | Clear colour (hex), or `null` for a transparent canvas. |
 | `initialViewDirection` | `[number, number, number]` | Initial camera direction in the pack coordinate system. |
 | `initialViewUp` | `[number, number, number]` | Camera up axis in the pack coordinate system. |
+| `initialVisibleStructureIds` | `readonly StructureId[]` | Initial semantic subset; with `loading.mode: "visible"`, only this subset loads initially. |
+| `loading` | `ViewerLoadingOptions` | Demand-driven mode and asset concurrency. |
 | `assetResolver` | `AssetResolver` | Custom GLB byte resolver. The default resolver fetches `asset.uri`. |
 | `className` | `string` | Host element class (default `"somakine-host"`). |
 | `style` | `CSSProperties` | Host element inline style. Must provide a height. |
@@ -105,6 +110,7 @@ interface SomakineViewerHandle {
   focusStructure(id: StructureId, options?: StructureSelectionOptions): void;
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
+  preloadStructures(ids: readonly StructureId[]): Promise<void>;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   showBody(): void;
   reset(): void;
@@ -132,6 +138,8 @@ viewer.current?.reset();
   multi-select and clears (empty array). Mirrors `onSelectionGroup`.
 - `onStateChange(state)` — fires for every lifecycle state transition
   (`phase` + `message`). Use it to drive a loading indicator and `aria-busy`.
+- `onAssetProgress(progress)` — fires for asset queue phases (`queued`,
+  `fetching`, `decoding`, `ready`, `error`).
 - `onError(error)` — fires when `createSomakine` rejects for a reason other than
   unmounting (for example WebGL initialization failure or an asset hash
   mismatch). Aborts caused by unmount are swallowed.
@@ -147,7 +155,8 @@ The viewer is created in a mount `useEffect` and disposed in its cleanup. An
 re-invocation, so the component is safe under double-invoke.
 
 Creation-time props (`dataset`, `background`, `initialViewDirection`,
-`initialViewUp`, `assetResolver`, `locale`) are read when the viewer is created.
+`initialViewUp`, `initialVisibleStructureIds`, `loading`, `assetResolver`,
+`locale`) are read when the viewer is created.
 To change any of them, remount the component — for example by changing its
 `key`. Callback props are forwarded through a ref, so they can change between
 renders without recreating the viewer.

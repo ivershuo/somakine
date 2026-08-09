@@ -43,15 +43,19 @@ labels, panels, and educational content.
 | `background` | `string \| null` | Clear colour, or `null` for transparent. |
 | `initialViewDirection` | `[number, number, number]` | Initial camera direction. |
 | `initialViewUp` | `[number, number, number]` | Camera up axis. |
+| `initialVisibleStructureIds` | `readonly StructureId[]` | Initial semantic subset; with `loading.mode: "visible"`, only this subset loads initially. |
+| `loading` | `ViewerLoadingOptions` | Demand-driven mode and asset concurrency. |
 | `assetResolver` | `AssetResolver` | Custom GLB byte resolver. |
 | `onSelection` | `(selection) => void` | Fires for a single selection. |
 | `onSelectionGroup` | `(selections) => void` | Fires for every selection change. |
 | `onStateChange` | `(state) => void` | Lifecycle state transitions. |
+| `onAssetProgress` | `(progress) => void` | Per-asset loading phases and aggregate progress. |
 | `onError` | `(error) => void` | Creation failure (not unmount). |
 | `className` | `string` | Host element class. |
 | `style` | `CSSProperties` | Host element style; must provide a height. |
 
-Creation-time props (`dataset`, `background`, `initialView*`, `assetResolver`,
+Creation-time props (`dataset`, `background`, `initialView*`,
+`initialVisibleStructureIds`, `loading`, `assetResolver`,
 `locale`) are read when the viewer is created. To change them, remount the
 component — for example by changing its `key`.
 
@@ -65,6 +69,7 @@ viewer.current?.setLocale("zh-CN");
 viewer.current?.setInteractionMode("pan");
 viewer.current?.selectStructure("femur");
 viewer.current?.focusRegion("lower-limb");
+await viewer.current?.preloadStructures(["somakine:structure:femur"]);
 viewer.current?.reset();
 ```
 

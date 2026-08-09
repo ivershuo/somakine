@@ -3,8 +3,29 @@ import { webcrypto } from "node:crypto";
 import test from "node:test";
 import * as THREE from "three";
 import { assertSelfContainedGlb, applySideVisibility, calculateViewFit, combineStructureSides, createPrimitiveObject, disposeObject3D, findGltfNode, matchesSide, normalizeViewVector, pickStructureHit, structureHighlightObjects, verifyAssetBytes, visibleStructureHits } from "@somakine/viewer";
+import { AssetLoadQueue } from "../packages/viewer/dist/loading.js";
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
+
+test("asset loading queue de-duplicates work and caps active jobs", async () => {
+  const queue = new AssetLoadQueue({ concurrency: 2 });
+  let active = 0;
+  let maximumActive = 0;
+  let calls = 0;
+  const load = (key) => queue.enqueue(key, async () => {
+    calls += 1;
+    active += 1;
+    maximumActive = Math.max(maximumActive, active);
+    await new Promise((resolve) => setTimeout(resolve, 2));
+    active -= 1;
+    return key;
+  });
+
+  const values = await Promise.all([load("a"), load("a"), load("b"), load("c"), load("d")]);
+  assert.deepEqual(values, ["a", "a", "b", "c", "d"]);
+  assert.equal(calls, 4);
+  assert.equal(maximumActive, 2);
+});
 
 test("primitive renderer constructs disposable Three.js geometry", () => {
   const object = createPrimitiveObject({
@@ -162,6 +183,21 @@ test("picking skips hits on hidden structures and takes the nearest visible one"
   assert.equal(pickStructureHit([muscle, bone], () => false), undefined);
   // Hits without a structure id (decorations, controls) are ignored.
   assert.equal(pickStructureHit([pickHit(), bone], () => true).structureId, "somakine:structure:femur");
+});
+
+test("picking skips hit objects hidden by themselves or an ancestor", () => {
+  const hidden = new THREE.Object3D();
+  hidden.userData.structureId = "somakine:structure:femur";
+  hidden.visible = false;
+  assert.equal(pickStructureHit([{ object: hidden }], () => true), undefined);
+  assert.deepEqual(visibleStructureHits([{ object: hidden, distance: 1 }], () => true), []);
+
+  const hiddenParent = new THREE.Group();
+  hiddenParent.visible = false;
+  const child = new THREE.Object3D();
+  child.userData.structureId = "somakine:structure:femur";
+  hiddenParent.add(child);
+  assert.deepEqual(visibleStructureHits([{ object: child, distance: 1 }], () => true), []);
 });
 
 test("visibleStructureHits keeps occluded structures and deduplicates per side", () => {

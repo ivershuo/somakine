@@ -59,7 +59,11 @@
             <div id="viewer-loading" class="viewer-loading" aria-hidden="false">
               <div class="viewer-loading-card">
                 <span class="viewer-spinner" aria-hidden="true"></span>
-                <span>Loading anatomy…</span>
+                <div class="viewer-loading-copy">
+                  <span id="viewer-loading-label">Loading anatomy…</span>
+                  <progress id="viewer-progress" class="viewer-progress" max="1" value="0" aria-label="Asset loading progress"></progress>
+                  <span id="viewer-loading-progress" class="viewer-loading-progress" aria-live="polite">Preparing assets…</span>
+                </div>
               </div>
             </div>
           </div>
@@ -99,12 +103,18 @@
             </div>
             <pre><code><span class="code-keyword">const</span> viewer = <span class="code-keyword">await</span> createSomakine(container, {
   dataset,
+  initialVisibleStructureIds,
+  loading: { mode: <span class="code-string">"visible"</span>, concurrency: <span class="code-number">3</span> },
   accessibleLabel: <span class="code-string">"Interactive body model"</span>,
+  onAssetProgress: ({ completed, total }) =&gt; {
+    console.log(<span class="code-string">`Loaded ${completed}/${total} assets`</span>);
+  },
   onSelection: ({ structure }) =&gt; {
     console.log(structure.id);
   },
 });
 
+<span class="code-keyword">await</span> viewer.preloadStructures(nextStructureIds); <span class="code-comment">// warm a likely next view</span>
 viewer.setLayer(<span class="code-string">"muscle"</span>);
 viewer.selectStructure(structureId);
 viewer.selectStructure(structureId, { side: <span class="code-string">"left"</span> }); <span class="code-comment">// one side of a paired structure</span>
@@ -131,10 +141,13 @@ viewer.setLayerStyle(<span class="code-string">"muscle"</span>, { opacity: <span
               <div><dt><code>setLayerStyle(type, style | null)</code></dt><dd>Apply a colour/opacity style to every structure of a type — e.g. ghost all muscles so the tissue underneath shows through.</dd></div>
               <div><dt><code>pickAt(clientX, clientY)</code></dt><dd>All visible structures under a screen point, nearest first, including occluded ones — build a picker that reaches past overlapping muscles.</dd></div>
               <div><dt><code>initialVisibleStructureIds</code></dt><dd>Create option: render only this structure set on load — e.g. bones plus primary muscles — without a show-then-filter flash.</dd></div>
+              <div><dt><code>loading: { mode, concurrency }</code></dt><dd>Use <code>mode: "visible"</code> for demand-driven loading and bound active fetch, verification, and GLB decode jobs with <code>concurrency</code>.</dd></div>
+              <div><dt><code>onAssetProgress(progress)</code></dt><dd>Observe de-duplicated asset lifecycle events and cumulative cached progress for a host-owned loading UI.</dd></div>
+              <div><dt><code>preloadStructures(ids)</code></dt><dd>Warm the geometry for a likely next interaction without changing the current visibility or selection.</dd></div>
               <div><dt><code>showBody() · reset()</code></dt><dd>Restore the complete framed model and initial camera.</dd></div>
               <div><dt><code>dispose()</code></dt><dd>Release controls, listeners, renderer, and loaded resources.</dd></div>
             </dl>
-            <p class="api-options"><code>options</code> accepts the data pack, accessibility label, view vectors, abort signal, asset resolver, callbacks, canvas background, and an initial visible structure set. Public types include <code>ViewerSelection</code>, <code>ViewerSelectionGroup</code>, <code>ViewerState</code>, <code>ViewerPhase</code>, <code>InteractionMode</code>, <code>StructureStyle</code>, <code>StructureSide</code>, <code>LateralSide</code>, <code>StructureSelectionOptions</code>, <code>StructureSelectionEntry</code>, <code>StructurePick</code>, <code>StructureHit</code>, <code>CreateSomakineOptions</code>, <code>SomakineViewer</code>, <code>ViewFit</code>, <code>AssetResolver</code>, and <code>Asset</code>. Utilities: <code>calculateViewFit</code> · <code>normalizeViewVector</code> · <code>createPrimitiveObject</code> · <code>findGltfNode</code> · <code>defaultAssetResolver</code> · <code>verifyAssetBytes</code> · <code>assertSelfContainedGlb</code> · <code>disposeObject3D</code> · <code>combineStructureSides</code> · <code>matchesSide</code> · <code>structureHighlightObjects</code> · <code>applySideVisibility</code> · <code>pickStructureHit</code> · <code>visibleStructureHits</code>.</p>
+            <p class="api-options"><code>options</code> accepts the data pack, accessibility label, view vectors, abort signal, asset resolver, loading mode/concurrency, progress/state/selection callbacks, canvas background, and an initial visible structure set. Public types include <code>ViewerSelection</code>, <code>ViewerSelectionGroup</code>, <code>ViewerState</code>, <code>ViewerPhase</code>, <code>ViewerLoadingOptions</code>, <code>ViewerAssetProgress</code>, <code>InteractionMode</code>, <code>StructureStyle</code>, <code>StructureSide</code>, <code>LateralSide</code>, <code>StructureSelectionOptions</code>, <code>StructureSelectionEntry</code>, <code>StructurePick</code>, <code>StructureHit</code>, <code>CreateSomakineOptions</code>, <code>SomakineViewer</code>, <code>ViewFit</code>, <code>AssetResolver</code>, and <code>Asset</code>. Utilities: <code>calculateViewFit</code> · <code>normalizeViewVector</code> · <code>createPrimitiveObject</code> · <code>findGltfNode</code> · <code>defaultAssetResolver</code> · <code>verifyAssetBytes</code> · <code>assertSelfContainedGlb</code> · <code>disposeObject3D</code> · <code>combineStructureSides</code> · <code>matchesSide</code> · <code>structureHighlightObjects</code> · <code>applySideVisibility</code> · <code>pickStructureHit</code> · <code>visibleStructureHits</code>.</p>
           </article>
         </div>
 

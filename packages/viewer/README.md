@@ -16,6 +16,16 @@ const viewer = await createSomakine(container, {
 
 viewer.setLocale("zh-CN");
 viewer.setInteractionMode("pan");
+
+// Demand-driven startup for hosts that know an initial semantic subset.
+const lazyViewer = await createSomakine(container, {
+  dataset,
+  accessibleLabel: "Interactive body model",
+  initialVisibleStructureIds: initialStructureIds,
+  loading: { mode: "visible", concurrency: 3 },
+  onAssetProgress(progress) {},
+});
+await lazyViewer.preloadStructures(nextStructureIds);
 ```
 
 The host owns controls, navigation, labels, panels, and educational content.
@@ -39,6 +49,13 @@ const viewer = await createSomakine(container, {
 
 `resolvePackAsset` remains host-owned so local files, package assets, and
 authenticated storage can use the same verified rendering contract.
+
+Loading is asset-level and de-duplicated across structures. `loading.mode` is
+`"eager"` by default; `"visible"` loads the initial visible structures and
+automatically loads missing geometry for visibility/focus operations. The
+concurrency limit bounds resolver, verification, and GLB parse jobs. Three.js
+scene construction remains on the main thread in P0; worker/WASM decoding needs
+a separate transferable scene representation.
 
 `selectStructure` keeps the current visibility set and applies a distinct
 selection style; pass `{ side }` to highlight only one side of a paired

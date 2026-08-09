@@ -11,6 +11,8 @@ import type {
   ViewerSelection,
   ViewerSelectionGroup,
   ViewerState,
+  ViewerAssetProgress,
+  ViewerLoadingOptions,
 } from "@somakine/viewer";
 
 /**
@@ -35,6 +37,10 @@ export interface SomakineViewerProps {
   initialViewDirection?: readonly [number, number, number];
   /** Camera up axis in the pack's coordinate system. */
   initialViewUp?: readonly [number, number, number];
+  /** Structures to show initially; with `loading.mode: "visible"`, only these structures load initially. */
+  initialVisibleStructureIds?: readonly StructureId[];
+  /** Demand-driven loading and asset-level concurrency controls. */
+  loading?: ViewerLoadingOptions;
   /** Custom asset byte resolver for GLB data packs. */
   assetResolver?: AssetResolver;
   /** Called when exactly one structure is selected or re-selected. */
@@ -43,6 +49,8 @@ export interface SomakineViewerProps {
   onSelectionGroup?: (selections: ViewerSelectionGroup) => void;
   /** Called for every viewer lifecycle state transition. */
   onStateChange?: (state: ViewerState) => void;
+  /** Called for each asset loading phase. */
+  onAssetProgress?: (progress: ViewerAssetProgress) => void;
   /** Called when viewer creation fails for a reason other than unmounting. */
   onError?: (error: unknown) => void;
   /** Class name applied to the host element. */
@@ -74,6 +82,7 @@ export interface SomakineViewerHandle {
   focusStructure(id: StructureId, options?: StructureSelectionOptions): void;
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
+  preloadStructures(ids: readonly StructureId[]): Promise<void>;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   showBody(): void;
   reset(): void;
@@ -95,4 +104,6 @@ export type {
   ViewerSelection,
   ViewerSelectionGroup,
   ViewerState,
+  ViewerAssetProgress,
+  ViewerLoadingOptions,
 };

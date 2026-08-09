@@ -10,6 +10,8 @@ import type {
   ViewerSelection,
   ViewerSelectionGroup,
   ViewerState,
+  ViewerAssetProgress,
+  ViewerLoadingOptions,
 } from "@somakine/viewer";
 
 /**
@@ -32,6 +34,7 @@ export interface SomakineViewerHandle {
   focusStructure(id: StructureId, options?: StructureSelectionOptions): void;
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
+  preloadStructures(ids: readonly StructureId[]): Promise<void>;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   showBody(): void;
   reset(): void;
@@ -53,4 +56,6 @@ export type {
   ViewerSelection,
   ViewerSelectionGroup,
   ViewerState,
+  ViewerAssetProgress,
+  ViewerLoadingOptions,
 };

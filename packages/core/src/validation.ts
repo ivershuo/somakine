@@ -142,8 +142,9 @@ function validateStructures(items: unknown[], regionIds: Set<string>, sourceIds:
     stringRecord(item.externalIds, `${path}.externalIds`, issue);
     references(item.sourceIds, sourceIds, `${path}.sourceIds`, issue, true);
     enumValue(item.reviewState, REVIEW_STATES, `${path}.reviewState`, issue);
-    if (item.groups !== undefined && (!Array.isArray(item.groups) || item.groups.some((group) => typeof group !== "string" || group.length === 0))) {
-      issue("invalid_type", `${path}.groups`, "groups must be an array of non-empty strings");
+    const groups = item.groups;
+    if (groups !== undefined && (!Array.isArray(groups) || groups.length !== new Set(groups).size || groups.some((group) => typeof group !== "string" || group.length === 0))) {
+      issue("invalid_type", `${path}.groups`, "groups must be an array of unique non-empty strings");
     }
   });
   return { ids, laterality };

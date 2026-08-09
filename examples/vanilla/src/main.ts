@@ -1,6 +1,11 @@
 import "./style.css";
 import { SomakineCatalog, type RegionId, type StructureId, type StructureType } from "@somakine/core";
-import { createSomakine, type InteractionMode, type ViewerSelection } from "@somakine/viewer";
+import {
+  createSomakine,
+  type InteractionMode,
+  type ViewerAssetProgress,
+  type ViewerSelection,
+} from "@somakine/viewer";
 import { bodyParts3DMusculoskeletal } from "@somakine/bodyparts3d-musculoskeletal";
 
 void main().catch((error: unknown) => {
@@ -10,10 +15,15 @@ void main().catch((error: unknown) => {
 
 async function main(): Promise<void> {
 const catalog = new SomakineCatalog(bodyParts3DMusculoskeletal);
-// Default render: every non-muscle structure plus the curated primary muscles.
-// The full muscle set stays reachable through the viewer API (e.g. setVisible,
-// setLayer, setLayerStyle) without a "show everything, then filter" flash.
-const primaryMuscleIds = catalog.structures({ type: "muscle", groups: ["primary"] }).map((s) => s.id);
+// Default render: every renderable non-muscle structure plus the curated
+// primary muscles. The rest stays unloaded until a host action needs it.
+const initialVisibleStructureIds = catalog.structures()
+  .filter((structure) => {
+    const mode = catalog.representation(structure.id)?.mode;
+    return (mode === "direct" || mode === "compound")
+      && (structure.type !== "muscle" || structure.groups?.includes("primary") === true);
+  })
+  .map((structure) => structure.id);
 const viewerHost = required<HTMLElement>("viewer");
 const localeSelect = required<HTMLSelectElement>("locale");
 const regionSelect = required<HTMLSelectElement>("region");
@@ -24,6 +34,9 @@ const resetButton = required<HTMLButtonElement>("reset");
 const demoSideButton = required<HTMLButtonElement>("demo-side");
 const status = required<HTMLElement>("status");
 const viewerLoading = required<HTMLElement>("viewer-loading");
+const viewerLoadingLabel = required<HTMLElement>("viewer-loading-label");
+const viewerLoadingProgress = required<HTMLElement>("viewer-loading-progress");
+const viewerProgress = required<HTMLProgressElement>("viewer-progress");
 const viewerHelp = required<HTMLElement>("viewer-help");
 const selectionTitle = required<HTMLElement>("selection-title");
 const selectionId = required<HTMLElement>("selection-id");
@@ -50,17 +63,20 @@ const viewer = await createSomakine(viewerHost, {
   initialViewUp: [0, 0, 1],
   // Let the host surface carry the model instead of introducing a second dark canvas.
   background: null,
-  initialVisibleStructureIds: [
-    ...bodyParts3DMusculoskeletal.structures.filter((s) => s.type !== "muscle").map((s) => s.id),
-    ...primaryMuscleIds,
-  ],
+  initialVisibleStructureIds,
+  // Keep network, verification, and GLB decoding bounded for host devices.
+  loading: { mode: "visible", concurrency: 3 },
   accessibleLabel: "Interactive BodyParts3D musculoskeletal model",
   onStateChange(next) {
     status.textContent = next.message;
+    viewerLoadingLabel.textContent = next.message;
     const loading = next.phase === "loading";
     viewerHost.setAttribute("aria-busy", String(loading));
     viewerLoading.hidden = !loading;
     viewerLoading.setAttribute("aria-hidden", String(!loading));
+  },
+  onAssetProgress(progress) {
+    updateAssetProgress(progress);
   },
   onSelection(selection) {
     handleSelection(selection);
@@ -97,7 +113,6 @@ localeSelect.addEventListener("change", () => {
   layerFilter = null;
   muscleFilter = "primary";
   renderControls();
-  viewer.reset();
   applyFilters();
   clearSelection();
   setViewerAccessibility();
@@ -117,11 +132,10 @@ structureSelect.addEventListener("change", () => {
 resetButton.addEventListener("click", () => {
   regionFilter = "body";
   layerFilter = null;
-  muscleFilter = "primary";
+  muscleFilter = "all";
   clearSelection();
   renderControls();
   viewer.reset();
-  applyFilters();
 });
 
 demoSideButton.addEventListener("click", () => {
@@ -245,6 +259,22 @@ function applyFilters(): void {
     .filter((structure) => structure.type !== "muscle" || muscleFilter === "all" || (structure.groups?.includes("primary") ?? false))
     .map((structure) => structure.id);
   viewer.setVisible(visibleIds);
+}
+
+function updateAssetProgress(progress: ViewerAssetProgress): void {
+  viewerProgress.max = Math.max(progress.total, 1);
+  viewerProgress.value = progress.completed;
+  if (progress.total === 0) {
+    viewerLoadingProgress.textContent = locale === "zh-CN" ? "准备资源…" : "Preparing assets…";
+    return;
+  }
+  const loaded = locale === "zh-CN"
+    ? `已加载 ${progress.completed}/${progress.total} 个资源`
+    : `${progress.completed}/${progress.total} assets loaded`;
+  const phase = progress.phase === "error"
+    ? (locale === "zh-CN" ? " · 资源加载失败" : " · asset failed")
+    : "";
+  viewerLoadingProgress.textContent = `${loaded}${phase}`;
 }
 
 function clearSelection(): void {

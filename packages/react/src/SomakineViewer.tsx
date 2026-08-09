@@ -47,6 +47,7 @@ function createViewerHandle(
     setVisible: (ids, options) => {
       viewer.current?.setVisible(ids, options);
     },
+    preloadStructures: (ids) => viewer.current?.preloadStructures(ids) ?? Promise.resolve(),
     setStructureStyle: (id, style, options) => {
       viewer.current?.setStructureStyle(id, style, options);
     },
@@ -106,14 +107,19 @@ export const SomakineViewer = forwardRef<SomakineViewerHandle, SomakineViewerPro
         onStateChange: (state) => {
           propsRef.current.onStateChange?.(state);
         },
+        onAssetProgress: (progress) => {
+          propsRef.current.onAssetProgress?.(progress);
+        },
       };
       // Optional value props are assigned only when defined so the viewer's own
       // defaults apply otherwise (and to respect `exactOptionalPropertyTypes`).
-      const { locale, background, initialViewDirection, initialViewUp, assetResolver } = propsRef.current;
+      const { locale, background, initialViewDirection, initialViewUp, initialVisibleStructureIds, loading, assetResolver } = propsRef.current;
       if (locale !== undefined) options.locale = locale;
       if (background !== undefined) options.background = background;
       if (initialViewDirection) options.initialViewDirection = initialViewDirection;
       if (initialViewUp) options.initialViewUp = initialViewUp;
+      if (initialVisibleStructureIds) options.initialVisibleStructureIds = initialVisibleStructureIds;
+      if (loading) options.loading = loading;
       if (assetResolver) options.assetResolver = assetResolver;
 
       createSomakine(host, options)
