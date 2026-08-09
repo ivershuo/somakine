@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import test from "node:test";
 import * as THREE from "three";
-import { assertSelfContainedGlb, applySideVisibility, calculateViewFit, combineStructureSides, createPrimitiveObject, disposeObject3D, findGltfNode, matchesSide, normalizeViewVector, pickStructureHit, structureHighlightObjects, verifyAssetBytes } from "@somakine/viewer";
+import { assertSelfContainedGlb, applySideVisibility, calculateViewFit, combineStructureSides, createPrimitiveObject, disposeObject3D, findGltfNode, matchesSide, normalizeViewVector, pickStructureHit, structureHighlightObjects, verifyAssetBytes, visibleStructureHits } from "@somakine/viewer";
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 
@@ -163,6 +163,36 @@ test("picking skips hits on hidden structures and takes the nearest visible one"
   // Hits without a structure id (decorations, controls) are ignored.
   assert.equal(pickStructureHit([pickHit(), bone], () => true).structureId, "somakine:structure:femur");
 });
+
+test("visibleStructureHits keeps occluded structures and deduplicates per side", () => {
+  const bone = pickHit("somakine:structure:femur");
+  const muscle = pickHit("somakine:structure:deltoid");
+  // Hidden muscle is skipped in favour of the visible bone behind it.
+  assert.deepEqual(
+    visibleStructureHits([muscle, bone], (id) => id === "somakine:structure:femur").map((h) => h.structureId),
+    ["somakine:structure:femur"],
+  );
+  // Both visible: reported nearest-first, including the occluded one.
+  assert.deepEqual(visibleStructureHits([muscle, bone], () => true).map((h) => h.structureId), [
+    "somakine:structure:deltoid",
+    "somakine:structure:femur",
+  ]);
+  // Duplicate hits for the same structure-and-side collapse to the nearest.
+  assert.deepEqual(visibleStructureHits([muscle, muscle, bone], () => true).map((h) => h.structureId), [
+    "somakine:structure:deltoid",
+    "somakine:structure:femur",
+  ]);
+  // But left and right sides of one paired structure stay distinct picks.
+  const left = sideHit("somakine:structure:humerus", "left");
+  const right = sideHit("somakine:structure:humerus", "right");
+  assert.equal(visibleStructureHits([left, right], () => true).length, 2);
+  // Hits without a structure id (decorations, controls) are ignored.
+  assert.equal(visibleStructureHits([pickHit(), bone], () => true).length, 1);
+});
+
+function sideHit(structureId, side) {
+  return { object: { userData: { structureId, somakineSide: side } } };
+}
 
 function pickHit(structureId) {
   return { object: { userData: structureId ? { structureId } : {} } };

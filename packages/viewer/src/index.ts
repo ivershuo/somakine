@@ -35,6 +35,20 @@ export interface ViewerSelection {
 
 export type ViewerSelectionGroup = readonly ViewerSelection[];
 
+/**
+ * One visible structure under a point, from {@link SomakineViewer.pickAt}.
+ * Multiple picks (nearest first) let a host implement occlusion-aware picking —
+ * cycling through or listing the structures covered by the one on top.
+ */
+export interface StructurePick {
+  structure: Structure;
+  label: string;
+  coverage: CoverageMode;
+  side: StructureSide;
+  /** Raycast distance in world units; lower is nearer the camera. */
+  distance: number;
+}
+
 interface HighlightTarget {
   object: THREE.Object3D;
   structureId: StructureId;
@@ -90,6 +104,13 @@ export interface CreateSomakineOptions {
   initialViewDirection?: readonly [number, number, number];
   /** Up axis used by OrbitControls in the pack's coordinate system. */
   initialViewUp?: readonly [number, number, number];
+  /**
+   * Structures visible immediately on load; everything else starts hidden.
+   * Lets a host default to a curated subset (e.g. only primary muscles)
+   * without a "show everything, then filter" flash. Ids with no geometry
+   * (context/unavailable) are ignored. Omit to show the whole body.
+   */
+  initialVisibleStructureIds?: readonly StructureId[];
   signal?: AbortSignal;
   assetResolver?: AssetResolver;
   onSelection?: (selection: ViewerSelection) => void;
@@ -113,6 +134,18 @@ export interface SomakineViewer {
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
+  /**
+   * Apply a style to every structure of a type (e.g. ghost all muscles with
+   * `{ opacity: 0.2, transparent: true }` so underlying tissue shows through).
+   * `null` resets the whole type to its base appearance.
+   */
+  setLayerStyle(type: StructureType, style: StructureStyle | null): void;
+  /**
+   * All visible structures under a screen point, nearest first. Occluded
+   * structures are included, so a host can build a picker that reaches past
+   * overlapping muscles. Does not change selection.
+   */
+  pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
   reset(): void;
   dispose(): void;
@@ -264,6 +297,38 @@ export function pickStructureHit(
   return undefined;
 }
 
+/** A visible raycast hit narrowed to its structure, keeping its distance. */
+export interface StructureHit {
+  object: THREE.Object3D;
+  structureId: StructureId;
+  distance: number;
+}
+
+/**
+ * All visible hits for occlusion-aware picking, deduplicated per
+ * structure-and-side and ordered nearest-first (raycast order). Hits on
+ * structures hidden by `setLayer`/`setVisible`/`focus*` and hits without a
+ * structure id are skipped; occluded-but-visible structures are kept so a host
+ * can cycle through or list what lies beneath overlapping muscles.
+ */
+export function visibleStructureHits(
+  hits: ReadonlyArray<THREE.Intersection>,
+  isVisible: (id: StructureId) => boolean,
+): StructureHit[] {
+  const result: StructureHit[] = [];
+  const seen = new Set<string>();
+  for (const hit of hits) {
+    const id = hit.object?.userData?.structureId as StructureId | undefined;
+    if (typeof id !== "string" || !isVisible(id)) continue;
+    const side = hit.object.userData.somakineSide as StructureSide | undefined;
+    const key = `${id}|${side ?? ""}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push({ object: hit.object, structureId: id, distance: hit.distance });
+  }
+  return result;
+}
+
 export async function createSomakine(container: HTMLElement, options: CreateSomakineOptions): Promise<SomakineViewer> {
   if (!(container instanceof HTMLElement)) throw new TypeError("Somakine container must be an HTMLElement");
   if (!options.accessibleLabel.trim()) throw new TypeError("Somakine accessibleLabel is required");
@@ -364,13 +429,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   const onContextMenu = (event: MouseEvent) => event.preventDefault();
   const onClick = (event: MouseEvent) => {
     if (pointerDragged) { pointerDragged = false; return }
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
-    raycaster.setFromCamera(pointer, camera);
-    // Three.js raycasting ignores `visible`, so skip hits on structures hidden
-    // by setLayer/setVisible/focus* and pick the nearest visible one instead.
-    const picked = pickStructureHit(raycaster.intersectObject(model, true), (id) => groups.get(id)?.visible === true);
+    const picked = pickVisibleHits(event.clientX, event.clientY)[0];
     if (picked) selectPickedObject(picked.object, picked.structureId, event.ctrlKey || event.metaKey);
   };
   canvas.addEventListener("pointerdown", onPointerDown);
@@ -407,10 +466,14 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
       model.add(group);
     }
     if (internalAbort.signal.aborted) throw abortError();
-    showBody();
-    frameObjects([...groups.values()], false);
+    restoreInstanceVisibility();
+    clearHighlight();
+    const initialVisible = options.initialVisibleStructureIds ? new Set(options.initialVisibleStructureIds) : null;
+    for (const [id, group] of groups) group.visible = initialVisible ? initialVisible.has(id) : true;
+    const visible = visibleGroups();
+    if (visible.length > 0) frameObjects(visible, false);
+    emitState(visible.length > 0 ? "ready" : "empty", "Anatomy ready");
     initialView = { position: camera.position.clone(), target: controls.target.clone() };
-    emitState("ready", "Anatomy ready");
     render();
   } catch (error) {
     const wasAborted = internalAbort.signal.aborted || (error instanceof DOMException && error.name === "AbortError");
@@ -432,6 +495,8 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     focusRegion,
     setVisible,
     setStructureStyle,
+    setLayerStyle,
+    pickAt,
     showBody,
     reset,
     dispose,
@@ -555,6 +620,32 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     render();
   }
 
+  function pickAt(clientX: number, clientY: number): readonly StructurePick[] {
+    ensureActive();
+    const picks: StructurePick[] = [];
+    for (const hit of pickVisibleHits(clientX, clientY)) {
+      const structure = catalog.structure(hit.structureId);
+      const representation = catalog.representation(hit.structureId);
+      if (!structure || !representation) continue;
+      picks.push({
+        structure,
+        label: catalog.label(structure.id, locale),
+        coverage: representation.mode,
+        side: combineStructureSides(sidesOfObjects([hit.object])),
+        distance: hit.distance,
+      });
+    }
+    return picks;
+  }
+
+  function pickVisibleHits(clientX: number, clientY: number): StructureHit[] {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return [];
+    pointer.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+    raycaster.setFromCamera(pointer, camera);
+    return visibleStructureHits(raycaster.intersectObject(model, true), (id) => groups.get(id)?.visible === true);
+  }
+
   function focusStructure(id: StructureId, selectionOptions?: StructureSelectionOptions): void {
     ensureActive();
     const structure = catalog.structure(id);
@@ -617,6 +708,19 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
 
   function setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void {
     ensureActive();
+    applyStructureStyle(id, style, options);
+    render();
+  }
+
+  function setLayerStyle(type: StructureType, style: StructureStyle | null): void {
+    ensureActive();
+    for (const id of groups.keys()) {
+      if (catalog.structure(id)?.type === type) applyStructureStyle(id, style);
+    }
+    render();
+  }
+
+  function applyStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void {
     const structure = catalog.structure(id);
     const representation = catalog.representation(id);
     if (!structure || !representation) return;
@@ -629,7 +733,6 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     }
     for (const object of targets) setHighlighted(object, false);
     for (const target of selectedTargets) if (target.structureId === id) setHighlightedTarget(target, true);
-    render();
   }
 
   function showBody(): void {

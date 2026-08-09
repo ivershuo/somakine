@@ -109,7 +109,9 @@ viewer.setLayer(<span class="code-string">"muscle"</span>);
 viewer.selectStructure(structureId);
 viewer.selectStructure(structureId, { side: <span class="code-string">"left"</span> }); <span class="code-comment">// one side of a paired structure</span>
 viewer.selectStructures([structureId, anotherStructureId]); <span class="code-comment">// IDs may span Regions</span>
-viewer.setStructureStyle(structureId, { color: <span class="code-string">"#e19a5b"</span> });</code></pre>
+viewer.setStructureStyle(structureId, { color: <span class="code-string">"#e19a5b"</span> });
+viewer.setLayerStyle(<span class="code-string">"muscle"</span>, { opacity: <span class="code-number">0.2</span>, transparent: <span class="code-keyword">true</span> }); <span class="code-comment">// ghost every muscle</span>
+<span class="code-keyword">const</span> underCursor = viewer.pickAt(event.clientX, event.clientY); <span class="code-comment">// occluded picks included</span></code></pre>
           </article>
 
           <article class="api-card api-reference">
@@ -126,10 +128,13 @@ viewer.setStructureStyle(structureId, { color: <span class="code-string">"#e19a5
               <div><dt><code>{ side: "left" | "right" }</code></dt><dd>Restrict select/focus/visible/style to one side of a paired structure; <code>ViewerSelection.side</code> reports the resolved side.</dd></div>
               <div><dt><code>onSelectionGroup(selections)</code></dt><dd>Receive the resolved selection records after a single or multi-structure highlight; canvas Ctrl/Cmd-click toggles picked meshes.</dd></div>
               <div><dt><code>setStructureStyle(id, style, options?)</code></dt><dd>Set a structure-specific colour, emissive, opacity, or surface style; a <code>{ side }</code> styles one side. Pass <code>null</code> to reset.</dd></div>
+              <div><dt><code>setLayerStyle(type, style | null)</code></dt><dd>Apply a colour/opacity style to every structure of a type — e.g. ghost all muscles so the tissue underneath shows through.</dd></div>
+              <div><dt><code>pickAt(clientX, clientY)</code></dt><dd>All visible structures under a screen point, nearest first, including occluded ones — build a picker that reaches past overlapping muscles.</dd></div>
+              <div><dt><code>initialVisibleStructureIds</code></dt><dd>Create option: render only this structure set on load — e.g. bones plus primary muscles — without a show-then-filter flash.</dd></div>
               <div><dt><code>showBody() · reset()</code></dt><dd>Restore the complete framed model and initial camera.</dd></div>
               <div><dt><code>dispose()</code></dt><dd>Release controls, listeners, renderer, and loaded resources.</dd></div>
             </dl>
-            <p class="api-options"><code>options</code> accepts the data pack, accessibility label, view vectors, abort signal, asset resolver, callbacks, and canvas background. Public types include <code>ViewerSelection</code>, <code>ViewerSelectionGroup</code>, <code>ViewerState</code>, <code>ViewerPhase</code>, <code>InteractionMode</code>, <code>StructureStyle</code>, <code>StructureSide</code>, <code>LateralSide</code>, <code>StructureSelectionOptions</code>, <code>StructureSelectionEntry</code>, <code>CreateSomakineOptions</code>, <code>SomakineViewer</code>, <code>ViewFit</code>, <code>AssetResolver</code>, and <code>Asset</code>. Utilities: <code>calculateViewFit</code> · <code>normalizeViewVector</code> · <code>createPrimitiveObject</code> · <code>findGltfNode</code> · <code>defaultAssetResolver</code> · <code>verifyAssetBytes</code> · <code>assertSelfContainedGlb</code> · <code>disposeObject3D</code> · <code>combineStructureSides</code> · <code>matchesSide</code> · <code>structureHighlightObjects</code> · <code>applySideVisibility</code> · <code>pickStructureHit</code>.</p>
+            <p class="api-options"><code>options</code> accepts the data pack, accessibility label, view vectors, abort signal, asset resolver, callbacks, canvas background, and an initial visible structure set. Public types include <code>ViewerSelection</code>, <code>ViewerSelectionGroup</code>, <code>ViewerState</code>, <code>ViewerPhase</code>, <code>InteractionMode</code>, <code>StructureStyle</code>, <code>StructureSide</code>, <code>LateralSide</code>, <code>StructureSelectionOptions</code>, <code>StructureSelectionEntry</code>, <code>StructurePick</code>, <code>StructureHit</code>, <code>CreateSomakineOptions</code>, <code>SomakineViewer</code>, <code>ViewFit</code>, <code>AssetResolver</code>, and <code>Asset</code>. Utilities: <code>calculateViewFit</code> · <code>normalizeViewVector</code> · <code>createPrimitiveObject</code> · <code>findGltfNode</code> · <code>defaultAssetResolver</code> · <code>verifyAssetBytes</code> · <code>assertSelfContainedGlb</code> · <code>disposeObject3D</code> · <code>combineStructureSides</code> · <code>matchesSide</code> · <code>structureHighlightObjects</code> · <code>applySideVisibility</code> · <code>pickStructureHit</code> · <code>visibleStructureHits</code>.</p>
           </article>
         </div>
 

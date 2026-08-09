@@ -10,6 +10,10 @@ void main().catch((error: unknown) => {
 
 async function main(): Promise<void> {
 const catalog = new SomakineCatalog(bodyParts3DMusculoskeletal);
+// Default render: every non-muscle structure plus the curated primary muscles.
+// The full muscle set stays reachable through the viewer API (e.g. setVisible,
+// setLayer, setLayerStyle) without a "show everything, then filter" flash.
+const primaryMuscleIds = catalog.structures({ type: "muscle", groups: ["primary"] }).map((s) => s.id);
 const viewerHost = required<HTMLElement>("viewer");
 const localeSelect = required<HTMLSelectElement>("locale");
 const regionSelect = required<HTMLSelectElement>("region");
@@ -34,6 +38,7 @@ let regionFilter: RegionId | "body" = "body";
 let layerFilter: StructureType | null = null;
 let selectedStructureId: StructureId | null = null;
 let interactionMode: InteractionMode = "rotate";
+let ghostMuscles = false;
 const viewer = await createSomakine(viewerHost, {
   dataset: bodyParts3DMusculoskeletal,
   locale,
@@ -42,6 +47,10 @@ const viewer = await createSomakine(viewerHost, {
   initialViewUp: [0, 0, 1],
   // Let the host surface carry the model instead of introducing a second dark canvas.
   background: null,
+  initialVisibleStructureIds: [
+    ...bodyParts3DMusculoskeletal.structures.filter((s) => s.type !== "muscle").map((s) => s.id),
+    ...primaryMuscleIds,
+  ],
   accessibleLabel: "Interactive BodyParts3D musculoskeletal model",
   onStateChange(next) {
     status.textContent = next.message;
@@ -56,6 +65,19 @@ const viewer = await createSomakine(viewerHost, {
   onSelectionGroup(selections) {
     if (selections.length !== 1) handleSelectionGroup(selections);
   },
+});
+
+// Demonstrate occlusion-aware picking: log the visible structures under the
+// cursor, nearest first, including ones covered by muscles on top. A host can
+// use pickAt to build a cycle/picker UI without changing the viewer selection.
+viewer.canvas.addEventListener("click", (event) => {
+  const picks = viewer.pickAt(event.clientX, event.clientY);
+  if (picks.length > 1) {
+    console.info(
+      "Under cursor:",
+      picks.map((pick) => `${pick.label}${pick.side === "none" ? "" : ` · ${pick.side}`} @ ${pick.distance.toFixed(2)}`),
+    );
+  }
 });
 
 renderControls();
@@ -131,11 +153,26 @@ function renderControls(): void {
       });
       layers.append(button);
     }
+    const ghost = document.createElement("button");
+    ghost.type = "button";
+    ghost.dataset.ghost = "";
+    ghost.setAttribute("aria-pressed", "false");
+    ghost.addEventListener("click", () => {
+      ghostMuscles = !ghostMuscles;
+      viewer.setLayerStyle("muscle", ghostMuscles ? { opacity: 0.2, transparent: true } : null);
+      renderControls();
+    });
+    layers.append(ghost);
   }
   const layerLabels = locale === "zh-CN"
     ? { all: "全部", bone: "骨骼", muscle: "肌肉", joint: "关节", ligament: "韧带", tendon: "肌腱" }
     : { all: "All", bone: "Bone", muscle: "Muscle", joint: "Joint", ligament: "Ligament", tendon: "Tendon" };
   for (const button of layers.querySelectorAll("button")) {
+    if (button.dataset.ghost !== undefined) {
+      button.textContent = locale === "zh-CN" ? "半透明肌肉" : "Ghost muscles";
+      button.setAttribute("aria-pressed", String(ghostMuscles));
+      continue;
+    }
     const key = button.dataset.layer as keyof typeof layerLabels;
     button.textContent = layerLabels[key];
     const type = key === "all" ? null : key as StructureType;

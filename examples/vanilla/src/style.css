@@ -533,6 +533,10 @@ pre code {
   color: var(--color-code-ink);
 }
 
+.code-number {
+  color: var(--color-code-ink);
+}
+
 .code-comment {
   color: var(--color-code-muted);
 }
