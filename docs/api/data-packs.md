@@ -8,7 +8,7 @@ need alongside `@somakine/core` or `@somakine/viewer`.
 ## `@somakine/musculoskeletal-basic`
 
 ```sh
-npm install @somakine/musculoskeletal-basic
+npm install @somakine/musculoskeletal-basic@alpha
 ```
 
 ```ts
@@ -21,7 +21,7 @@ examples. It is not an anatomical evidence source.
 ## `@somakine/bodyparts3d-musculoskeletal`
 
 ```sh
-npm install @somakine/bodyparts3d-musculoskeletal
+npm install @somakine/bodyparts3d-musculoskeletal@alpha
 ```
 
 ```ts

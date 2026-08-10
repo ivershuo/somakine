@@ -3,7 +3,7 @@
 A React component for the Somakine 3D anatomy viewer.
 
 ```sh
-npm install @somakine/core @somakine/viewer @somakine/react three
+npm install @somakine/react@alpha react three
 ```
 
 `react` and `three` are peer dependencies and must be installed by the host application.
@@ -50,6 +50,7 @@ labels, panels, and educational content.
 | `onSelectionGroup` | `(selections) => void` | Fires for every selection change. |
 | `onStateChange` | `(state) => void` | Lifecycle state transitions. |
 | `onAssetProgress` | `(progress) => void` | Per-asset loading phases and aggregate progress. |
+| `onStructureTransformChange` | `(change) => void` | Structure offset changes from host calls or move-mode gestures. |
 | `onError` | `(error) => void` | Creation failure (not unmount). |
 | `className` | `string` | Host element class. |
 | `style` | `CSSProperties` | Host element style; must provide a height. |
@@ -67,14 +68,17 @@ is ready (after `onStateChange` reports `phase: "ready"`).
 ```tsx
 viewer.current?.setLocale("zh-CN");
 viewer.current?.setInteractionMode("pan");
-viewer.current?.selectStructure("femur");
-viewer.current?.focusRegion("lower-limb");
+viewer.current?.selectStructure("somakine:structure:femur");
+viewer.current?.focusRegion("somakine:region:knee");
+viewer.current?.setExplode(0.5);
+viewer.current?.setInteractionMode("move");
 await viewer.current?.preloadStructures(["somakine:structure:femur"]);
 viewer.current?.reset();
 ```
 
-Remember that visibility operations (`setLayer`, `setVisible`, `focusStructure`,
-`focusRegion`, `showBody`, `reset`) clear highlighting without emitting a
-selection callback — clear your selection UI when calling them.
+`setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
+highlighting without emitting a selection callback. `focusStructure` is the
+selection-oriented exception: it isolates the target and emits its resolved
+selection.
 
 **API reference:** [docs/api/react.md](https://github.com/ivershuo/somakine/blob/main/docs/api/react.md)

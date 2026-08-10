@@ -6,6 +6,9 @@ import type {
   StructureSelectionEntry,
   StructureSelectionOptions,
   StructureSide,
+  StructureOffset,
+  StructureOffsetOptions,
+  StructureTransformChange,
   StructureStyle,
   ViewerSelection,
   ViewerSelectionGroup,
@@ -35,6 +38,9 @@ export interface SomakineViewerHandle {
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
   preloadStructures(ids: readonly StructureId[]): Promise<void>;
+  setExplode(amount: number): void;
+  setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
+  resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   showBody(): void;
   reset(): void;
@@ -51,6 +57,9 @@ export type {
   StructureSelectionEntry,
   StructureSelectionOptions,
   StructureSide,
+  StructureOffset,
+  StructureOffsetOptions,
+  StructureTransformChange,
   StructureStyle,
   StructureType,
   ViewerSelection,

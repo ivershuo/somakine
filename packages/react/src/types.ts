@@ -7,6 +7,9 @@ import type {
   StructureSelectionEntry,
   StructureSelectionOptions,
   StructureSide,
+  StructureOffset,
+  StructureOffsetOptions,
+  StructureTransformChange,
   StructureStyle,
   ViewerSelection,
   ViewerSelectionGroup,
@@ -51,6 +54,8 @@ export interface SomakineViewerProps {
   onStateChange?: (state: ViewerState) => void;
   /** Called for each asset loading phase. */
   onAssetProgress?: (progress: ViewerAssetProgress) => void;
+  /** Called when a host or move-mode gesture changes a structure offset. */
+  onStructureTransformChange?: (change: StructureTransformChange) => void;
   /** Called when viewer creation fails for a reason other than unmounting. */
   onError?: (error: unknown) => void;
   /** Class name applied to the host element. */
@@ -83,6 +88,9 @@ export interface SomakineViewerHandle {
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
   preloadStructures(ids: readonly StructureId[]): Promise<void>;
+  setExplode(amount: number): void;
+  setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
+  resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   showBody(): void;
   reset(): void;
@@ -99,6 +107,9 @@ export type {
   StructureSelectionEntry,
   StructureSelectionOptions,
   StructureSide,
+  StructureOffset,
+  StructureOffsetOptions,
+  StructureTransformChange,
   StructureStyle,
   StructureType,
   ViewerSelection,

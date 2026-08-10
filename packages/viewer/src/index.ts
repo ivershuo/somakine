@@ -16,6 +16,7 @@ import {
   type StructureId,
   type StructureType,
 } from "@somakine/core";
+import { buildExplosionPlan, type ExplosionTarget } from "./explode.js";
 import { AssetLoadQueue } from "./loading.js";
 
 export type StructureSide = "none" | "left" | "right" | "bilateral";
@@ -56,9 +57,36 @@ interface HighlightTarget {
   structureId: StructureId;
 }
 
+interface StructureDragSession {
+  pointerId: number;
+  structureId: StructureId;
+  side?: LateralSide;
+  targets: THREE.Object3D[];
+  parent: THREE.Object3D;
+  plane: THREE.Plane;
+  startPoint: THREE.Vector3;
+  startOffset: THREE.Vector3;
+  moved: boolean;
+}
+
 export type ViewerPhase = "loading" | "ready" | "selected" | "empty" | "error" | "disposed";
 
-export type InteractionMode = "rotate" | "pan";
+export type InteractionMode = "rotate" | "pan" | "move";
+
+export type StructureOffset = readonly [number, number, number];
+
+/** Options for moving a whole structure or one of its lateral instances. */
+export interface StructureOffsetOptions {
+  side?: LateralSide;
+}
+
+export interface StructureTransformChange {
+  structureId: StructureId;
+  /** The addressed side, or the resolved whole-structure side. */
+  side: StructureSide;
+  /** User-applied translation in the pack's coordinate system. */
+  offset: StructureOffset;
+}
 
 export interface StructureStyle {
   /** Six-digit hex colour applied to compatible mesh materials. */
@@ -142,6 +170,7 @@ export interface CreateSomakineOptions {
   onSelectionGroup?: (selections: ViewerSelectionGroup) => void;
   onStateChange?: (state: ViewerState) => void;
   onAssetProgress?: (progress: ViewerAssetProgress) => void;
+  onStructureTransformChange?: (change: StructureTransformChange) => void;
   /**
    * Canvas clear colour. Pass `null` when the host wants the canvas to inherit
    * its own surface colour through the renderer's alpha channel.
@@ -152,6 +181,7 @@ export interface CreateSomakineOptions {
 export interface SomakineViewer {
   readonly canvas: HTMLCanvasElement;
   setLocale(locale: string): void;
+  /** Set the primary pointer gesture: rotate/pan the camera, or move picked structures. */
   setInteractionMode(mode: InteractionMode): void;
   setLayer(type: StructureType | null): void;
   selectStructure(id: StructureId, options?: StructureSelectionOptions): void;
@@ -161,6 +191,12 @@ export interface SomakineViewer {
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
   /** Load the geometry needed by the listed direct, compound, or context structures. */
   preloadStructures(ids: readonly StructureId[]): Promise<void>;
+  /** Interpolate a cached, constraint-aware exploded layout for visible structures. Amount is normalized to [0, 1]. */
+  setExplode(amount: number): void;
+  /** Set a host/user translation without changing the data pack's authored transform. */
+  setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
+  /** Clear host/user translations. Omit ids to clear every structure without loading new geometry. */
+  resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   /**
    * Apply a style to every structure of a type (e.g. ghost all muscles with
@@ -454,6 +490,10 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   const sourceScenes = new Map<string, Promise<THREE.Object3D>>();
   const assetQueue = new AssetLoadQueue({ concurrency: loading.concurrency });
   const completedAssetIds = new Set<string>();
+  const basePositions = new WeakMap<THREE.Object3D, THREE.Vector3>();
+  const structureOffsets = new Map<string, THREE.Vector3>();
+  const explodeObjectOffsets = new Map<THREE.Object3D, THREE.Vector3>();
+  const contextStructuresByDirect = new Map<StructureId, StructureId[]>();
   const layerStyles = new Map<StructureType, StructureStyle | null>();
   const structureStyles = new Map<StructureId, {
     whole?: StructureStyle | null;
@@ -466,7 +506,20 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   let selectedTargets: HighlightTarget[] = [];
   let pointerDown: { x: number; y: number } | null = null;
   let pointerDragged = false;
+  let dragSession: StructureDragSession | null = null;
+  let explodeAmount = 0;
+  let explosionPlanDirty = true;
   let operationRevision = 0;
+
+  for (const structure of catalog.structures()) {
+    const representation = catalog.representation(structure.id);
+    if (representation?.mode !== "context") continue;
+    for (const directId of representation.contextStructureIds) {
+      const contexts = contextStructuresByDirect.get(directId) ?? [];
+      contexts.push(structure.id);
+      contextStructuresByDirect.set(directId, contexts);
+    }
+  }
 
   const onExternalAbort = () => internalAbort.abort(options.signal?.reason);
   const onInternalAbort = () => assetQueue.close(abortError());
@@ -479,21 +532,53 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   const onPointerDown = (event: PointerEvent) => {
     pointerDown = { x: event.clientX, y: event.clientY };
     pointerDragged = false;
+    if (interactionMode !== "move" || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const picked = pickVisibleHits(event.clientX, event.clientY)[0];
+    if (!picked) return;
+    const target = createDragSession(picked, event);
+    if (!target) return;
+    selectPickedObject(picked.object, picked.structureId, false);
+    dragSession = target;
+    controls.enabled = false;
+    event.preventDefault();
+    canvas.setPointerCapture?.(event.pointerId);
   };
   const onPointerMove = (event: PointerEvent) => {
+    if (dragSession?.pointerId === event.pointerId) {
+      const point = pointerPlaneIntersection(event.clientX, event.clientY, dragSession.plane);
+      if (!point) return;
+      if (Math.hypot(event.clientX - (pointerDown?.x ?? event.clientX), event.clientY - (pointerDown?.y ?? event.clientY)) > 5) {
+        pointerDragged = true;
+        dragSession.moved = true;
+        const start = dragSession.parent.worldToLocal(dragSession.startPoint.clone());
+        const current = dragSession.parent.worldToLocal(point);
+        const nextOffset = dragSession.startOffset.clone().add(current.sub(start));
+        setStructureOffsetVector(dragSession.structureId, nextOffset, dragSession.side, true);
+      }
+      event.preventDefault();
+      return;
+    }
     if (pointerDown && Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y) > 5) pointerDragged = true;
   };
-  const onPointerEnd = () => { pointerDown = null };
+  const onPointerEnd = (event: PointerEvent) => {
+    if (dragSession?.pointerId === event.pointerId) {
+      controls.enabled = true;
+      if (canvas.hasPointerCapture?.(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+      dragSession = null;
+      event.preventDefault();
+    }
+    pointerDown = null;
+  };
   const onContextMenu = (event: MouseEvent) => event.preventDefault();
   const onClick = (event: MouseEvent) => {
     if (pointerDragged) { pointerDragged = false; return }
     const picked = pickVisibleHits(event.clientX, event.clientY)[0];
     if (picked) selectPickedObject(picked.object, picked.structureId, event.ctrlKey || event.metaKey);
   };
-  canvas.addEventListener("pointerdown", onPointerDown);
-  canvas.addEventListener("pointermove", onPointerMove);
-  canvas.addEventListener("pointerup", onPointerEnd);
-  canvas.addEventListener("pointercancel", onPointerEnd);
+  canvas.addEventListener("pointerdown", onPointerDown, true);
+  canvas.addEventListener("pointermove", onPointerMove, true);
+  canvas.addEventListener("pointerup", onPointerEnd, true);
+  canvas.addEventListener("pointercancel", onPointerEnd, true);
   canvas.addEventListener("contextmenu", onContextMenu);
   canvas.addEventListener("click", onClick);
 
@@ -505,6 +590,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
       const group = new THREE.Group();
       group.name = structure.id;
       group.userData.structureId = structure.id;
+      basePositions.set(group, group.position.clone());
       groups.set(structure.id, group);
       model.add(group);
       renderableStructureIds.push(structure.id);
@@ -571,6 +657,9 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     focusRegion,
     setVisible,
     preloadStructures,
+    setExplode,
+    setStructureOffset,
+    resetStructureOffsets,
     setStructureStyle,
     setLayerStyle,
     pickAt,
@@ -587,7 +676,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
 
   function setInteractionMode(nextMode: InteractionMode): void {
     ensureActive();
-    if (nextMode !== "rotate" && nextMode !== "pan") throw new TypeError("Somakine interaction mode must be rotate or pan");
+    if (nextMode !== "rotate" && nextMode !== "pan" && nextMode !== "move") throw new TypeError("Somakine interaction mode must be rotate, pan, or move");
     interactionMode = nextMode;
     applyInteractionMode(controls, interactionMode);
     render();
@@ -646,10 +735,13 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
           object = cloneRenderable(selected);
         } else object = cloneRenderable(await loadGltf(asset, priority));
         applyTransform(object, instance.transform);
+        basePositions.set(object, object.position.clone());
         markStructure(object, id, instance.laterality);
         group.add(object);
       }
+      explosionPlanDirty = true;
       applyStoredStyles(id);
+      applyTransformsForStructure(id);
       loadedStructures.add(id);
       releaseUnusedSourceScenes(id);
     })().catch((error) => {
@@ -669,8 +761,216 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   function preloadStructures(ids: readonly StructureId[]): Promise<void> {
     ensureActive();
     return preloadStructureIds(ids, 5).then(() => {
-      if (!disposed) render();
+      if (disposed) return;
+      if (explodeAmount > 0 && explosionPlanDirty) applyExplodeToVisible();
+      render();
     });
+  }
+
+  function setExplode(amount: number): void {
+    ensureActive();
+    if (!Number.isFinite(amount) || amount < 0 || amount > 1) {
+      throw new TypeError("Somakine explode amount must be a finite number between 0 and 1");
+    }
+    explodeAmount = amount;
+    if (explodeAmount > 0 && explosionPlanDirty) applyExplodeToVisible();
+    else for (const id of renderableStructureIds) applyTransformsForStructure(id);
+    render();
+  }
+
+  function setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void {
+    ensureActive();
+    const vector = normalizeStructureOffset(offset);
+    setStructureOffsetVector(id, vector, options?.side, true);
+  }
+
+  function resetStructureOffsets(ids?: readonly StructureId[]): void {
+    ensureActive();
+    if (ids === undefined) structureOffsets.clear();
+    else {
+      const requested = new Set(ids);
+      for (const key of structureOffsets.keys()) {
+        const separator = key.indexOf("|");
+        if (separator >= 0 && requested.has(key.slice(0, separator) as StructureId)) structureOffsets.delete(key);
+      }
+    }
+    const targetIds = ids === undefined ? renderableStructureIds : ids;
+    for (const id of targetIds) applyTransformsForStructure(id);
+    render();
+  }
+
+  function setStructureOffsetVector(id: StructureId, offset: THREE.Vector3, side: LateralSide | undefined, notify: boolean): void {
+    const representation = catalog.representation(id);
+    if (!representation) return;
+    const resolvedSide = resolveOffsetSide(id, side);
+    const key = structureOffsetKey(id, resolvedSide);
+    if (offset.lengthSq() === 0) structureOffsets.delete(key);
+    else structureOffsets.set(key, offset.clone());
+    applyTransformsForStructure(id);
+    if (notify) {
+      options.onStructureTransformChange?.({
+        structureId: id,
+        side: transformSide(id, resolvedSide),
+        offset: [offset.x, offset.y, offset.z],
+      });
+    }
+    render();
+  }
+
+  function resolveOffsetSide(id: StructureId, side: LateralSide | undefined): LateralSide | undefined {
+    if (side === undefined) return undefined;
+    const representation = catalog.representation(id);
+    const instanceStructureIds = representation?.mode === "context" ? representation.contextStructureIds : [id];
+    return instanceStructureIds.some((structureId) => catalog.instancesFor(structureId)
+      .some((instance) => instance.laterality === side)) ? side : undefined;
+  }
+
+  function applyTransformsForStructure(id: StructureId): void {
+    const representation = catalog.representation(id);
+    if (!representation) return;
+    const targets = new Map<THREE.Object3D, string>();
+    for (const object of structureHighlightObjects(groups, id, representation, undefined)) {
+      targets.set(object, structureOffsetKey(id, undefined));
+    }
+    for (const side of ["left", "right"] as const) {
+      for (const object of structureHighlightObjects(groups, id, representation, side)) {
+        // A bilateral or non-lateral instance cannot be separated into one
+        // side; keep its whole-structure transform instead of applying both
+        // side offsets to the same object.
+        if (targets.has(object) || object.userData.somakineSide === "bilateral") continue;
+        targets.set(object, structureOffsetKey(id, side));
+      }
+    }
+    for (const [object, key] of targets) applyObjectOffset(object, key);
+    const group = groups.get(id);
+    if (!group) return;
+    for (const child of group.children) {
+      if (targets.has(child)) continue;
+      const base = basePositions.get(child);
+      if (!base) continue;
+      child.position.copy(base);
+      const explodeOffset = explodeObjectOffsets.get(child);
+      if (explodeOffset && explodeAmount > 0) child.position.addScaledVector(explodeOffset, explodeStrength());
+    }
+  }
+
+  function applyObjectOffset(object: THREE.Object3D, key: string): void {
+    const base = basePositions.get(object);
+    if (!base) return;
+    const separator = key.lastIndexOf("|");
+    const addressedId = key.slice(0, separator) as StructureId;
+    const addressedSide = key.slice(separator + 1);
+    const side = addressedSide === "left" || addressedSide === "right" ? addressedSide : undefined;
+    const ownerId = owningStructureId(object);
+    const offset = new THREE.Vector3();
+
+    addStoredOffset(offset, addressedId, side);
+    const explodeOffset = explodeObjectOffsets.get(object);
+    if (explodeOffset && explodeAmount > 0) offset.addScaledVector(explodeOffset, explodeStrength());
+    if (ownerId && ownerId !== addressedId) {
+      // A context operation addresses the direct group that owns its geometry.
+      // Combine both semantic addresses so the result does not depend on
+      // which one was loaded or transformed last.
+      addStoredOffset(offset, ownerId, side);
+    }
+    if (ownerId) {
+      // Whole offsets live on the owning group; side offsets live on the
+      // matching child. This prevents a context-wide offset from being added
+      // twice through every child while still preserving side-specific moves.
+      for (const contextId of contextStructuresByDirect.get(ownerId) ?? []) {
+        if (contextId !== addressedId) addStoredOffset(offset, contextId, side);
+      }
+    }
+    object.position.copy(base);
+    object.position.add(offset);
+  }
+
+  function addStoredOffset(target: THREE.Vector3, id: StructureId, side: LateralSide | undefined): void {
+    const offset = structureOffsets.get(structureOffsetKey(id, side));
+    if (offset) target.add(offset);
+  }
+
+  function owningStructureId(object: THREE.Object3D): StructureId | undefined {
+    let current: THREE.Object3D | null = object;
+    while (current && current.parent !== model) current = current.parent;
+    if (!current) return undefined;
+    const id = current.name as StructureId;
+    return groups.get(id) === current ? id : undefined;
+  }
+
+  function applyExplodeToVisible(): void {
+    explodeObjectOffsets.clear();
+    for (const id of renderableStructureIds) applyTransformsForStructure(id);
+    if (explodeAmount === 0) {
+      explosionPlanDirty = true;
+      return;
+    }
+    model.updateMatrixWorld(true);
+    const visible = visibleGroups();
+    if (visible.length === 0) return;
+    const bounds = new THREE.Box3();
+    const targetInputs: Array<Omit<ExplosionTarget, "lateralSign"> & {
+      object: THREE.Object3D;
+      center: THREE.Vector3;
+    }> = [];
+    for (const group of visible) {
+      const id = group.name as StructureId;
+      const structure = catalog.structure(id);
+      if (!structure) continue;
+      for (let index = 0; index < group.children.length; index += 1) {
+        const object = group.children[index]!;
+        if (!isObjectVisible(object)) continue;
+        const targetBounds = new THREE.Box3().setFromObject(object);
+        if (targetBounds.isEmpty()) continue;
+        const targetCenter = targetBounds.getCenter(new THREE.Vector3());
+        bounds.union(targetBounds);
+        targetInputs.push({
+          key: `${id}|${object.userData.somakineSide ?? "none"}|${index}`,
+          object,
+          bounds: targetBounds,
+          center: targetCenter,
+          regionId: structure.regionIds[0] ?? id,
+        });
+      }
+    }
+    if (bounds.isEmpty()) return;
+    const center = bounds.getCenter(new THREE.Vector3());
+    const bodyRadius = Math.max(bounds.getBoundingSphere(new THREE.Sphere()).radius, 0.01);
+    const targets: Array<ExplosionTarget & { object: THREE.Object3D }> = targetInputs.map((target) => ({
+      key: target.key,
+      object: target.object,
+      bounds: target.bounds,
+      regionId: target.regionId,
+      lateralSign: target.center.x < center.x - bodyRadius * 0.04
+        ? -1
+        : target.center.x > center.x + bodyRadius * 0.04 ? 1 : 0,
+    }));
+
+    const plan = buildExplosionPlan(targets);
+    for (const target of targets) {
+      const offset = plan.offsets.get(target.key);
+      if (offset) explodeObjectOffsets.set(target.object, offset);
+    }
+    explosionPlanDirty = false;
+
+    for (const group of visible) applyTransformsForStructure(group.name as StructureId);
+  }
+
+  function explodeStrength(): number {
+    // Ease out so useful separation appears before the end of the slider while
+    // preserving fine control near the authored arrangement.
+    return explodeAmount * (2 - explodeAmount);
+  }
+
+  function structureOffsetKey(id: StructureId, side: LateralSide | undefined): string {
+    return `${id}|${side ?? "whole"}`;
+  }
+
+  function transformSide(id: StructureId, side: LateralSide | undefined): StructureSide {
+    if (side) return side;
+    const structure = catalog.structure(id);
+    if (structure?.laterality === "paired" || structure?.laterality === "variable") return "bilateral";
+    return "none";
   }
 
   function releaseUnusedSourceScenes(structureId: StructureId): void {
@@ -735,6 +1035,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   function applyLayerState(type: StructureType | null): void {
     restoreInstanceVisibility();
     for (const [id, group] of groups) group.visible = type === null || catalog.structure(id)?.type === type;
+    if (explodeAmount > 0) applyExplodeToVisible();
     const visible = visibleGroups();
     if (visible.length > 0) {
       frameObjects(visible, true);
@@ -843,11 +1144,57 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   }
 
   function pickVisibleHits(clientX: number, clientY: number): StructureHit[] {
+    if (!setPointerRay(clientX, clientY)) return [];
+    return visibleStructureHits(raycaster.intersectObject(model, true), (id) => groups.get(id)?.visible === true);
+  }
+
+  function setPointerRay(clientX: number, clientY: number): boolean {
     const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return [];
+    if (!rect.width || !rect.height) return false;
     pointer.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
     raycaster.setFromCamera(pointer, camera);
-    return visibleStructureHits(raycaster.intersectObject(model, true), (id) => groups.get(id)?.visible === true);
+    return true;
+  }
+
+  function createDragSession(picked: StructureHit, event: PointerEvent): StructureDragSession | null {
+    const representation = catalog.representation(picked.structureId);
+    if (!representation) return null;
+    const wholeTargets = structureHighlightObjects(groups, picked.structureId, representation, undefined);
+    const pickedSide = picked.object.userData.somakineSide as StructureSide | undefined;
+    const requestedSide = pickedSide === "left" || pickedSide === "right" ? pickedSide : undefined;
+    const sideTargets = requestedSide === undefined
+      ? wholeTargets
+      : structureHighlightObjects(groups, picked.structureId, representation, requestedSide);
+    const targets = sideTargets.length > 0 ? sideTargets : wholeTargets;
+    if (targets.length === 0) return null;
+    const side = requestedSide !== undefined && sideTargets.some((target) => !wholeTargets.includes(target))
+      ? requestedSide
+      : undefined;
+    const bounds = new THREE.Box3();
+    for (const target of targets) bounds.expandByObject(target);
+    if (bounds.isEmpty()) return null;
+    const center = bounds.getCenter(new THREE.Vector3());
+    const normal = camera.getWorldDirection(new THREE.Vector3());
+    const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, center);
+    const startPoint = pointerPlaneIntersection(event.clientX, event.clientY, plane);
+    if (!startPoint) return null;
+    const parent = targets[0]?.parent ?? model;
+    return {
+      pointerId: event.pointerId,
+      structureId: picked.structureId,
+      ...(side === undefined ? {} : { side }),
+      targets,
+      parent,
+      plane,
+      startPoint,
+      startOffset: structureOffsets.get(structureOffsetKey(picked.structureId, side))?.clone() ?? new THREE.Vector3(),
+      moved: false,
+    };
+  }
+
+  function pointerPlaneIntersection(clientX: number, clientY: number, plane: THREE.Plane): THREE.Vector3 | null {
+    if (!setPointerRay(clientX, clientY)) return null;
+    return raycaster.ray.intersectPlane(plane, new THREE.Vector3());
   }
 
   function focusStructure(id: StructureId, selectionOptions?: StructureSelectionOptions): void {
@@ -877,6 +1224,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     if (side !== undefined) {
       for (const group of groups.values()) if (group.visible) applySideVisibility(group, side);
     }
+    if (explodeAmount > 0) applyExplodeToVisible();
     for (const object of targets) setHighlighted(object, true);
     selectedTargets = targets.map((object) => ({ object, structureId: targetStructureId(object, id) }));
     if (targets.length > 0) frameObjects(targets, true);
@@ -897,6 +1245,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   function applyFocusRegion(id: RegionId, regionStructures: ReadonlySet<StructureId>): void {
     restoreInstanceVisibility();
     for (const [structureId, group] of groups) group.visible = regionStructures.has(structureId);
+    if (explodeAmount > 0) applyExplodeToVisible();
     const visible = visibleGroups();
     if (visible.length > 0) { frameObjects(visible, true); emitState("ready", catalog.label(id, locale)) }
     else emitState("empty", `${catalog.label(id, locale)} has no direct geometry`);
@@ -921,6 +1270,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     if (side !== undefined) {
       for (const group of groups.values()) if (group.visible) applySideVisibility(group, side);
     }
+    if (explodeAmount > 0) applyExplodeToVisible();
     const visible = visibleGroups();
     if (visible.length > 0) {
       // Frame only the still-visible instance children so a side-scoped setVisible
@@ -1022,6 +1372,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   function applyWholeBodyState(resetCamera: boolean): void {
     restoreInstanceVisibility();
     for (const group of groups.values()) group.visible = true;
+    if (explodeAmount > 0) applyExplodeToVisible();
     const visible = visibleGroups();
     if (visible.length > 0) {
       // A lazy initial subset has no full-body snapshot yet. Build it from the
@@ -1038,7 +1389,13 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
 
   function showBody(): void { runWholeBodyOperation(false); }
 
-  function reset(): void { runWholeBodyOperation(true); }
+  function reset(): void {
+    explodeAmount = 0;
+    explodeObjectOffsets.clear();
+    structureOffsets.clear();
+    for (const id of renderableStructureIds) applyTransformsForStructure(id);
+    runWholeBodyOperation(true);
+  }
 
   function snapshotView(): { position: THREE.Vector3; target: THREE.Vector3 } {
     return { position: camera.position.clone(), target: controls.target.clone() };
@@ -1087,6 +1444,9 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   }
 
   function restoreInstanceVisibility(): void {
+    // Side filtering and visibility operations change the planner's node set.
+    // Defer rebuilding until explosion is next displayed.
+    explosionPlanDirty = true;
     for (const group of groups.values()) for (const child of group.children) child.visible = true;
   }
 
@@ -1182,10 +1542,11 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     resizeObserver.disconnect();
     controls.removeEventListener("change", onControlsChange);
     controls.dispose();
-    canvas.removeEventListener("pointerdown", onPointerDown);
-    canvas.removeEventListener("pointermove", onPointerMove);
-    canvas.removeEventListener("pointerup", onPointerEnd);
-    canvas.removeEventListener("pointercancel", onPointerEnd);
+    dragSession = null;
+    canvas.removeEventListener("pointerdown", onPointerDown, true);
+    canvas.removeEventListener("pointermove", onPointerMove, true);
+    canvas.removeEventListener("pointerup", onPointerEnd, true);
+    canvas.removeEventListener("pointercancel", onPointerEnd, true);
     canvas.removeEventListener("contextmenu", onContextMenu);
     canvas.removeEventListener("click", onClick);
     disposeObject3D(model);
@@ -1315,6 +1676,13 @@ function applyTransform(object: THREE.Object3D, transform: import("@somakine/cor
   if (transform.position) object.position.fromArray(transform.position);
   if (transform.rotation) object.rotation.set(...transform.rotation, object.rotation.order);
   if (transform.scale) object.scale.fromArray(transform.scale);
+}
+
+function normalizeStructureOffset(offset: StructureOffset): THREE.Vector3 {
+  if (!Array.isArray(offset) || offset.length !== 3 || offset.some((value) => !Number.isFinite(value))) {
+    throw new TypeError("Somakine structure offset must contain three finite numbers");
+  }
+  return new THREE.Vector3(offset[0], offset[1], offset[2]);
 }
 
 function applyInteractionMode(controls: OrbitControls, mode: InteractionMode): void {

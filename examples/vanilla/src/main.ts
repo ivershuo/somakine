@@ -30,6 +30,10 @@ const regionSelect = required<HTMLSelectElement>("region");
 const structureSelect = required<HTMLSelectElement>("structure");
 const layers = required<HTMLElement>("layers");
 const dragModes = required<HTMLElement>("drag-modes");
+const explodeInput = required<HTMLInputElement>("explode");
+const explodeValue = required<HTMLOutputElement>("explode-value");
+const layoutStatus = required<HTMLElement>("layout-status");
+const resetLayoutButton = required<HTMLButtonElement>("reset-layout");
 const resetButton = required<HTMLButtonElement>("reset");
 const demoSideButton = required<HTMLButtonElement>("demo-side");
 const status = required<HTMLElement>("status");
@@ -51,6 +55,7 @@ let regionFilter: RegionId | "body" = "body";
 let layerFilter: StructureType | null = null;
 let selectedStructureId: StructureId | null = null;
 let interactionMode: InteractionMode = "rotate";
+let explodeAmount = 0;
 let ghostMuscles = false;
 // Primary-muscles-only scope: muscles outside the curated "primary" group are
 // hidden unless the host opts them back in. Matches the initial render set.
@@ -77,6 +82,12 @@ const viewer = await createSomakine(viewerHost, {
   },
   onAssetProgress(progress) {
     updateAssetProgress(progress);
+  },
+  onStructureTransformChange(change) {
+    const side = change.side === "left" || change.side === "right" ? ` · ${sideDisplay(change.side, locale)}` : "";
+    layoutStatus.textContent = locale === "zh-CN"
+      ? `已移动 ${catalog.label(change.structureId, locale)}${side}`
+      : `Moved ${catalog.label(change.structureId, locale)}${side}`;
   },
   onSelection(selection) {
     handleSelection(selection);
@@ -133,9 +144,23 @@ resetButton.addEventListener("click", () => {
   regionFilter = "body";
   layerFilter = null;
   muscleFilter = "all";
+  explodeAmount = 0;
   clearSelection();
   renderControls();
   viewer.reset();
+});
+
+explodeInput.addEventListener("input", () => {
+  explodeAmount = Number(explodeInput.value);
+  viewer.setExplode(explodeAmount);
+  renderControls();
+});
+
+resetLayoutButton.addEventListener("click", () => {
+  explodeAmount = 0;
+  viewer.setExplode(0);
+  viewer.resetStructureOffsets();
+  renderControls();
 });
 
 demoSideButton.addEventListener("click", () => {
@@ -216,7 +241,7 @@ function renderControls(): void {
   }
 
   if (!dragModes.childElementCount) {
-    const definitions: Array<[InteractionMode, string]> = [["rotate", "rotate"], ["pan", "pan"]];
+    const definitions: Array<[InteractionMode, string]> = [["rotate", "rotate"], ["pan", "pan"], ["move", "move"]];
     for (const [mode, label] of definitions) {
       const button = document.createElement("button");
       button.type = "button";
@@ -231,21 +256,30 @@ function renderControls(): void {
       dragModes.append(button);
     }
   }
-  const dragLabels = locale === "zh-CN" ? { rotate: "旋转", pan: "平移" } : { rotate: "Rotate", pan: "Pan" };
+  const dragLabels: Record<InteractionMode, string> = locale === "zh-CN"
+    ? { rotate: "旋转", pan: "平移", move: "移动结构" }
+    : { rotate: "Rotate", pan: "Pan", move: "Move structures" };
   for (const button of dragModes.querySelectorAll("button")) {
     const mode = button.dataset.dragMode as InteractionMode;
     button.textContent = dragLabels[mode];
     button.setAttribute("aria-pressed", String(mode === interactionMode));
   }
   resetButton.textContent = locale === "zh-CN" ? "重置全身视图" : "Reset body";
+  explodeValue.textContent = `${Math.round(explodeAmount * 100)}%`;
+  explodeInput.value = String(explodeAmount);
+  resetLayoutButton.textContent = locale === "zh-CN" ? "重置结构布局" : "Reset layout";
   demoSideButton.textContent = locale === "zh-CN" ? "聚焦左侧第二跖骨" : "Focus left 2nd metatarsal";
   viewerHelp.textContent = interactionMode === "rotate"
     ? (locale === "zh-CN"
       ? "左键拖拽旋转 · 右键拖拽平移 · Ctrl/Cmd 点击可多选 · 滚轮缩放"
       : "Drag to rotate · Right-drag to pan · Ctrl/Cmd-click to multi-select · Scroll to zoom")
-    : (locale === "zh-CN"
-      ? "左键拖拽平移 · 右键拖拽旋转 · Ctrl/Cmd 点击可多选 · 滚轮缩放"
-      : "Drag to pan · Right-drag to rotate · Ctrl/Cmd-click to multi-select · Scroll to zoom");
+    : interactionMode === "pan"
+      ? (locale === "zh-CN"
+        ? "左键拖拽平移 · 右键拖拽旋转 · Ctrl/Cmd 点击可多选 · 滚轮缩放"
+        : "Drag to pan · Right-drag to rotate · Ctrl/Cmd-click to multi-select · Scroll to zoom")
+      : (locale === "zh-CN"
+        ? "拖拽结构使其移动 · 空白处平移 · 右键旋转 · 滚轮缩放"
+        : "Drag a structure to move it · Drag empty space to pan · Right-drag to rotate · Scroll to zoom");
 }
 
 function applyFilters(): void {

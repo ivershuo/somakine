@@ -1,7 +1,7 @@
 # `@somakine/core` API reference
 
 ```sh
-npm install @somakine/core
+npm install @somakine/core@alpha
 ```
 
 Framework-neutral domain types, strict data-pack validation, immutable catalog

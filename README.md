@@ -19,7 +19,8 @@ Try the [live example](https://somakine.pages.dev).
 - direct, compound, contextual, and unavailable visual coverage;
 - source, license, attribution, digest, and geometry-budget contracts;
 - developer-loaded `DataExtension` packs with deterministic composition policies;
-- a Three.js viewer with layers, picking, focus, reset, abort, and disposal;
+- a Three.js viewer with demand-driven loading, bounded concurrency, styling,
+  occlusion-aware picking, exploded layouts, structure dragging, focus, and reset;
 - a CLI for validation, inspection, coverage, and asset verification;
 - a standalone vanilla example using the real BodyParts3D 4.0 musculoskeletal pack.
 
@@ -39,7 +40,7 @@ Install the published viewer, a small starter data pack, and its Three.js peer
 dependency:
 
 ```sh
-npm install @somakine/viewer @somakine/musculoskeletal-basic three
+npm install @somakine/viewer@alpha @somakine/musculoskeletal-basic@alpha three
 ```
 
 Give the viewer a container with an explicit height, then initialize it from
@@ -93,6 +94,7 @@ Function-by-function references:
 - [Architecture](docs/ARCHITECTURE.md) — layer boundaries and identity model
 - [Data-pack schema](docs/SCHEMA.md) — records and coverage modes
 - [Developer data extensions](docs/DATA_EXTENSIONS.md) — authoring and composition
+- [Alpha release checklist](docs/RELEASING.md) — versioning, pack inspection, publish order
 - [`@somakine/core`](docs/api/core.md) — catalog, validation, composition
 - [`@somakine/viewer`](docs/api/viewer.md) — Three.js viewer
 - [`@somakine/react`](docs/api/react.md) — React component wrapper

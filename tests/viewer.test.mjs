@@ -3,6 +3,7 @@ import { webcrypto } from "node:crypto";
 import test from "node:test";
 import * as THREE from "three";
 import { assertSelfContainedGlb, applySideVisibility, calculateViewFit, combineStructureSides, createPrimitiveObject, disposeObject3D, findGltfNode, matchesSide, normalizeViewVector, pickStructureHit, structureHighlightObjects, verifyAssetBytes, visibleStructureHits } from "@somakine/viewer";
+import { buildExplosionPlan } from "../packages/viewer/dist/explode.js";
 import { AssetLoadQueue } from "../packages/viewer/dist/loading.js";
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
@@ -88,6 +89,62 @@ test("view vectors normalize and safely fall back from invalid axes", () => {
   assert.deepEqual(normalizeViewVector([0, 0, 2], [0, 1, 0]), [0, 0, 1]);
   assert.deepEqual(normalizeViewVector([0, 0, 0], [0, 1, 0]), [0, 1, 0]);
   assert.deepEqual(normalizeViewVector([Number.NaN, 0, 0], [0, 0, 1]), [0, 0, 1]);
+});
+
+test("explosion planner is deterministic and preserves anatomical axis order", () => {
+  const targets = [
+    explosionTarget("left-rib", [-4, 2, 0], [2, 2, 2], "trunk", -1),
+    explosionTarget("right-rib", [4, 2, 0], [2, 2, 2], "trunk", 1),
+    explosionTarget("thoracic", [0, 3, 0], [2, 4, 2], "trunk", 0),
+    explosionTarget("cervical", [0, 7, 0], [1.5, 3, 1.5], "head", 0),
+    explosionTarget("skull", [0, 10, 0], [4, 3, 4], "head", 0),
+    explosionTarget("left-foot", [-2, -10, 0], [3, 2, 5], "foot", -1),
+    explosionTarget("right-foot", [2, -10, 0], [3, 2, 5], "foot", 1),
+  ];
+  const first = buildExplosionPlan(targets);
+  const second = buildExplosionPlan([...targets].reverse());
+  for (const target of targets) {
+    assert.deepEqual(first.offsets.get(target.key).toArray(), second.offsets.get(target.key).toArray());
+  }
+
+  const finalCenter = (key) => {
+    const target = targets.find((candidate) => candidate.key === key);
+    return target.bounds.getCenter(new THREE.Vector3()).add(first.offsets.get(key));
+  };
+  assert.ok(finalCenter("skull").y >= finalCenter("cervical").y);
+  assert.ok(finalCenter("cervical").y >= finalCenter("thoracic").y);
+  assert.ok(finalCenter("left-rib").x < finalCenter("right-rib").x);
+  assert.ok(first.offsets.get("left-rib").x <= 0);
+  assert.ok(first.offsets.get("right-rib").x >= 0);
+  assert.ok(first.offsets.get("left-foot").y <= 0);
+  assert.ok(first.offsets.get("skull").y >= 0);
+  assert.ok(finalCenter("left-rib").distanceTo(finalCenter("right-rib")) > 8);
+  assert.ok([...first.offsets.values()].some((offset) => Math.abs(offset.z) > 1e-6));
+});
+
+test("explosion planning stays a bounded low-frequency operation at full-pack scale", () => {
+  const targets = [];
+  for (let index = 0; index < 411; index += 1) {
+    const row = Math.floor(index / 17);
+    const column = index % 17;
+    const side = column < 8 ? -1 : column > 8 ? 1 : 0;
+    targets.push(explosionTarget(
+      `part-${index.toString().padStart(3, "0")}`,
+      [(column - 8) * 0.36, (row - 12) * 0.42, ((index * 7) % 11 - 5) * 0.24],
+      [0.55, 0.7, 0.5],
+      `region-${index % 8}`,
+      side,
+    ));
+  }
+  const started = performance.now();
+  const plan = buildExplosionPlan(targets);
+  const elapsed = performance.now() - started;
+  assert.equal(plan.offsets.size, 411);
+  assert.equal(plan.stats.broadPhasePairs, 411 * 410 / 2);
+  assert.ok(plan.stats.candidateEvaluations <= 411 * 26);
+  // Generous CI guardrail: this runs only when visibility/load state changes,
+  // never per frame or per slider event.
+  assert.ok(elapsed < 500, `explosion planning took ${elapsed.toFixed(1)}ms`);
 });
 
 test("structure sides collapse to a single selection side", () => {
@@ -244,6 +301,17 @@ function pairedGroup(id, sides) {
     group.add(instance);
   }
   return group;
+}
+
+function explosionTarget(key, center, size, regionId, lateralSign) {
+  const half = new THREE.Vector3(...size).multiplyScalar(0.5);
+  const middle = new THREE.Vector3(...center);
+  return {
+    key,
+    bounds: new THREE.Box3(middle.clone().sub(half), middle.clone().add(half)),
+    regionId,
+    lateralSign,
+  };
 }
 
 function glb(document) {

@@ -1,6 +1,6 @@
 {
   "name": "@somakine/bodyparts3d",
-  "version": "0.2.0-alpha.0",
+  "version": "0.2.0-alpha.1",
   "description": "BodyParts3D provenance and data-pack adapter for Somakine.",
   "repository": { "type": "git", "url": "git+https://github.com/ivershuo/somakine.git", "directory": "packages/bodyparts3d" },
   "homepage": "https://github.com/ivershuo/somakine#readme",
@@ -9,7 +9,7 @@
   "keywords": ["bodyparts3d", "anatomy", "data-pack", "provenance", "somakine"],
   "type": "module",
   "license": "MIT",
-  "publishConfig": { "access": "public" },
+  "publishConfig": { "access": "public", "tag": "alpha" },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -24,6 +24,6 @@
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
-    "@somakine/core": "0.2.0-alpha.0"
+    "@somakine/core": "0.2.0-alpha.1"
   }
 }

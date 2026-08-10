@@ -48,6 +48,15 @@ function createViewerHandle(
       viewer.current?.setVisible(ids, options);
     },
     preloadStructures: (ids) => viewer.current?.preloadStructures(ids) ?? Promise.resolve(),
+    setExplode: (amount) => {
+      viewer.current?.setExplode(amount);
+    },
+    setStructureOffset: (id, offset, options) => {
+      viewer.current?.setStructureOffset(id, offset, options);
+    },
+    resetStructureOffsets: (ids) => {
+      viewer.current?.resetStructureOffsets(ids);
+    },
     setStructureStyle: (id, style, options) => {
       viewer.current?.setStructureStyle(id, style, options);
     },
@@ -109,6 +118,9 @@ export const SomakineViewer = forwardRef<SomakineViewerHandle, SomakineViewerPro
         },
         onAssetProgress: (progress) => {
           propsRef.current.onAssetProgress?.(progress);
+        },
+        onStructureTransformChange: (change) => {
+          propsRef.current.onStructureTransformChange?.(change);
         },
       };
       // Optional value props are assigned only when defined so the viewer's own

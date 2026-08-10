@@ -1,7 +1,7 @@
 # `@somakine/react` API reference
 
 ```sh
-npm install @somakine/core @somakine/viewer @somakine/react three
+npm install @somakine/react@alpha react three
 ```
 
 A React component that mounts the framework-neutral Somakine viewer. The
@@ -72,6 +72,7 @@ interface SomakineViewerProps {
   onSelectionGroup?: (selections: ViewerSelectionGroup) => void;
   onStateChange?: (state: ViewerState) => void;
   onAssetProgress?: (progress: ViewerAssetProgress) => void;
+  onStructureTransformChange?: (change: StructureTransformChange) => void;
   onError?: (error: unknown) => void;
   className?: string;
   style?: CSSProperties;
@@ -111,6 +112,9 @@ interface SomakineViewerHandle {
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
   preloadStructures(ids: readonly StructureId[]): Promise<void>;
+  setExplode(amount: number): void;
+  setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
+  resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   showBody(): void;
   reset(): void;
@@ -126,7 +130,10 @@ documented under [`SomakineViewer` methods](./viewer.md#somakineviewer-methods).
 viewer.current?.setLocale("zh-CN");
 viewer.current?.setInteractionMode("pan");
 viewer.current?.selectStructure("somakine:structure:femur");
-viewer.current?.focusRegion("somakine:region:lower-limb");
+viewer.current?.focusRegion("somakine:region:knee");
+viewer.current?.setExplode(0.5);
+viewer.current?.setInteractionMode("move");
+viewer.current?.resetStructureOffsets();
 viewer.current?.reset();
 ```
 
@@ -140,13 +147,16 @@ viewer.current?.reset();
   (`phase` + `message`). Use it to drive a loading indicator and `aria-busy`.
 - `onAssetProgress(progress)` — fires for asset queue phases (`queued`,
   `fetching`, `decoding`, `ready`, `error`).
+- `onStructureTransformChange(change)` — fires when a host call or move-mode
+  gesture changes a structure offset.
 - `onError(error)` — fires when `createSomakine` rejects for a reason other than
   unmounting (for example WebGL initialization failure or an asset hash
   mismatch). Aborts caused by unmount are swallowed.
 
-Visibility operations (`setLayer`, `setVisible`, `focusStructure`, `focusRegion`,
-`showBody`, `reset`) clear highlighting **without** emitting a selection
-callback — clear your selection UI when you call them.
+`setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
+highlighting **without** emitting a selection callback. `focusStructure` is the
+selection-oriented exception: it isolates the target and emits its resolved
+selection.
 
 ## Lifecycle and remounting
 

@@ -9,6 +9,7 @@ import {
   type ViewerState,
   type ViewerAssetProgress,
   type ViewerLoadingOptions,
+  type StructureTransformChange,
 } from "@somakine/viewer";
 import type { DataPack, StructureId } from "@somakine/core";
 import type { SomakineViewerHandle } from "./types.js";
@@ -52,6 +53,7 @@ export const SomakineViewer = defineComponent({
     selectionGroup: (_payload: ViewerSelectionGroup) => true,
     stateChange: (_payload: ViewerState) => true,
     assetProgress: (_payload: ViewerAssetProgress) => true,
+    structureTransformChange: (_payload: StructureTransformChange) => true,
     error: (_payload: unknown) => true,
   },
   setup(props, { expose, emit }) {
@@ -77,6 +79,9 @@ export const SomakineViewer = defineComponent({
         },
         onAssetProgress: (progress) => {
           emit("assetProgress", progress);
+        },
+        onStructureTransformChange: (change) => {
+          emit("structureTransformChange", change);
         },
       };
       // Optional value props are assigned only when defined so the viewer's own
@@ -140,6 +145,15 @@ export const SomakineViewer = defineComponent({
         viewer?.setVisible(ids, options);
       },
       preloadStructures: (ids) => viewer?.preloadStructures(ids) ?? Promise.resolve(),
+      setExplode: (amount) => {
+        viewer?.setExplode(amount);
+      },
+      setStructureOffset: (id, offset, options) => {
+        viewer?.setStructureOffset(id, offset, options);
+      },
+      resetStructureOffsets: (ids) => {
+        viewer?.resetStructureOffsets(ids);
+      },
       setStructureStyle: (id, style, options) => {
         viewer?.setStructureStyle(id, style, options);
       },

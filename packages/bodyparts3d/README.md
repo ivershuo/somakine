@@ -1,7 +1,7 @@
 # @somakine/bodyparts3d
 
 ```sh
-npm install @somakine/core @somakine/bodyparts3d
+npm install @somakine/bodyparts3d@alpha
 ```
 
 Creates strictly validated Somakine data packs whose real geometry comes from

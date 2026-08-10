@@ -244,6 +244,38 @@ fieldset {
   border: 0;
 }
 
+.layout-fieldset {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.layout-fieldset label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.layout-fieldset output {
+  color: var(--color-ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+}
+
+.layout-fieldset input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-accent);
+}
+
+.layout-status {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
 legend {
   margin-bottom: var(--space-2xs);
 }

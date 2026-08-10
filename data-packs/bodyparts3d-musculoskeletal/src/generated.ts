@@ -4,7 +4,7 @@ import type { DataPack } from "@somakine/core";
 export const bodyParts3DMusculoskeletal: DataPack = {
   "schemaVersion": "0.1.0",
   "id": "somakine-bodyparts3d-musculoskeletal",
-  "version": "4.0.0-somakine.1",
+  "version": "4.0.0-somakine.2",
   "title": "Somakine BodyParts3D musculoskeletal pack",
   "description": "Real BodyParts3D 4.0 geometry with source-native connective coverage and explicit unavailable states where no target representation exists.",
   "createdAt": "2026-08-01T00:00:00Z",

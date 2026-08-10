@@ -1,7 +1,7 @@
 # @somakine/musculoskeletal-basic
 
 ```sh
-npm install @somakine/core @somakine/musculoskeletal-basic
+npm install @somakine/musculoskeletal-basic@alpha
 ```
 
 Synthetic shapes for developing and testing the Somakine alpha. This pack is

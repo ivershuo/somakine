@@ -1,7 +1,7 @@
 # `@somakine/bodyparts3d` API reference
 
 ```sh
-npm install @somakine/core @somakine/bodyparts3d
+npm install @somakine/bodyparts3d@alpha
 ```
 
 An adapter that builds strictly validated Somakine data packs whose real geometry

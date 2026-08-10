@@ -1,7 +1,7 @@
 # `@somakine/vue` API reference
 
 ```sh
-npm install @somakine/core @somakine/viewer @somakine/vue three
+npm install @somakine/vue@alpha vue three
 ```
 
 A Vue 3 component that mounts the framework-neutral Somakine viewer. The
@@ -81,6 +81,7 @@ for `background`.
 | `selection-group` | `readonly ViewerSelection[]` | For every selection change, including multi-select and clears. |
 | `state-change` | `ViewerState` | For every lifecycle state transition (`phase` + `message`). |
 | `asset-progress` | `ViewerAssetProgress` | Per-asset loading phases and aggregate progress. |
+| `structure-transform-change` | `StructureTransformChange` | Structure offset changes from host calls or `setInteractionMode("move")`. |
 | `error` | `unknown` | When `createSomakine` rejects for a reason other than unmounting. |
 
 The events mirror `createSomakine`'s `onSelection`, `onSelectionGroup`, and
@@ -101,6 +102,9 @@ interface SomakineViewerHandle {
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
   preloadStructures(ids: readonly StructureId[]): Promise<void>;
+  setExplode(amount: number): void;
+  setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
+  resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   showBody(): void;
   reset(): void;
@@ -116,14 +120,18 @@ documented under [`SomakineViewer` methods](./viewer.md#somakineviewer-methods).
 viewer.value?.setLocale("zh-CN");
 viewer.value?.setInteractionMode("pan");
 viewer.value?.selectStructure("somakine:structure:femur");
-viewer.value?.focusRegion("somakine:region:lower-limb");
+viewer.value?.focusRegion("somakine:region:knee");
+viewer.value?.setExplode(0.5);
+viewer.value?.setInteractionMode("move");
+viewer.value?.resetStructureOffsets();
 await viewer.value?.preloadStructures(["somakine:structure:femur"]);
 viewer.value?.reset();
 ```
 
-Visibility operations (`setLayer`, `setVisible`, `focusStructure`, `focusRegion`,
-`showBody`, `reset`) clear highlighting **without** emitting a selection
-event — clear your selection UI when you call them.
+`setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
+highlighting **without** emitting a selection event. `focusStructure` is the
+selection-oriented exception: it isolates the target and emits its resolved
+selection.
 
 ## Lifecycle and remounting
 

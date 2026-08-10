@@ -1,7 +1,7 @@
 # `@somakine/viewer` API reference
 
 ```sh
-npm install @somakine/core @somakine/viewer three
+npm install @somakine/viewer@alpha three
 ```
 
 A framework-neutral Three.js viewer for Somakine data packs. It owns the canvas,
@@ -18,6 +18,7 @@ application owns the surrounding markup, controls, navigation, and content.
   - [`ViewerSelection` / `ViewerSelectionGroup`](#viewerselection--viewerselectiongroup)
   - [`ViewerState` / `ViewerPhase`](#viewerstate--viewerphase)
   - [`StructureStyle`](#structurestyle)
+  - [`StructureOffset` / `StructureTransformChange`](#structureoffset--structuretransformchange)
   - [`InteractionMode`](#interactionmode)
   - [`SomakineViewer`](#somakineviewer)
   - [`StructureSelectionOptions` / `StructureSelectionEntry`](#structureselectionoptions--structureselectionentry)
@@ -92,6 +93,7 @@ interface CreateSomakineOptions {
   onSelectionGroup?: (selections: ViewerSelectionGroup) => void;
   onStateChange?: (state: ViewerState) => void;
   onAssetProgress?: (progress: ViewerAssetProgress) => void;
+  onStructureTransformChange?: (change: StructureTransformChange) => void;
   background?: string | null;
 }
 ```
@@ -111,6 +113,7 @@ interface CreateSomakineOptions {
 | `onSelectionGroup` | Fires for canvas/programmatic selection changes and receives the complete group. An empty group is emitted when `selectStructures([])` clears the selection or Ctrl/Cmd-click removes the last picked mesh; visibility, layer, focus, and reset operations clear highlighting without emitting a selection callback. |
 | `onStateChange` | Lifecycle/state updates for spinners, status text, and `aria-busy`. |
 | `onAssetProgress` | Fires for each requested GLB asset at `queued`, `fetching`, `decoding`, `ready`, or `error`; `completed`/`total` count unique GLB assets referenced by renderable structures. |
+| `onStructureTransformChange` | Fires when a host call or `"move"` interaction changes a structure's user-owned offset. |
 | `background` | Canvas clear colour as a hex string. Pass `null` to make the canvas transparent so the host surface shows through. Defaults to a dark teal (`#0f1717`). |
 
 `initialViewDirection` and `initialViewUp` are normalized and validated; a
@@ -259,15 +262,38 @@ viewer enables transparency for that appearance.
 Selection highlighting overrides the style while a structure is picked and is
 removed when the selection clears.
 
+### `StructureOffset` / `StructureTransformChange`
+
+```ts
+type StructureOffset = readonly [number, number, number];
+
+interface StructureOffsetOptions {
+  side?: LateralSide;
+}
+
+interface StructureTransformChange {
+  structureId: StructureId;
+  side: StructureSide;
+  offset: StructureOffset;
+}
+```
+
+Offsets are session-level translations in the data pack's coordinate system.
+They are applied on top of authored mesh-instance transforms and never mutate
+the `DataPack`. A side option moves only the matching lateral instance when the
+pack provides separate side geometry; a bilateral or non-lateral mesh falls
+back to the whole structure.
+
 ### `InteractionMode`
 
 ```ts
-type InteractionMode = "rotate" | "pan";
+type InteractionMode = "rotate" | "pan" | "move";
 ```
 
-The primary mouse-drag behaviour. The secondary drag always keeps the opposite
-operation available (right-drag), so the canvas is useful in either mode without
-a modifier key. See [`setInteractionMode`](#setinteractionmodemode).
+The primary mouse-drag behaviour. `"rotate"` and `"pan"` select the camera
+operation; `"move"` moves a picked structure on a camera-facing plane while
+blank-space dragging pans. The secondary drag always keeps the opposite camera
+operation available (right-drag). See [`setInteractionMode`](#setinteractionmodemode).
 
 ### `SomakineViewer`
 
@@ -283,6 +309,9 @@ interface SomakineViewer {
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
   preloadStructures(ids: readonly StructureId[]): Promise<void>;
+  setExplode(amount: number): void;
+  setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
+  resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
@@ -335,6 +364,67 @@ change visibility or camera state, and resolves after the structures have been
 decoded and attached to the scene. It rejects if a resolver, verification, or
 GLB parse fails.
 
+#### `.setExplode(amount)`
+
+```ts
+setExplode(amount: number): void
+```
+
+Applies a bounded, constraint-aware exploded layout to the structures currently
+visible in the viewer. `amount` must be a finite value from `0` to `1`; `0`
+restores the authored arrangement. A bounds-only planner chooses among 26
+canonical model-space directions, estimates the minimum compact movement away
+from nearby blocking structures, and distributes repeated directions within an
+anatomical region. Clear original up/down, left/right, and front/back ordering
+is preserved, preventing structures such as skull/cervical elements or opposite
+ribs from overtaking one another. Explode transforms are assigned per renderable
+instance, so multiple instances in one compound semantic structure do not move
+as a single rigid cluster; host-authored drag offsets remain structure-level.
+Paired structures are addressed per lateral instance. The operation only
+transforms already-visible geometry and never loads hidden structures.
+
+The plan is recomputed when the loaded visible set changes. Changing only
+`amount` interpolates the cached offsets in O(n) time without recomputing bounds,
+blocking pairs, or directions, and preserves the current camera. Visibility and
+focus operations continue to frame their resulting view as usual.
+
+```ts
+viewer.setExplode(0.5);
+viewer.setExplode(0);
+```
+
+#### `.setStructureOffset(id, offset, options?)`
+
+```ts
+setStructureOffset(
+  id: StructureId,
+  offset: StructureOffset,
+  options?: StructureOffsetOptions,
+): void
+```
+
+Applies a host-owned translation to a direct, compound, or context structure.
+It does not load an unloaded structure; the offset is retained and applied if
+that structure is loaded later. With `{ side: "left" | "right" }`, only the
+matching side instance moves when the data pack exposes one. Passing a zero
+offset clears the addressed offset. `onStructureTransformChange` receives the
+resolved change for host persistence.
+
+```ts
+viewer.setStructureOffset("somakine:structure:femur", [0.15, 0, 0]);
+viewer.setStructureOffset("somakine:structure:femur", [0.2, 0, 0], { side: "left" });
+```
+
+#### `.resetStructureOffsets(ids?)`
+
+```ts
+resetStructureOffsets(ids?: readonly StructureId[]): void
+```
+
+Clears host-owned translations without loading geometry. Omit `ids` to clear
+all structure offsets. This does not change the explode amount; call
+`setExplode(0)` when resetting the complete arrangement.
+
 #### `.canvas`
 
 ```ts
@@ -365,9 +455,10 @@ viewer.setLocale("zh-CN");
 setInteractionMode(mode: InteractionMode): void
 ```
 
-Sets the primary drag to rotate or pan; the secondary drag keeps the opposite
-operation. Re-renders immediately. Use it to keep your on-screen drag hint in
-sync (for example "drag to rotate, right-drag to pan" vs. the inverse).
+Sets the primary drag to rotate, pan, or move a picked structure. In `"move"`
+mode, dragging empty space pans the camera and dragging a visible structure
+moves it on a camera-facing plane; right-drag still rotates. Re-renders
+immediately. Use it to keep your on-screen drag hint in sync.
 
 #### `.setLayer(type)`
 
@@ -541,6 +632,8 @@ reset(): void
 ```
 
 `showBody()` plus a return to the initial full-body camera position and target.
+It also clears the active explode amount and all host-owned structure offsets,
+returning the arrangement to the authored data-pack transforms.
 When `initialVisibleStructureIds` is provided, the viewer keeps a separate
 full-body fit for reset instead of restoring a camera framed only to that sparse
 initial subset. In demand-driven mode, `reset()` first loads the full body if it

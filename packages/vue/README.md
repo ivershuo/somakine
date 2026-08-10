@@ -3,7 +3,7 @@
 A Vue 3 component for the Somakine 3D anatomy viewer.
 
 ```sh
-npm install @somakine/core @somakine/viewer @somakine/vue three
+npm install @somakine/vue@alpha vue three
 ```
 
 `vue` and `three` are peer dependencies and must be installed by the host application.
@@ -25,6 +25,7 @@ const viewer = ref<SomakineViewerHandle>();
     style="height: 32rem"
     @selection="(selection) => console.log(selection.label)"
     @state-change="(state) => console.log(state.phase, state.message)"
+    @structure-transform-change="(change) => console.log(change.structureId, change.offset)"
   />
 </template>
 ```
@@ -59,11 +60,13 @@ default attribute fallthrough).
 | `selection-group` | `readonly ViewerSelection[]` | For every selection change. |
 | `state-change` | `ViewerState` | Lifecycle state transitions. |
 | `asset-progress` | `ViewerAssetProgress` | Per-asset loading phases and aggregate progress. |
+| `structure-transform-change` | `StructureTransformChange` | Structure offset changes from host calls or move-mode gestures. |
 | `error` | `unknown` | Creation failure (not unmount). |
 
-Creation-time props (`dataset`, `background`, `initial-view-*`, `asset-resolver`,
-`locale`) are read when the viewer is created. To change them, remount the
-component — for example with a `:key`.
+Creation-time props (`dataset`, `background`, `initial-view-*`,
+`initial-visible-structure-ids`, `loading`, `asset-resolver`, `locale`) are read
+when the viewer is created. To change them, remount the component — for example
+with a `:key`.
 
 ## Imperative handle
 
@@ -73,14 +76,17 @@ the viewer is ready (after `state-change` reports `phase: "ready"`).
 ```ts
 viewer.value?.setLocale("zh-CN");
 viewer.value?.setInteractionMode("pan");
-viewer.value?.selectStructure("femur");
-viewer.value?.focusRegion("lower-limb");
+viewer.value?.selectStructure("somakine:structure:femur");
+viewer.value?.focusRegion("somakine:region:knee");
+viewer.value?.setExplode(0.5);
+viewer.value?.setInteractionMode("move");
 await viewer.value?.preloadStructures(["somakine:structure:femur"]);
 viewer.value?.reset();
 ```
 
-Remember that visibility operations (`setLayer`, `setVisible`, `focusStructure`,
-`focusRegion`, `showBody`, `reset`) clear highlighting without emitting a
-selection event — clear your selection UI when calling them.
+`setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
+highlighting without emitting a selection event. `focusStructure` is the
+selection-oriented exception: it isolates the target and emits its resolved
+selection.
 
 **API reference:** [docs/api/vue.md](https://github.com/ivershuo/somakine/blob/main/docs/api/vue.md)

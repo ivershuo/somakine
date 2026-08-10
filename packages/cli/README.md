@@ -1,7 +1,7 @@
 # @somakine/cli
 
 ```sh
-npm install @somakine/cli
+npm install @somakine/cli@alpha
 ```
 
 The package exposes the `soma` binary; use `npx soma ...` from a project or

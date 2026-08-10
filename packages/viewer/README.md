@@ -1,7 +1,7 @@
 # @somakine/viewer
 
 ```sh
-npm install @somakine/core @somakine/viewer three
+npm install @somakine/viewer@alpha three
 ```
 
 `three` is a peer dependency and must be installed by the host application.
@@ -16,6 +16,8 @@ const viewer = await createSomakine(container, {
 
 viewer.setLocale("zh-CN");
 viewer.setInteractionMode("pan");
+viewer.setExplode(0.5);
+viewer.setInteractionMode("move"); // drag a picked structure; blank space pans
 
 // Demand-driven startup for hosts that know an initial semantic subset.
 const lazyViewer = await createSomakine(container, {
@@ -72,13 +74,27 @@ parameters; a `{ side }` styles one side, overriding the structure's base.
 `showBody` and `reset` restore whole-body visibility; `showBody` clears
 highlighting and may reframe the camera, while `reset` also restores the initial
 camera position.
-`setInteractionMode("rotate" | "pan")` chooses whether primary mouse drag
-rotates or pans the camera; the secondary drag keeps the opposite operation
-available. Camera framing and orbit limits are calculated from the visible
+`setExplode(amount)` applies a bounded holographic separation only to the
+structures currently visible. A bounds-only planner chooses among canonical
+three-dimensional directions, accounts for nearby blocking structures, and
+minimizes unnecessary travel. It also preserves clear original up/down,
+left/right, and front/back order, so structures do not cross sides or overtake
+their anatomical neighbours. The plan is rebuilt only when loaded visibility
+changes; changing `amount` interpolates cached offsets. Each renderable instance
+receives its own explode transform even when several instances belong to one
+compound semantic structure. Host drag offsets remain structure-level, and
+hidden geometry is never loaded.
+`setStructureOffset(id, offset, { side })`
+applies a session-level host translation without mutating the data pack, and
+`resetStructureOffsets()` clears those translations. `onStructureTransformChange`
+can persist user edits. `setInteractionMode("rotate" | "pan" | "move")` chooses
+whether primary mouse drag rotates, pans, or moves a picked structure on a
+camera-facing plane; in move mode blank space pans and the secondary drag keeps
+camera rotation available. Camera framing and orbit limits are calculated from the visible
 bounds. Packs with a non-default up/front axis can pass
 `initialViewDirection` and `initialViewUp`; hosts can expose the canvas
 guidance from the active interaction mode, for example “drag to rotate,
-right-drag to pan” or the inverse in pan mode.
+right-drag to pan” or “drag a structure to move it”.
 
 Canvas picking is side-aware even when a source node contains bilateral
 children: a normal click highlights only the raycast mesh, while Ctrl-click

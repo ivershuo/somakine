@@ -68,13 +68,13 @@ targets Node.js `>= 20` and modern browsers.
 
 ```sh
 # Render the starter pack (synthetic shapes, no asset loader required)
-npm install @somakine/viewer @somakine/musculoskeletal-basic three
+npm install @somakine/viewer@alpha @somakine/musculoskeletal-basic@alpha three
 
 # Render verified BodyParts3D geometry instead
-npm install @somakine/viewer @somakine/bodyparts3d-musculoskeletal three
+npm install @somakine/viewer@alpha @somakine/bodyparts3d-musculoskeletal@alpha three
 
 # Server-side validation, inspection, and composition only (no viewer)
-npm install @somakine/core @somakine/cli
+npm install @somakine/core@alpha @somakine/cli@alpha
 ```
 
 `three` is a peer dependency of the viewer and must be installed by the host
@@ -335,6 +335,41 @@ visible bounds. `focusStructure` is the exception: it isolates the target and
 announces it through the selection callbacks. See
 [viewer methods](api/viewer.md#somakineviewer-methods).
 
+### Arrange and move structures
+
+`setExplode(amount)` separates the currently visible renderable instances using
+a cached, constraint-aware three-dimensional plan. `amount` is normalized from
+`0` (authored layout) to `1` (fully separated). Visibility or loading changes
+rebuild the plan; moving the slider only interpolates cached offsets.
+
+```ts
+viewer.setExplode(0.55);
+viewer.setExplode(0); // restore the data pack's authored positions
+```
+
+Hosts can also move a whole semantic structure, or one available lateral
+instance, without mutating the data pack. Use `onStructureTransformChange` to
+persist those host-owned translations, and enable `"move"` interaction when the
+canvas should expose direct manipulation.
+
+```ts
+const viewer = await createSomakine(container, {
+  dataset: pack,
+  accessibleLabel: "Interactive anatomy model",
+  onStructureTransformChange(change) {
+    saveLayout(change.structureId, change.side, change.offset);
+  },
+});
+
+viewer.setStructureOffset("somakine:structure:femur", [0.12, 0, 0], { side: "left" });
+viewer.setInteractionMode("move");
+viewer.resetStructureOffsets();
+```
+
+Manual offsets compose with the exploded layout. `resetStructureOffsets()`
+clears only host-owned translations; `reset()` clears both manual offsets and
+the active explode amount. See [viewer layout methods](api/viewer.md#setexplodeamount).
+
 ### Control the camera and interaction
 
 The viewer calculates camera framing and orbit limits from the visible bounds,
@@ -350,9 +385,10 @@ const viewer = await createSomakine(container, {
   initialViewUp: [0, 0, 1],
 });
 
-// Toggle the primary mouse drag between rotate and pan.
+// Toggle the primary mouse drag between camera and structure operations.
 viewer.setInteractionMode("pan");
 viewer.setInteractionMode("rotate");
+viewer.setInteractionMode("move"); // drag a picked structure; blank space pans
 
 // Change locale; subsequent labels and messages use it.
 viewer.setLocale("zh-CN");
@@ -483,6 +519,8 @@ initialization itself.
 | --- | --- | --- |
 | `@somakine/core` | Types, validation, catalog, composition | nothing runtime |
 | `@somakine/viewer` | Three.js rendering and interaction | `@somakine/core`, `three` (peer) |
+| `@somakine/react` | React lifecycle wrapper and imperative handle | `@somakine/core`, `@somakine/viewer`, `react`/`three` (peers) |
+| `@somakine/vue` | Vue 3 lifecycle wrapper and imperative handle | `@somakine/core`, `@somakine/viewer`, `vue`/`three` (peers) |
 | `@somakine/bodyparts3d` | BodyParts3D provenance + pack builder | `@somakine/core` |
 | `@somakine/cli` | `soma` validation, inspection, composition CLI | `@somakine/core` |
 | `@somakine/musculoskeletal-basic` | Synthetic alpha fixture | `@somakine/core` |
