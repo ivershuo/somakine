@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@somakine/core": "0.2.0-alpha.1",
-    "@somakine/bodyparts3d-musculoskeletal": "0.2.0-alpha.1",
-    "@somakine/viewer": "0.2.0-alpha.3",
+    "@somakine/bodyparts3d-musculoskeletal": "0.2.0-alpha.2",
+    "@somakine/viewer": "0.2.0-alpha.4",
     "three": "^0.185.1"
   },
   "devDependencies": {
