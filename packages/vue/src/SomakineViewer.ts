@@ -167,6 +167,9 @@ export const SomakineViewer = defineComponent({
       showBody: () => {
         viewer?.showBody();
       },
+      resetView: () => {
+        viewer?.resetView();
+      },
       reset: () => {
         viewer?.reset();
       },

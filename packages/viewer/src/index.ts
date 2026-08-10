@@ -19,6 +19,7 @@ import {
 import { buildExplosionPlan, type ExplosionTarget } from "./explode.js";
 import { AssetLoadQueue } from "./loading.js";
 import { isEffectiveStructureVisible } from "./visibility.js";
+import { captureViewSnapshot, restoreViewSnapshot, type ViewSnapshot } from "./view.js";
 
 export type StructureSide = "none" | "left" | "right" | "bilateral";
 
@@ -225,6 +226,9 @@ export interface SomakineViewer {
    */
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
+  /** Restore the initial camera and transforms without changing visibility or loading assets. */
+  resetView(): void;
+  /** Restore the legacy whole-body semantic visibility and initial camera. */
   reset(): void;
   dispose(): void;
 }
@@ -520,8 +524,8 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   }>();
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
-  let initialView: { position: THREE.Vector3; target: THREE.Vector3 } | null = null;
-  let initialBodyView: { position: THREE.Vector3; target: THREE.Vector3 } | null = null;
+  let initialView: ViewSnapshot | null = null;
+  let initialBodyView: ViewSnapshot | null = null;
   let selectedTargets: HighlightTarget[] = [];
   let pointerDown: { x: number; y: number } | null = null;
   let pointerDragged = false;
@@ -685,6 +689,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     setLayerStyle,
     pickAt,
     showBody,
+    resetView,
     reset,
     dispose,
   };
@@ -1443,22 +1448,55 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   function showBody(): void { runWholeBodyOperation(false); }
 
   function reset(): void {
-    explodeAmount = 0;
-    explodeTypes = null;
-    explodeObjectOffsets.clear();
-    structureOffsets.clear();
-    for (const id of renderableStructureIds) applyTransformsForStructure(id);
+    resetTransforms(false);
     runWholeBodyOperation(true);
   }
 
-  function snapshotView(): { position: THREE.Vector3; target: THREE.Vector3 } {
-    return { position: camera.position.clone(), target: controls.target.clone() };
+  function resetView(): void {
+    ensureActive();
+    const revision = ++operationRevision;
+    // Keep a host's explode type filter as presentation state. The active
+    // amount and cached offsets are reset, so a later setExplode() recomputes
+    // the filtered plan from the authored layout.
+    resetTransforms(true);
+    clearHighlight();
+    // Do not call restoreInstanceVisibility here. Side-scoped visibility is a
+    // presentation detail of the current semantic set and must survive a
+    // camera/transform reset just like layer visibility and styles.
+    applyEffectiveVisibility();
+
+    const visible = visibleGroups();
+    if (initialView) restoreView(initialView);
+    else if (visible.length > 0) frameObjects(visible, false, initialViewDirectionVector);
+
+    // A resetView clear is observable even when the viewer did not have a
+    // local target: hosts use the empty group to clear their selection state.
+    options.onSelectionGroup?.([]);
+    // A host callback may intentionally start a newer operation (for example
+    // reconciling an empty selection). In that case its operation owns the
+    // resulting state and resetView must not publish a stale ready event.
+    if (disposed || revision !== operationRevision) return;
+    emitState(visible.length > 0 ? "ready" : "empty", visible.length > 0 ? "View reset" : "No visible geometry");
+    render();
   }
 
-  function restoreView(view: { position: THREE.Vector3; target: THREE.Vector3 }): void {
-    camera.position.copy(view.position);
-    controls.target.copy(view.target);
-    controls.update();
+  function resetTransforms(preserveExplodeTypes: boolean): void {
+    explodeAmount = 0;
+    if (!preserveExplodeTypes) explodeTypes = null;
+    explodeObjectOffsets.clear();
+    structureOffsets.clear();
+    // The cached offsets were discarded above. Mark the planner dirty so a
+    // later setExplode() recomputes them instead of reusing the empty cache.
+    explosionPlanDirty = true;
+    for (const id of renderableStructureIds) applyTransformsForStructure(id);
+  }
+
+  function snapshotView(): ViewSnapshot {
+    return captureViewSnapshot(camera, controls);
+  }
+
+  function restoreView(view: ViewSnapshot): void {
+    restoreViewSnapshot(camera, controls, view);
   }
 
   function render(): void {

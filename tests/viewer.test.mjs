@@ -6,6 +6,7 @@ import { assertSelfContainedGlb, applySideVisibility, calculateViewFit, combineS
 import { buildExplosionPlan } from "../packages/viewer/dist/explode.js";
 import { AssetLoadQueue } from "../packages/viewer/dist/loading.js";
 import { isEffectiveStructureVisible } from "../packages/viewer/dist/visibility.js";
+import { captureViewSnapshot, restoreViewSnapshot } from "../packages/viewer/dist/view.js";
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 
@@ -90,6 +91,38 @@ test("view vectors normalize and safely fall back from invalid axes", () => {
   assert.deepEqual(normalizeViewVector([0, 0, 2], [0, 1, 0]), [0, 0, 1]);
   assert.deepEqual(normalizeViewVector([0, 0, 0], [0, 1, 0]), [0, 1, 0]);
   assert.deepEqual(normalizeViewVector([Number.NaN, 0, 0], [0, 0, 1]), [0, 0, 1]);
+});
+
+test("view snapshots restore camera framing after a visibility refit", () => {
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 100);
+  camera.position.set(3, 4, 5);
+  camera.near = 0.25;
+  camera.far = 80;
+  camera.zoom = 1.15;
+  const controls = {
+    target: new THREE.Vector3(0.5, 0.75, -0.25),
+    minDistance: 1.2,
+    maxDistance: 24,
+    update() {},
+  };
+  const initial = captureViewSnapshot(camera, controls);
+
+  camera.position.set(-8, 2, 1);
+  camera.near = 0.01;
+  camera.far = 500;
+  camera.zoom = 2;
+  controls.target.set(4, 5, 6);
+  controls.minDistance = 0.05;
+  controls.maxDistance = 500;
+
+  restoreViewSnapshot(camera, controls, initial);
+  assert.deepEqual(camera.position.toArray(), [3, 4, 5]);
+  assert.deepEqual(controls.target.toArray(), [0.5, 0.75, -0.25]);
+  assert.equal(camera.near, 0.25);
+  assert.equal(camera.far, 80);
+  assert.equal(camera.zoom, 1.15);
+  assert.equal(controls.minDistance, 1.2);
+  assert.equal(controls.maxDistance, 24);
 });
 
 test("explosion planner is deterministic and preserves anatomical axis order", () => {

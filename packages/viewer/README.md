@@ -79,7 +79,8 @@ restoring only returns the structures in the current semantic visible set.
 `showBody` and `reset` restore the whole-body semantic visibility set, while an
 active layer visibility override remains in effect; `showBody` clears
 highlighting and may reframe the camera, while `reset` also restores the initial
-camera position.
+camera position. Use `resetView` to restore the camera and authored transforms
+without changing the current semantic-visible set or loading new assets.
 `setExplode(amount, options?)` applies a bounded holographic separation only to the
 structures currently visible. A bounds-only planner chooses among canonical
 three-dimensional directions, accounts for nearby blocking structures, and

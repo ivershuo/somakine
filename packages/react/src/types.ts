@@ -101,6 +101,7 @@ export interface SomakineViewerHandle {
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
+  resetView(): void;
   reset(): void;
 }
 

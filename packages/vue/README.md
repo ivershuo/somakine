@@ -87,6 +87,7 @@ function inspectPoint(clientX: number, clientY: number) {
 }
 await viewer.value?.preloadStructures(["somakine:structure:femur"]);
 viewer.value?.reset();
+viewer.value?.resetView(); // preserve the current semantic visibility
 ```
 
 The handle also supports shared layer ghosting through `setLayerStyle` and
@@ -97,8 +98,9 @@ restores only the current semantic visible subset. Hidden structures are
 excluded from normal picking, `pickAt`, and move-mode dragging.
 
 `setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
-highlighting without emitting a selection event. `focusStructure` is the
-selection-oriented exception: it isolates the target and emits its resolved
-selection.
+highlighting without emitting a selection event. `resetView` clears
+highlighting and emits an empty `selection-group` event. `focusStructure` is
+the selection-oriented exception: it isolates the target and emits its
+resolved selection.
 
 **API reference:** [docs/api/vue.md](https://github.com/ivershuo/somakine/blob/main/docs/api/vue.md)

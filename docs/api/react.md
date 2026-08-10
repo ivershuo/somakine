@@ -120,6 +120,7 @@ interface SomakineViewerHandle {
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
+  resetView(): void;
   reset(): void;
 }
 ```
@@ -142,6 +143,7 @@ function inspectPoint(clientX: number, clientY: number) {
   return viewer.current?.pickAt(clientX, clientY) ?? [];
 }
 viewer.current?.resetStructureOffsets();
+viewer.current?.resetView(); // preserve the current semantic visibility
 viewer.current?.reset();
 ```
 
@@ -173,9 +175,10 @@ keeping the remaining visible anatomy fixed.
   mismatch). Aborts caused by unmount are swallowed.
 
 `setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
-highlighting **without** emitting a selection callback. `focusStructure` is the
-selection-oriented exception: it isolates the target and emits its resolved
-selection.
+highlighting **without** emitting a selection callback. `resetView` clears
+highlighting and emits an empty `onSelectionGroup` callback so the host can
+clear its selection state. `focusStructure` is the selection-oriented
+exception: it isolates the target and emits its resolved selection.
 
 ## Lifecycle and remounting
 

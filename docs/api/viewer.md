@@ -212,6 +212,8 @@ multi-select only `onSelectionGroup` fires with more than one entry. Operations
 that change visibility, such as `setLayer`, `focusRegion`, `setVisible`,
 `showBody`, and `reset`, clear highlighting without emitting these selection
 callbacks.
+`resetView` also clears highlighting, but emits one empty `onSelectionGroup`
+callback so a host can clear its selection state.
 `setLayerVisibility` is an effective-visibility override and intentionally does
 not clear the current selection or emit a selection callback.
 
@@ -323,6 +325,7 @@ interface SomakineViewer {
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
+  resetView(): void;
   reset(): void;
   dispose(): void;
 }
@@ -684,6 +687,22 @@ framed. In
 completes. Framing may move the camera; use `reset()` when you also want the
 initial camera position and target.
 
+#### `.resetView()`
+
+```ts
+resetView(): void
+```
+
+Restores the initial camera position, target, orbit distance limits, clipping
+range, and zoom. It clears the active explode amount and all host-owned
+structure offsets, returning loaded geometry to its authored transforms. The
+current semantic-visible IDs, side-scoped visibility, layer visibility/style
+overrides, explode type filter, and loaded-asset set are preserved. It never
+requests new assets or changes the semantic visibility set. Clearing the viewer
+highlight emits an empty `onSelectionGroup` callback. Use this for a product
+“reset view” control when the host owns a curated overview or uses
+`loading.mode: "visible"`.
+
 #### `.reset()`
 
 ```ts
@@ -699,7 +718,8 @@ returning the arrangement to the authored data-pack transforms.
 When `initialVisibleStructureIds` is provided, the viewer keeps a separate
 full-body fit for reset instead of restoring a camera framed only to that sparse
 initial subset. In demand-driven mode, `reset()` first loads the full body if it
-has not been loaded yet. Use this for a "reset view" control.
+has not been loaded yet. This is the legacy whole-body operation; use
+`resetView()` when the current semantic visibility must be preserved.
 
 #### `.dispose()`
 

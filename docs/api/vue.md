@@ -110,6 +110,7 @@ interface SomakineViewerHandle {
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
+  resetView(): void;
   reset(): void;
 }
 ```
@@ -132,6 +133,7 @@ function inspectPoint(clientX: number, clientY: number) {
   return viewer.value?.pickAt(clientX, clientY) ?? [];
 }
 viewer.value?.resetStructureOffsets();
+viewer.value?.resetView(); // preserve the current semantic visibility
 await viewer.value?.preloadStructures(["somakine:structure:femur"]);
 viewer.value?.reset();
 ```
@@ -148,9 +150,10 @@ viewer, so a host can move only muscles, bones, or another semantic type while
 keeping the remaining visible anatomy fixed.
 
 `setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
-highlighting **without** emitting a selection event. `focusStructure` is the
-selection-oriented exception: it isolates the target and emits its resolved
-selection.
+highlighting **without** emitting a selection event. `resetView` clears
+highlighting and emits an empty `selection-group` event so the host can clear
+its selection state. `focusStructure` is the selection-oriented exception: it
+isolates the target and emits its resolved selection.
 
 ## Lifecycle and remounting
 

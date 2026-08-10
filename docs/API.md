@@ -336,6 +336,7 @@ viewer.setVisible([
 // If a layer was explicitly hidden, restore it before framing:
 viewer.setLayerVisibility("muscle", true);
 viewer.showBody();
+viewer.resetView(); // restore the camera without changing semantic visibility
 viewer.reset(); // also restores the initial camera
 ```
 
@@ -352,6 +353,11 @@ clear selection, or change explode/offset state. Restoring a layer only brings
 back structures in the current semantic visibility set; the override remains
 active across later visibility operations, `showBody()`, and `reset()` until
 the host passes `true`.
+
+Use `resetView()` for a reset control that must preserve the current semantic
+visibility and avoid new asset loads. The no-argument `reset()` remains the
+legacy whole-body reset and may load the complete renderable set in visible-only
+mode.
 
 ### Arrange and move structures
 
@@ -389,8 +395,9 @@ viewer.resetStructureOffsets();
 ```
 
 Manual offsets compose with the exploded layout. `resetStructureOffsets()`
-clears only host-owned translations; `reset()` clears both manual offsets and
-the active explode amount. See [viewer layout methods](api/viewer.md#setexplodeamount).
+clears only host-owned translations; `resetView()` and `reset()` clear both
+manual offsets and the active explode amount (`resetView()` keeps the selected
+explode type filter). See [viewer layout methods](api/viewer.md#setexplodeamount).
 
 ### Control the camera and interaction
 

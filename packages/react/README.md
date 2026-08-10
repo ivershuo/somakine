@@ -79,6 +79,7 @@ function inspectPoint(clientX: number, clientY: number) {
 }
 await viewer.current?.preloadStructures(["somakine:structure:femur"]);
 viewer.current?.reset();
+viewer.current?.resetView(); // preserve the current semantic visibility
 ```
 
 The handle also supports shared layer ghosting through `setLayerStyle` and
@@ -89,8 +90,9 @@ restores only the current semantic visible subset. Hidden structures are
 excluded from normal picking, `pickAt`, and move-mode dragging.
 
 `setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
-highlighting without emitting a selection callback. `focusStructure` is the
-selection-oriented exception: it isolates the target and emits its resolved
-selection.
+highlighting without emitting a selection callback. `resetView` clears
+highlighting and emits an empty `onSelectionGroup` callback. `focusStructure`
+is the selection-oriented exception: it isolates the target and emits its
+resolved selection.
 
 **API reference:** [docs/api/react.md](https://github.com/ivershuo/somakine/blob/main/docs/api/react.md)

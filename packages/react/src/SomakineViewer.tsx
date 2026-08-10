@@ -70,6 +70,9 @@ function createViewerHandle(
     showBody: () => {
       viewer.current?.showBody();
     },
+    resetView: () => {
+      viewer.current?.resetView();
+    },
     reset: () => {
       viewer.current?.reset();
     },
