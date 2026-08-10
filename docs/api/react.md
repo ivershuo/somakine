@@ -144,7 +144,7 @@ function inspectPoint(clientX: number, clientY: number) {
 }
 viewer.current?.resetStructureOffsets();
 viewer.current?.resetView(); // preserve the current semantic visibility
-viewer.current?.reset();
+viewer.current?.reset(); // restore the complete creation-time scene state
 ```
 
 `setLayerStyle` applies a shared style such as a ghosted layer. `pickAt` returns
@@ -174,9 +174,9 @@ keeping the remaining visible anatomy fixed.
   unmounting (for example WebGL initialization failure or an asset hash
   mismatch). Aborts caused by unmount are swallowed.
 
-`setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
-highlighting **without** emitting a selection callback. `resetView` clears
-highlighting and emits an empty `onSelectionGroup` callback so the host can
+`setLayer`, `setVisible`, `focusRegion`, and `showBody` clear highlighting
+**without** emitting a selection callback. `reset` and `resetView` clear
+highlighting and emit an empty `onSelectionGroup` callback so the host can
 clear its selection state. `focusStructure` is the selection-oriented
 exception: it isolates the target and emits its resolved selection.
 

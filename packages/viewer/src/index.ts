@@ -18,7 +18,7 @@ import {
 } from "@somakine/core";
 import { buildExplosionPlan, type ExplosionTarget } from "./explode.js";
 import { AssetLoadQueue } from "./loading.js";
-import { isEffectiveStructureVisible } from "./visibility.js";
+import { isEffectiveStructureVisible, restoreInitialVisibilityState } from "./visibility.js";
 import { captureViewSnapshot, restoreViewSnapshot, type ViewSnapshot } from "./view.js";
 
 export type StructureSide = "none" | "left" | "right" | "bilateral";
@@ -228,7 +228,7 @@ export interface SomakineViewer {
   showBody(): void;
   /** Restore the initial camera and transforms without changing visibility or loading assets. */
   resetView(): void;
-  /** Restore the legacy whole-body semantic visibility and initial camera. */
+  /** Restore the viewer's initialization-time scene state without evicting loaded assets. */
   reset(): void;
   dispose(): void;
 }
@@ -517,6 +517,9 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   // Layer visibility is an independent effective-visibility override so a
   // hidden layer can be restored without showing structures outside that set.
   const semanticVisibleIds = new Set<StructureId>();
+  // Immutable reset baseline captured from initialVisibleStructureIds after
+  // the catalog's renderable groups are known. Later asset loads never widen it.
+  const initialSemanticVisibleIds = new Set<StructureId>();
   const hiddenLayerTypes = new Set<StructureType>();
   const structureStyles = new Map<StructureId, {
     whole?: StructureStyle | null;
@@ -525,7 +528,6 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let initialView: ViewSnapshot | null = null;
-  let initialBodyView: ViewSnapshot | null = null;
   let selectedTargets: HighlightTarget[] = [];
   let pointerDown: { x: number; y: number } | null = null;
   let pointerDragged = false;
@@ -636,9 +638,13 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     }
 
     const initialVisible = options.initialVisibleStructureIds ? new Set(options.initialVisibleStructureIds) : null;
-    setSemanticVisibleIds(initialVisible ? renderableStructureIds.filter((id) => initialVisible.has(id)) : renderableStructureIds);
-    const initialLoadIds = loading.mode === "visible" && initialVisible
+    const initialRenderableIds = initialVisible
       ? renderableStructureIds.filter((id) => initialVisible.has(id))
+      : renderableStructureIds;
+    for (const id of initialRenderableIds) initialSemanticVisibleIds.add(id);
+    setSemanticVisibleIds(initialSemanticVisibleIds);
+    const initialLoadIds = loading.mode === "visible" && initialVisible
+      ? initialRenderableIds
       : renderableStructureIds;
     await preloadStructureIds(initialLoadIds, 0);
     if (internalAbort.signal.aborted) throw abortError();
@@ -647,20 +653,6 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     const visible = visibleGroups();
     if (visible.length > 0) frameObjects(visible, false);
     initialView = snapshotView();
-    if (initialVisible && loading.mode === "eager") {
-      // Keep a separate full-body camera snapshot for reset(). The displayed
-      // initial subset may be too small to frame the whole body correctly.
-      for (const group of groups.values()) group.visible = true;
-      const allVisible = visibleGroups();
-      if (allVisible.length > 0) {
-        frameObjects(allVisible, false);
-        initialBodyView = snapshotView();
-      }
-      applyEffectiveVisibility();
-      if (visible.length > 0) frameObjects(visible, false);
-    } else if (!initialVisible || loading.mode === "eager") {
-      initialBodyView = initialView;
-    }
     emitState(visible.length > 0 ? "ready" : "empty", visible.length > 0 ? "Anatomy ready" : "No visible geometry");
     render();
   } catch (error) {
@@ -1418,38 +1410,48 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     }
   }
 
-  function runWholeBodyOperation(resetCamera: boolean): void {
+  function runWholeBodyOperation(): void {
     ensureActive();
     const revision = ++operationRevision;
     restoreInstanceVisibility();
     clearHighlight();
     setSemanticVisibleIds(renderableStructureIds);
-    runAfterStructures(renderableStructureIds, revision, "Loading whole anatomy", () => applyWholeBodyState(resetCamera));
+    runAfterStructures(renderableStructureIds, revision, "Loading whole anatomy", applyWholeBodyState);
   }
 
-  function applyWholeBodyState(resetCamera: boolean): void {
+  function applyWholeBodyState(): void {
     restoreInstanceVisibility();
     setSemanticVisibleIds(renderableStructureIds);
     if (explodeAmount > 0) applyExplodeToVisible();
     const visible = visibleGroups();
-    if (visible.length > 0) {
-      // A lazy initial subset has no full-body snapshot yet. Build it from the
-      // pack's initial direction the first time reset() materializes the body.
-      frameObjects(visible, true, resetCamera && !initialBodyView ? initialViewDirectionVector : undefined);
-    }
-    if (resetCamera) {
-      if (initialBodyView) restoreView(initialBodyView);
-      else if (visible.length > 0) initialBodyView = snapshotView();
-    }
+    if (visible.length > 0) frameObjects(visible, true);
     emitState(visible.length > 0 ? "ready" : "empty", visible.length > 0 ? "Anatomy ready" : "No visible geometry");
     render();
   }
 
-  function showBody(): void { runWholeBodyOperation(false); }
+  function showBody(): void { runWholeBodyOperation(); }
 
   function reset(): void {
+    ensureActive();
+    const revision = ++operationRevision;
+    restoreInstanceVisibility();
+    clearHighlight();
     resetTransforms(false);
-    runWholeBodyOperation(true);
+    resetStyles();
+
+    // This is intentionally one atomic semantic replacement: every group not
+    // in the immutable initialization baseline becomes hidden, including
+    // geometry loaded after creation. The loaded cache itself is untouched.
+    restoreInitialVisibilityState(semanticVisibleIds, hiddenLayerTypes, initialSemanticVisibleIds);
+    applyEffectiveVisibility();
+    const visible = visibleGroups();
+    if (initialView) restoreView(initialView);
+    else if (visible.length > 0) frameObjects(visible, false, initialViewDirectionVector);
+
+    options.onSelectionGroup?.([]);
+    if (disposed || revision !== operationRevision) return;
+    emitState(visible.length > 0 ? "ready" : "empty", visible.length > 0 ? "Initial state restored" : "No visible geometry");
+    render();
   }
 
   function resetView(): void {
@@ -1489,6 +1491,18 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     // later setExplode() recomputes them instead of reusing the empty cache.
     explosionPlanDirty = true;
     for (const id of renderableStructureIds) applyTransformsForStructure(id);
+  }
+
+  function resetStyles(): void {
+    layerStyles.clear();
+    structureStyles.clear();
+    for (const group of groups.values()) {
+      group.traverse((object) => {
+        delete object.userData.somakineLayerStyle;
+        delete object.userData.somakineStyle;
+      });
+      setHighlighted(group, false);
+    }
   }
 
   function snapshotView(): ViewSnapshot {

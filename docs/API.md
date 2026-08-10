@@ -332,12 +332,11 @@ viewer.setVisible([
   "somakine:structure:humerus",
 ]);
 
-// Return to the whole-body view.
-// If a layer was explicitly hidden, restore it before framing:
+// Explicitly show and frame the whole body.
 viewer.setLayerVisibility("muscle", true);
 viewer.showBody();
 viewer.resetView(); // restore the camera without changing semantic visibility
-viewer.reset(); // also restores the initial camera
+viewer.reset(); // restore the complete creation-time scene state
 ```
 
 `setLayer`, `setVisible`, and `focusRegion` replace the current visibility set,
@@ -351,13 +350,16 @@ real scene visibility, so hidden structures are excluded from click picking,
 `pickAt`, and move-mode dragging. It does not load assets, change the camera,
 clear selection, or change explode/offset state. Restoring a layer only brings
 back structures in the current semantic visibility set; the override remains
-active across later visibility operations, `showBody()`, and `reset()` until
-the host passes `true`.
+active across later visibility operations and `showBody()` until the host passes
+`true`. `reset()` clears it when restoring the creation-time state.
 
 Use `resetView()` for a reset control that must preserve the current semantic
-visibility and avoid new asset loads. The no-argument `reset()` remains the
-legacy whole-body reset and may load the complete renderable set in visible-only
-mode.
+visibility and avoid new asset loads. Use `reset()` to return to the exact
+creation-time scene state: initial semantic subset and camera, authored
+transforms, default styles, visible layers, and no selection. It also avoids new
+loads and keeps any later dynamically loaded assets cached but hidden unless
+they were part of the initial subset. `showBody()` is the explicit whole-body
+operation.
 
 ### Arrange and move structures
 

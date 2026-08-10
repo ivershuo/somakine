@@ -16,3 +16,18 @@ export function isEffectiveStructureVisible(
 ): boolean {
   return semanticVisibleIds.has(id) && (type === undefined || !hiddenLayerTypes.has(type));
 }
+
+/**
+ * Restore the creation-time visibility baseline without touching loaded-asset
+ * bookkeeping. Keeping this as a pure state transition makes the reset
+ * contract independent from asynchronous resource completion.
+ */
+export function restoreInitialVisibilityState(
+  semanticVisibleIds: Set<StructureId>,
+  hiddenLayerTypes: Set<StructureType>,
+  initialVisibleIds: ReadonlySet<StructureId>,
+): void {
+  semanticVisibleIds.clear();
+  for (const id of initialVisibleIds) semanticVisibleIds.add(id);
+  hiddenLayerTypes.clear();
+}

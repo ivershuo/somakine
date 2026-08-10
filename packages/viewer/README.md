@@ -76,11 +76,13 @@ parameters; a `{ side }` styles one side, overriding the structure's base.
 assets, changing the camera, clearing selection, or changing explode/offset
 state. Hidden groups are excluded from click, `pickAt`, and move-mode picking;
 restoring only returns the structures in the current semantic visible set.
-`showBody` and `reset` restore the whole-body semantic visibility set, while an
-active layer visibility override remains in effect; `showBody` clears
-highlighting and may reframe the camera, while `reset` also restores the initial
-camera position. Use `resetView` to restore the camera and authored transforms
-without changing the current semantic-visible set or loading new assets.
+`showBody` is the explicit whole-body operation and may load missing geometry.
+`reset` restores the complete creation-time scene state: its initial semantic
+subset and camera, authored transforms, default styles and visible layers, and
+no selection. It never loads or evicts assets, so geometry loaded later remains
+cached but hidden unless it belonged to the initial subset. Use `resetView` to
+restore the camera and authored transforms without changing the current
+semantic-visible set, side filters, styles, or layer visibility.
 `setExplode(amount, options?)` applies a bounded holographic separation only to the
 structures currently visible. A bounds-only planner chooses among canonical
 three-dimensional directions, accounts for nearby blocking structures, and

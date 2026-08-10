@@ -135,7 +135,7 @@ function inspectPoint(clientX: number, clientY: number) {
 viewer.value?.resetStructureOffsets();
 viewer.value?.resetView(); // preserve the current semantic visibility
 await viewer.value?.preloadStructures(["somakine:structure:femur"]);
-viewer.value?.reset();
+viewer.value?.reset(); // restore the complete creation-time scene state
 ```
 
 `setLayerStyle` applies a shared style such as a ghosted layer. `pickAt` returns
@@ -149,9 +149,9 @@ it does not load assets or change the camera. It is independent from
 viewer, so a host can move only muscles, bones, or another semantic type while
 keeping the remaining visible anatomy fixed.
 
-`setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
-highlighting **without** emitting a selection event. `resetView` clears
-highlighting and emits an empty `selection-group` event so the host can clear
+`setLayer`, `setVisible`, `focusRegion`, and `showBody` clear highlighting
+**without** emitting a selection event. `reset` and `resetView` clear
+highlighting and emit an empty `selection-group` event so the host can clear
 its selection state. `focusStructure` is the selection-oriented exception: it
 isolates the target and emits its resolved selection.
 

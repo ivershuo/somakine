@@ -86,7 +86,7 @@ function inspectPoint(clientX: number, clientY: number) {
   return viewer.value?.pickAt(clientX, clientY) ?? [];
 }
 await viewer.value?.preloadStructures(["somakine:structure:femur"]);
-viewer.value?.reset();
+viewer.value?.reset(); // restore the complete creation-time scene state
 viewer.value?.resetView(); // preserve the current semantic visibility
 ```
 
@@ -97,9 +97,9 @@ until the viewer is ready.
 restores only the current semantic visible subset. Hidden structures are
 excluded from normal picking, `pickAt`, and move-mode dragging.
 
-`setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
-highlighting without emitting a selection event. `resetView` clears
-highlighting and emits an empty `selection-group` event. `focusStructure` is
+`setLayer`, `setVisible`, `focusRegion`, and `showBody` clear highlighting
+without emitting a selection event. `reset` and `resetView` clear highlighting
+and emit an empty `selection-group` event. `focusStructure` is
 the selection-oriented exception: it isolates the target and emits its
 resolved selection.
 

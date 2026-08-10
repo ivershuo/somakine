@@ -111,7 +111,7 @@ interface CreateSomakineOptions {
 | `signal` | Abort the entire initialization. An aborted init disposes everything and rejects with `AbortError`. |
 | `assetResolver` | Custom GLB byte loader. Falls back to `defaultAssetResolver`. |
 | `onSelection` | Fires for single-structure selections (programmatic or click). |
-| `onSelectionGroup` | Fires for canvas/programmatic selection changes and receives the complete group. An empty group is emitted when `selectStructures([])` clears the selection or Ctrl/Cmd-click removes the last picked mesh; visibility, layer, focus, and reset operations clear highlighting without emitting a selection callback. |
+| `onSelectionGroup` | Fires for canvas/programmatic selection changes and receives the complete group. An empty group is emitted when selection is explicitly cleared, including by `reset()` and `resetView()`; other visibility, layer, and region-focus operations clear highlighting without emitting a selection callback. |
 | `onStateChange` | Lifecycle/state updates for spinners, status text, and `aria-busy`. |
 | `onAssetProgress` | Fires for each requested GLB asset at `queued`, `fetching`, `decoding`, `ready`, or `error`; `completed`/`total` count unique GLB assets referenced by renderable structures. |
 | `onStructureTransformChange` | Fires when a host call or `"move"` interaction changes a structure's user-owned offset. |
@@ -141,9 +141,11 @@ interface ViewerAssetProgress {
 `"visible"` uses the pack's semantic structure and region relationships, not
 example-specific IDs. The initial visible list is optional: omitting it keeps
 whole-body startup behavior, while providing it makes creation load only that
-subset. `setVisible`, `setLayer`, `focus*`, `showBody`, and `reset` automatically
-load any missing geometry they need. Use `preloadStructures` when a host wants
-to warm a route or interaction before making it visible.
+subset. `setVisible`, `setLayer`, `focus*`, and `showBody` automatically load
+any missing geometry they need. `reset` never loads: it restores the immutable
+creation-time subset, whose resources were loaded before creation completed.
+Use `preloadStructures` when a host wants to warm a route or interaction before
+making it visible.
 `setLayerVisibility` is intentionally different: it only toggles an already
 created structure group's effective visibility, so it never loads assets or
 re-frames the camera.
@@ -210,10 +212,9 @@ many for multi-select, and an empty group when an explicit selection operation
 clears the selection). When exactly one structure is selected, both fire; for
 multi-select only `onSelectionGroup` fires with more than one entry. Operations
 that change visibility, such as `setLayer`, `focusRegion`, `setVisible`,
-`showBody`, and `reset`, clear highlighting without emitting these selection
-callbacks.
-`resetView` also clears highlighting, but emits one empty `onSelectionGroup`
-callback so a host can clear its selection state.
+and `showBody`, clear highlighting without emitting these selection callbacks.
+Both `reset` and `resetView` clear highlighting and emit one empty
+`onSelectionGroup` callback so a host can clear its selection state.
 `setLayerVisibility` is an effective-visibility override and intentionally does
 not clear the current selection or emit a selection callback.
 
@@ -535,8 +536,9 @@ viewer.setLayerVisibility("muscle", false); // real hidden state; no camera chan
 viewer.setLayerVisibility("muscle", true);  // restores the current semantic subset
 ```
 
-The override remains active across later semantic visibility operations,
-`showBody()`, and `reset()` until the host explicitly passes `true`.
+The override remains active across later semantic visibility operations and
+`showBody()` until the host explicitly passes `true`. `reset()` clears all
+layer visibility overrides as part of restoring the creation-time state.
 
 #### `.selectStructure(id, options?)`
 
@@ -684,8 +686,9 @@ loaded, and every type without an active `setLayerVisibility(type, false)` overr
 is made visible. The current highlight is cleared and the visible bounds are
 framed. In
 `loading.mode: "visible"`, this may emit loading progress before the operation
-completes. Framing may move the camera; use `reset()` when you also want the
-initial camera position and target.
+completes. Framing may move the camera. Use `resetView()` to restore the initial
+camera while keeping the current semantic set, or `reset()` to restore the
+complete creation-time scene state.
 
 #### `.resetView()`
 
@@ -709,17 +712,23 @@ highlight emits an empty `onSelectionGroup` callback. Use this for a product
 reset(): void
 ```
 
-`showBody()` plus a return to the initial full-body camera position and target.
-Active layer visibility overrides remain in effect, so call
-`setLayerVisibility(type, true)` first when a reset control should show every
-layer.
-It also clears the active explode amount and all host-owned structure offsets,
-returning the arrangement to the authored data-pack transforms.
-When `initialVisibleStructureIds` is provided, the viewer keeps a separate
-full-body fit for reset instead of restoring a camera framed only to that sparse
-initial subset. In demand-driven mode, `reset()` first loads the full body if it
-has not been loaded yet. This is the legacy whole-body operation; use
-`resetView()` when the current semantic visibility must be preserved.
+Restores the scene state captured at creation. The semantic visible set returns
+to `initialVisibleStructureIds` (or the whole body when that option was omitted),
+and the camera returns to the view originally framed for that set. Side filters,
+layer visibility overrides, layer/structure styles, explode state, host-owned
+structure offsets, and selection are cleared. An empty `onSelectionGroup` is
+emitted so the host can reconcile its selection UI.
+
+This operation never requests assets and never evicts assets already loaded.
+If resource A was dynamically loaded after creation, reset hides A unless it
+belongs to the initial set but leaves its geometry cached; a later operation on
+A reuses that geometry. Even if A was still loading when reset ran, completion
+cannot widen the reset visibility set. Locale and interaction mode are runtime
+configuration and are intentionally preserved.
+
+Use `showBody()` for the explicit whole-body operation. Use `resetView()` when
+the current semantic visibility, side filters, layer overrides/styles, and
+loaded-asset set must all be preserved while only camera and transforms reset.
 
 #### `.dispose()`
 

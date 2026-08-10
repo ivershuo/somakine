@@ -28,14 +28,16 @@ const initialVisibleStructureIds = catalog.structures()
 const viewerHost = required<HTMLElement>("viewer");
 const localeSelect = required<HTMLSelectElement>("locale");
 const regionSelect = required<HTMLSelectElement>("region");
+const layerSelect = required<HTMLSelectElement>("layer-select");
 const structureSelect = required<HTMLSelectElement>("structure");
 const layers = required<HTMLElement>("layers");
-const dragModes = required<HTMLElement>("drag-modes");
+const dragModeSelect = required<HTMLSelectElement>("drag-mode");
 const explodeInput = required<HTMLInputElement>("explode");
 const explodeValue = required<HTMLOutputElement>("explode-value");
 const explodeScopeSelect = required<HTMLSelectElement>("explode-scope");
 const layoutStatus = required<HTMLElement>("layout-status");
 const resetLayoutButton = required<HTMLButtonElement>("reset-layout");
+const resetViewButton = required<HTMLButtonElement>("reset-view");
 const resetButton = required<HTMLButtonElement>("reset");
 const demoSideButton = required<HTMLButtonElement>("demo-side");
 const status = required<HTMLElement>("status");
@@ -140,6 +142,20 @@ regionSelect.addEventListener("change", () => {
   applyFilters();
 });
 
+layerSelect.addEventListener("change", () => {
+  const value = layerSelect.value as StructureType | "all";
+  layerFilter = value === "all" ? null : value;
+  if (selectedStructureId && !structureMatchesLayer(selectedStructureId, layerFilter)) clearSelection();
+  renderControls();
+  applyFilters();
+});
+
+dragModeSelect.addEventListener("change", () => {
+  interactionMode = dragModeSelect.value as InteractionMode;
+  viewer.setInteractionMode(interactionMode);
+  renderControls();
+});
+
 structureSelect.addEventListener("change", () => {
   if (structureSelect.value) chooseStructure(structureSelect.value as StructureId);
 });
@@ -147,14 +163,23 @@ structureSelect.addEventListener("change", () => {
 resetButton.addEventListener("click", () => {
   regionFilter = "body";
   layerFilter = null;
-  muscleFilter = "all";
+  muscleFilter = "primary";
+  ghostMuscles = false;
   musclesHidden = false;
   explodeAmount = 0;
   explodeScope = "all";
   clearSelection();
-  viewer.setLayerVisibility("muscle", true);
   renderControls();
   viewer.reset();
+});
+
+resetViewButton.addEventListener("click", () => {
+  // Preserve the current curated/filtered visibility set while restoring the
+  // initial camera and authored structure layout. This is the reset contract
+  // recommended for hosts using visible-only loading.
+  explodeAmount = 0;
+  viewer.resetView();
+  renderControls();
 });
 
 explodeInput.addEventListener("input", () => {
@@ -220,24 +245,15 @@ function renderControls(): void {
   }
   explodeScopeSelect.value = explodeScope;
 
+  const layerLabels = locale === "zh-CN"
+    ? { all: "全部", bone: "骨骼", muscle: "肌肉", joint: "关节", ligament: "韧带", tendon: "肌腱" }
+    : { all: "All", bone: "Bone", muscle: "Muscle", joint: "Joint", ligament: "Ligament", tendon: "Tendon" };
+  const layerKeys = ["all", "bone", "muscle", "joint", "ligament", "tendon"] as const;
+  layerSelect.replaceChildren();
+  for (const key of layerKeys) layerSelect.append(option(key, layerLabels[key]));
+  layerSelect.value = layerFilter ?? "all";
+
   if (!layers.childElementCount) {
-    const definitions: Array<[string, StructureType | null]> = [
-      ["all", null], ["bone", "bone"], ["muscle", "muscle"], ["joint", "joint"], ["ligament", "ligament"], ["tendon", "tendon"],
-    ];
-    for (const [label, type] of definitions) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = label;
-      button.dataset.layer = label;
-      button.setAttribute("aria-pressed", String((type === null && layerFilter === null) || type === layerFilter));
-      button.addEventListener("click", () => {
-        layerFilter = type;
-        if (selectedStructureId && !structureMatchesLayer(selectedStructureId, layerFilter)) clearSelection();
-        renderControls();
-        applyFilters();
-      });
-      layers.append(button);
-    }
     const ghost = document.createElement("button");
     ghost.type = "button";
     ghost.dataset.ghost = "";
@@ -269,9 +285,6 @@ function renderControls(): void {
     });
     layers.append(primaryToggle);
   }
-  const layerLabels = locale === "zh-CN"
-    ? { all: "全部", bone: "骨骼", muscle: "肌肉", joint: "关节", ligament: "韧带", tendon: "肌腱" }
-    : { all: "All", bone: "Bone", muscle: "Muscle", joint: "Joint", ligament: "Ligament", tendon: "Tendon" };
   for (const button of layers.querySelectorAll("button")) {
     if (button.dataset.ghost !== undefined) {
       button.textContent = locale === "zh-CN" ? "半透明肌肉" : "Ghost muscles";
@@ -290,37 +303,16 @@ function renderControls(): void {
       button.setAttribute("aria-pressed", String(musclesHidden));
       continue;
     }
-    const key = button.dataset.layer as keyof typeof layerLabels;
-    button.textContent = layerLabels[key];
-    const type = key === "all" ? null : key as StructureType;
-    button.setAttribute("aria-pressed", String((type === null && layerFilter === null) || type === layerFilter));
   }
 
-  if (!dragModes.childElementCount) {
-    const definitions: Array<[InteractionMode, string]> = [["rotate", "rotate"], ["pan", "pan"], ["move", "move"]];
-    for (const [mode, label] of definitions) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.dataset.dragMode = mode;
-      button.setAttribute("aria-pressed", String(mode === interactionMode));
-      button.addEventListener("click", () => {
-        interactionMode = mode;
-        viewer.setInteractionMode(mode);
-        renderControls();
-      });
-      button.textContent = label;
-      dragModes.append(button);
-    }
-  }
   const dragLabels: Record<InteractionMode, string> = locale === "zh-CN"
     ? { rotate: "旋转", pan: "平移", move: "移动结构" }
     : { rotate: "Rotate", pan: "Pan", move: "Move structures" };
-  for (const button of dragModes.querySelectorAll("button")) {
-    const mode = button.dataset.dragMode as InteractionMode;
-    button.textContent = dragLabels[mode];
-    button.setAttribute("aria-pressed", String(mode === interactionMode));
-  }
-  resetButton.textContent = locale === "zh-CN" ? "重置全身视图" : "Reset body";
+  dragModeSelect.replaceChildren();
+  for (const mode of ["rotate", "pan", "move"] as const) dragModeSelect.append(option(mode, dragLabels[mode]));
+  dragModeSelect.value = interactionMode;
+  resetViewButton.textContent = locale === "zh-CN" ? "重置视角（保留当前结构）" : "Reset view (keep current set)";
+  resetButton.textContent = locale === "zh-CN" ? "恢复初始状态" : "Reset initial state";
   explodeValue.textContent = `${Math.round(explodeAmount * 100)}%`;
   explodeInput.value = String(explodeAmount);
   const scopeLabel = explodeScopeLabels[explodeScope];

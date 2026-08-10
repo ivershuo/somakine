@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { assertSelfContainedGlb, applySideVisibility, calculateViewFit, combineStructureSides, createPrimitiveObject, disposeObject3D, findGltfNode, matchesSide, normalizeViewVector, pickStructureHit, structureHighlightObjects, verifyAssetBytes, visibleStructureHits } from "@somakine/viewer";
 import { buildExplosionPlan } from "../packages/viewer/dist/explode.js";
 import { AssetLoadQueue } from "../packages/viewer/dist/loading.js";
-import { isEffectiveStructureVisible } from "../packages/viewer/dist/visibility.js";
+import { isEffectiveStructureVisible, restoreInitialVisibilityState } from "../packages/viewer/dist/visibility.js";
 import { captureViewSnapshot, restoreViewSnapshot } from "../packages/viewer/dist/view.js";
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
@@ -298,6 +298,20 @@ test("layer visibility restores only the current semantic structure set", () => 
   assert.equal(isEffectiveStructureVisible("bone", "bone", semanticVisibleIds, hiddenLayerTypes), true);
   assert.equal(isEffectiveStructureVisible("muscle", "muscle", semanticVisibleIds, hiddenLayerTypes), true);
   assert.equal(isEffectiveStructureVisible("unselected-muscle", "muscle", semanticVisibleIds, hiddenLayerTypes), false);
+});
+
+test("reset visibility restores the immutable initial subset without evicting dynamic assets", () => {
+  const initialVisibleIds = new Set(["initial-bone", "initial-muscle"]);
+  const semanticVisibleIds = new Set(["dynamic-a"]);
+  const hiddenLayerTypes = new Set(["muscle"]);
+  const loadedStructureIds = new Set(["initial-bone", "initial-muscle", "dynamic-a"]);
+
+  restoreInitialVisibilityState(semanticVisibleIds, hiddenLayerTypes, initialVisibleIds);
+
+  assert.deepEqual(semanticVisibleIds, initialVisibleIds);
+  assert.equal(hiddenLayerTypes.size, 0);
+  assert.deepEqual(loadedStructureIds, new Set(["initial-bone", "initial-muscle", "dynamic-a"]));
+  assert.equal(initialVisibleIds.has("dynamic-a"), false);
 });
 
 test("picking skips hit objects hidden by themselves or an ancestor", () => {
