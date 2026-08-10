@@ -116,6 +116,8 @@ interface SomakineViewerHandle {
   setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
   resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
+  setLayerStyle(type: StructureType, style: StructureStyle | null): void;
+  pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
   reset(): void;
 }
@@ -133,9 +135,17 @@ viewer.current?.selectStructure("somakine:structure:femur");
 viewer.current?.focusRegion("somakine:region:knee");
 viewer.current?.setExplode(0.5);
 viewer.current?.setInteractionMode("move");
+viewer.current?.setLayerStyle("muscle", { opacity: 0.2, transparent: true });
+function inspectPoint(clientX: number, clientY: number) {
+  return viewer.current?.pickAt(clientX, clientY) ?? [];
+}
 viewer.current?.resetStructureOffsets();
 viewer.current?.reset();
 ```
+
+`setLayerStyle` applies a shared style such as a ghosted layer. `pickAt` returns
+all visible structures under the client-point, nearest first, including
+occluded structures; before the viewer is ready it returns an empty array.
 
 ## Callbacks and events
 

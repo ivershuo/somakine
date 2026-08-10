@@ -1,6 +1,6 @@
 {
   "name": "@somakine/react",
-  "version": "0.2.0-alpha.1",
+  "version": "0.2.0-alpha.2",
   "description": "React component for the Somakine 3D anatomy viewer.",
   "repository": { "type": "git", "url": "git+https://github.com/ivershuo/somakine.git", "directory": "packages/react" },
   "homepage": "https://github.com/ivershuo/somakine#readme",

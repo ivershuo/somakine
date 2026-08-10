@@ -72,9 +72,17 @@ viewer.current?.selectStructure("somakine:structure:femur");
 viewer.current?.focusRegion("somakine:region:knee");
 viewer.current?.setExplode(0.5);
 viewer.current?.setInteractionMode("move");
+viewer.current?.setLayerStyle("muscle", { opacity: 0.2, transparent: true });
+function inspectPoint(clientX: number, clientY: number) {
+  return viewer.current?.pickAt(clientX, clientY) ?? [];
+}
 await viewer.current?.preloadStructures(["somakine:structure:femur"]);
 viewer.current?.reset();
 ```
+
+The handle also supports shared layer ghosting through `setLayerStyle` and
+occlusion-aware deep picking through `pickAt`. `pickAt` returns an empty array
+until the viewer is ready.
 
 `setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
 highlighting without emitting a selection callback. `focusStructure` is the

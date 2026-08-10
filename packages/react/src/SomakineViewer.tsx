@@ -60,6 +60,10 @@ function createViewerHandle(
     setStructureStyle: (id, style, options) => {
       viewer.current?.setStructureStyle(id, style, options);
     },
+    setLayerStyle: (type, style) => {
+      viewer.current?.setLayerStyle(type, style);
+    },
+    pickAt: (clientX, clientY) => viewer.current?.pickAt(clientX, clientY) ?? [],
     showBody: () => {
       viewer.current?.showBody();
     },

@@ -5,6 +5,7 @@ import type {
   LateralSide,
   StructureSelectionEntry,
   StructureSelectionOptions,
+  StructurePick,
   StructureSide,
   StructureOffset,
   StructureOffsetOptions,
@@ -13,7 +14,10 @@ import type {
   ViewerSelection,
   ViewerSelectionGroup,
   ViewerState,
+  ViewerPhase,
+  ViewerAssetLoadingPhase,
   ViewerAssetProgress,
+  ViewerLoadingMode,
   ViewerLoadingOptions,
 } from "@somakine/viewer";
 
@@ -42,6 +46,8 @@ export interface SomakineViewerHandle {
   setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
   resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
+  setLayerStyle(type: StructureType, style: StructureStyle | null): void;
+  pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
   reset(): void;
 }
@@ -56,6 +62,7 @@ export type {
   StructureId,
   StructureSelectionEntry,
   StructureSelectionOptions,
+  StructurePick,
   StructureSide,
   StructureOffset,
   StructureOffsetOptions,
@@ -65,6 +72,9 @@ export type {
   ViewerSelection,
   ViewerSelectionGroup,
   ViewerState,
+  ViewerPhase,
+  ViewerAssetLoadingPhase,
   ViewerAssetProgress,
+  ViewerLoadingMode,
   ViewerLoadingOptions,
 };

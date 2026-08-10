@@ -157,6 +157,10 @@ export const SomakineViewer = defineComponent({
       setStructureStyle: (id, style, options) => {
         viewer?.setStructureStyle(id, style, options);
       },
+      setLayerStyle: (type, style) => {
+        viewer?.setLayerStyle(type, style);
+      },
+      pickAt: (clientX, clientY) => viewer?.pickAt(clientX, clientY) ?? [],
       showBody: () => {
         viewer?.showBody();
       },

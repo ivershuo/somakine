@@ -95,6 +95,7 @@ Function-by-function references:
 - [Data-pack schema](docs/SCHEMA.md) — records and coverage modes
 - [Developer data extensions](docs/DATA_EXTENSIONS.md) — authoring and composition
 - [Alpha release checklist](docs/RELEASING.md) — versioning, pack inspection, publish order
+- [React/Vue alpha.2 upgrade notes](docs/UPGRADE-0.2.0-alpha.2.md) — wrapper API additions for downstreams
 - [`@somakine/core`](docs/api/core.md) — catalog, validation, composition
 - [`@somakine/viewer`](docs/api/viewer.md) — Three.js viewer
 - [`@somakine/react`](docs/api/react.md) — React component wrapper
