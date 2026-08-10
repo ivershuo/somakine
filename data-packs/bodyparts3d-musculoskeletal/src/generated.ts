@@ -4269,11 +4269,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "kind": "gltf",
       "uri": "assets/bodyparts3d/elbow-forearm.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "11dd4446f38622903490c36d21ea86d82872c3bbf93fe344b8aec7e41e923229",
-      "bytes": 188000,
+      "sha256": "2943edfba300489def9e8f925a3f6fe9c23303e34036ae8462f488913b3de8f1",
+      "bytes": 36540,
       "geometry": {
-        "vertices": 5302,
-        "gpuBytes": 182964
+        "vertices": 996,
+        "gpuBytes": 33852
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -4285,11 +4285,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "kind": "gltf",
       "uri": "assets/bodyparts3d/head-neck.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "296eba3c1fdd91eaff770e95bc3d84fdf685766e68737473ad476ec6c6e601de",
-      "bytes": 3429076,
+      "sha256": "4dc4faf4359d849b63cda83c1c63449567e90ad85482096c7a971136c7b3c5ac",
+      "bytes": 3404352,
       "geometry": {
-        "vertices": 99864,
-        "gpuBytes": 3388332
+        "vertices": 99177,
+        "gpuBytes": 3364668
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -4301,11 +4301,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "kind": "gltf",
       "uri": "assets/bodyparts3d/hip-pelvis.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "25bb37cb47c2f51917bbe7ff6c88c1571f1f69b377b75edeb094c706abf44940",
-      "bytes": 641388,
+      "sha256": "bd8082d950af9cc952fe38896f668339ca77e9989e882bf6bbb16dca2500f4ea",
+      "bytes": 362228,
       "geometry": {
-        "vertices": 18188,
-        "gpuBytes": 630624
+        "vertices": 10356,
+        "gpuBytes": 354888
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -4317,11 +4317,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "kind": "gltf",
       "uri": "assets/bodyparts3d/knee.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "a8b468223b5ec028a1e6040e21dbfd40edbe26eede35cfbd678291bf02215846",
-      "bytes": 239896,
+      "sha256": "3fd6a4084513af36a7e374b684c8434d112f43dc57e2edc7fa924276bfa52d84",
+      "bytes": 123024,
       "geometry": {
-        "vertices": 6462,
-        "gpuBytes": 230352
+        "vertices": 3265,
+        "gpuBytes": 115788
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -4349,11 +4349,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "kind": "gltf",
       "uri": "assets/bodyparts3d/spine-trunk.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "7cfc11d9e4895bf3df0c3bf610c2cfec705592e2f690b61493199a92e9f5ad3c",
-      "bytes": 4552616,
+      "sha256": "a84d7c65e05a2566ea75b097ab9ce0b35e9ceeb4149f68c61d2fb02643baf5de",
+      "bytes": 4218040,
       "geometry": {
-        "vertices": 126635,
-        "gpuBytes": 4494228
+        "vertices": 117146,
+        "gpuBytes": 4165320
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -4525,11 +4525,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "kind": "gltf",
       "uri": "assets/bodyparts3d/supplement-ankle-foot-connective.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "854d7f38333208496d716620bf713de9337746d4b014271308517a13a64364a7",
-      "bytes": 682580,
+      "sha256": "ff158b0b0894191ae51ed08951f2b04efe518e255d102ea6ab4a27ad159deef8",
+      "bytes": 377608,
       "geometry": {
-        "vertices": 22009,
-        "gpuBytes": 672792
+        "vertices": 12219,
+        "gpuBytes": 372504
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -4589,11 +4589,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "kind": "gltf",
       "uri": "assets/bodyparts3d/supplement-spine-trunk-connective.glb",
       "mediaType": "model/gltf-binary",
-      "sha256": "9ea0b47af3e0221a74c076010477b99b8b82a2b9fe163977a88ffda87e2efa9e",
-      "bytes": 3010384,
+      "sha256": "67ef5501e27a48416edf5a5128492ff032130797f8543f8668ce46385febe799",
+      "bytes": 1565776,
       "geometry": {
-        "vertices": 96649,
-        "gpuBytes": 2948328
+        "vertices": 50390,
+        "gpuBytes": 1534164
       },
       "sourceIds": [
         "bodyparts3d-4"
@@ -6140,15 +6140,6 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       }
     },
     {
-      "id": "somakine:instance:lumbar-vertebra",
-      "assetId": "somakine:asset:bodyparts3d-4:spine-trunk",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "spine-trunk:lumbar-vertebra"
-      }
-    },
-    {
       "id": "somakine:instance:lunate-fj3268",
       "assetId": "somakine:asset:bodyparts3d-4:wrist-hand",
       "laterality": "left",
@@ -6560,15 +6551,6 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "selector": {
         "kind": "node-name",
         "value": "spine-trunk:pectoralis-minor:isa:FJ1456M"
-      }
-    },
-    {
-      "id": "somakine:instance:pelvis",
-      "assetId": "somakine:asset:bodyparts3d-4:hip-pelvis",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "hip-pelvis:pelvis"
       }
     },
     {
@@ -7769,204 +7751,6 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       }
     },
     {
-      "id": "somakine:instance:intervertebral-symphysis-of-axis-fj3202",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:intervertebral-symphysis-of-axis:partof:FJ3202"
-      }
-    },
-    {
-      "id": "somakine:instance:third-cervical-intervertebral-symphysis-fj3213",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:third-cervical-intervertebral-symphysis:partof:FJ3213"
-      }
-    },
-    {
-      "id": "somakine:instance:fourth-cervical-intervertebral-symphysis-fj3218",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:fourth-cervical-intervertebral-symphysis:partof:FJ3218"
-      }
-    },
-    {
-      "id": "somakine:instance:fifth-cervical-intervertebral-symphysis-fj3219",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:fifth-cervical-intervertebral-symphysis:partof:FJ3219"
-      }
-    },
-    {
-      "id": "somakine:instance:sixth-cervical-intervertebral-symphysis-fj3220",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:sixth-cervical-intervertebral-symphysis:partof:FJ3220"
-      }
-    },
-    {
-      "id": "somakine:instance:seventh-cervical-intervertebral-symphysis-fj3221",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:seventh-cervical-intervertebral-symphysis:partof:FJ3221"
-      }
-    },
-    {
-      "id": "somakine:instance:first-thoracic-intervertebral-symphysis-fj3222",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:first-thoracic-intervertebral-symphysis:partof:FJ3222"
-      }
-    },
-    {
-      "id": "somakine:instance:second-thoracic-intervertebral-symphysis-fj3223",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:second-thoracic-intervertebral-symphysis:partof:FJ3223"
-      }
-    },
-    {
-      "id": "somakine:instance:third-thoracic-intervertebral-symphysis-fj3224",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:third-thoracic-intervertebral-symphysis:partof:FJ3224"
-      }
-    },
-    {
-      "id": "somakine:instance:fourth-thoracic-intervertebral-symphysis-fj3203",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:fourth-thoracic-intervertebral-symphysis:partof:FJ3203"
-      }
-    },
-    {
-      "id": "somakine:instance:fifth-thoracic-intervertebral-symphysis-fj3204",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:fifth-thoracic-intervertebral-symphysis:partof:FJ3204"
-      }
-    },
-    {
-      "id": "somakine:instance:sixth-thoracic-intervertebral-symphysis-fj3205",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:sixth-thoracic-intervertebral-symphysis:partof:FJ3205"
-      }
-    },
-    {
-      "id": "somakine:instance:seventh-thoracic-intervertebral-symphysis-fj3206",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:seventh-thoracic-intervertebral-symphysis:partof:FJ3206"
-      }
-    },
-    {
-      "id": "somakine:instance:eighth-thoracic-intervertebral-symphysis-fj3207",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:eighth-thoracic-intervertebral-symphysis:partof:FJ3207"
-      }
-    },
-    {
-      "id": "somakine:instance:ninth-thoracic-intervertebral-symphysis-fj3208",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:ninth-thoracic-intervertebral-symphysis:partof:FJ3208"
-      }
-    },
-    {
-      "id": "somakine:instance:tenth-thoracic-intervertebral-symphysis-fj3209",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:tenth-thoracic-intervertebral-symphysis:partof:FJ3209"
-      }
-    },
-    {
-      "id": "somakine:instance:eleventh-thoracic-intervertebral-symphysis-fj3210",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:eleventh-thoracic-intervertebral-symphysis:partof:FJ3210"
-      }
-    },
-    {
-      "id": "somakine:instance:first-lumbar-intervertebral-symphysis-fj3212",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:first-lumbar-intervertebral-symphysis:partof:FJ3212"
-      }
-    },
-    {
-      "id": "somakine:instance:second-lumbar-intervertebral-symphysis-fj3214",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:second-lumbar-intervertebral-symphysis:partof:FJ3214"
-      }
-    },
-    {
-      "id": "somakine:instance:third-lumbar-intervertebral-symphysis-fj3215",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:third-lumbar-intervertebral-symphysis:partof:FJ3215"
-      }
-    },
-    {
-      "id": "somakine:instance:fourth-lumbar-intervertebral-symphysis-fj3216",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:fourth-lumbar-intervertebral-symphysis:partof:FJ3216"
-      }
-    },
-    {
-      "id": "somakine:instance:fifth-lumbar-intervertebral-symphysis-fj3217",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
-      "laterality": "none",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:fifth-lumbar-intervertebral-symphysis:partof:FJ3217"
-      }
-    },
-    {
       "id": "somakine:instance:intervertebral-disk-of-axis-fj3202",
       "assetId": "somakine:asset:bodyparts3d-4:supplement-spine-trunk-connective",
       "laterality": "none",
@@ -8162,42 +7946,6 @@ export const bodyParts3DMusculoskeletal: DataPack = {
       "selector": {
         "kind": "node-name",
         "value": "supplemental:fifth-lumbar-intervertebral-disk:partof:FJ3217"
-      }
-    },
-    {
-      "id": "somakine:instance:tarsal-ligament-fj1424",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-connective",
-      "laterality": "right",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:tarsal-ligament:isa:FJ1424"
-      }
-    },
-    {
-      "id": "somakine:instance:tarsal-ligament-fj1424m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-connective",
-      "laterality": "left",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:tarsal-ligament:isa:FJ1424M"
-      }
-    },
-    {
-      "id": "somakine:instance:plantar-tarsal-ligament-fj1424",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-connective",
-      "laterality": "right",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:plantar-tarsal-ligament:isa:FJ1424"
-      }
-    },
-    {
-      "id": "somakine:instance:plantar-tarsal-ligament-fj1424m",
-      "assetId": "somakine:asset:bodyparts3d-4:supplement-ankle-foot-connective",
-      "laterality": "left",
-      "selector": {
-        "kind": "node-name",
-        "value": "supplemental:plantar-tarsal-ligament:isa:FJ1424M"
       }
     },
     {
@@ -9602,11 +9350,15 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:lumbar-vertebra",
       "structureId": "somakine:structure:lumbar-vertebra",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:lumbar-vertebra"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:first-lumbar-vertebra",
+        "somakine:structure:second-lumbar-vertebra",
+        "somakine:structure:third-lumbar-vertebra",
+        "somakine:structure:fourth-lumbar-vertebra",
+        "somakine:structure:fifth-lumbar-vertebra"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -9982,11 +9734,12 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:pelvis",
       "structureId": "somakine:structure:pelvis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:pelvis"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:hip-bone",
+        "somakine:structure:sacrum"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11067,11 +10820,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:intervertebral-symphysis-of-axis",
       "structureId": "somakine:structure:intervertebral-symphysis-of-axis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:intervertebral-symphysis-of-axis-fj3202"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:intervertebral-disk-of-axis"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11080,11 +10833,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:third-cervical-intervertebral-symphysis",
       "structureId": "somakine:structure:third-cervical-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:third-cervical-intervertebral-symphysis-fj3213"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:third-cervical-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11093,11 +10846,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:fourth-cervical-intervertebral-symphysis",
       "structureId": "somakine:structure:fourth-cervical-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:fourth-cervical-intervertebral-symphysis-fj3218"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:fourth-cervical-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11106,11 +10859,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:fifth-cervical-intervertebral-symphysis",
       "structureId": "somakine:structure:fifth-cervical-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:fifth-cervical-intervertebral-symphysis-fj3219"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:fifth-cervical-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11119,11 +10872,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:sixth-cervical-intervertebral-symphysis",
       "structureId": "somakine:structure:sixth-cervical-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:sixth-cervical-intervertebral-symphysis-fj3220"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:sixth-cervical-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11132,11 +10885,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:seventh-cervical-intervertebral-symphysis",
       "structureId": "somakine:structure:seventh-cervical-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:seventh-cervical-intervertebral-symphysis-fj3221"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:seventh-cervical-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11145,11 +10898,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:first-thoracic-intervertebral-symphysis",
       "structureId": "somakine:structure:first-thoracic-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:first-thoracic-intervertebral-symphysis-fj3222"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:first-thoracic-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11158,11 +10911,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:second-thoracic-intervertebral-symphysis",
       "structureId": "somakine:structure:second-thoracic-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:second-thoracic-intervertebral-symphysis-fj3223"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:second-thoracic-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11171,11 +10924,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:third-thoracic-intervertebral-symphysis",
       "structureId": "somakine:structure:third-thoracic-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:third-thoracic-intervertebral-symphysis-fj3224"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:third-thoracic-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11184,11 +10937,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:fourth-thoracic-intervertebral-symphysis",
       "structureId": "somakine:structure:fourth-thoracic-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:fourth-thoracic-intervertebral-symphysis-fj3203"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:fourth-thoracic-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11197,11 +10950,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:fifth-thoracic-intervertebral-symphysis",
       "structureId": "somakine:structure:fifth-thoracic-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:fifth-thoracic-intervertebral-symphysis-fj3204"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:fifth-thoracic-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11210,11 +10963,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:sixth-thoracic-intervertebral-symphysis",
       "structureId": "somakine:structure:sixth-thoracic-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:sixth-thoracic-intervertebral-symphysis-fj3205"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:sixth-thoracic-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11223,11 +10976,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:seventh-thoracic-intervertebral-symphysis",
       "structureId": "somakine:structure:seventh-thoracic-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:seventh-thoracic-intervertebral-symphysis-fj3206"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:seventh-thoracic-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11236,11 +10989,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:eighth-thoracic-intervertebral-symphysis",
       "structureId": "somakine:structure:eighth-thoracic-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:eighth-thoracic-intervertebral-symphysis-fj3207"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:eighth-thoracic-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11249,11 +11002,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:ninth-thoracic-intervertebral-symphysis",
       "structureId": "somakine:structure:ninth-thoracic-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:ninth-thoracic-intervertebral-symphysis-fj3208"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:ninth-thoracic-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11262,11 +11015,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:tenth-thoracic-intervertebral-symphysis",
       "structureId": "somakine:structure:tenth-thoracic-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:tenth-thoracic-intervertebral-symphysis-fj3209"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:tenth-thoracic-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11275,11 +11028,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:eleventh-thoracic-intervertebral-symphysis",
       "structureId": "somakine:structure:eleventh-thoracic-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:eleventh-thoracic-intervertebral-symphysis-fj3210"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:eleventh-thoracic-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11288,11 +11041,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:first-lumbar-intervertebral-symphysis",
       "structureId": "somakine:structure:first-lumbar-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:first-lumbar-intervertebral-symphysis-fj3212"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:first-lumbar-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11301,11 +11054,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:second-lumbar-intervertebral-symphysis",
       "structureId": "somakine:structure:second-lumbar-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:second-lumbar-intervertebral-symphysis-fj3214"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:second-lumbar-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11314,11 +11067,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:third-lumbar-intervertebral-symphysis",
       "structureId": "somakine:structure:third-lumbar-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:third-lumbar-intervertebral-symphysis-fj3215"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:third-lumbar-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11327,11 +11080,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:fourth-lumbar-intervertebral-symphysis",
       "structureId": "somakine:structure:fourth-lumbar-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:fourth-lumbar-intervertebral-symphysis-fj3216"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:fourth-lumbar-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11340,11 +11093,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:fifth-lumbar-intervertebral-symphysis",
       "structureId": "somakine:structure:fifth-lumbar-intervertebral-symphysis",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:fifth-lumbar-intervertebral-symphysis-fj3217"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:fifth-lumbar-intervertebral-disk"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11639,12 +11392,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:tarsal-ligament",
       "structureId": "somakine:structure:tarsal-ligament",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:tarsal-ligament-fj1424",
-        "somakine:instance:tarsal-ligament-fj1424m"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:long-plantar-ligament"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -11653,12 +11405,11 @@ export const bodyParts3DMusculoskeletal: DataPack = {
     {
       "id": "somakine:representation:plantar-tarsal-ligament",
       "structureId": "somakine:structure:plantar-tarsal-ligament",
-      "mode": "direct",
-      "instanceIds": [
-        "somakine:instance:plantar-tarsal-ligament-fj1424",
-        "somakine:instance:plantar-tarsal-ligament-fj1424m"
+      "mode": "context",
+      "instanceIds": [],
+      "contextStructureIds": [
+        "somakine:structure:long-plantar-ligament"
       ],
-      "contextStructureIds": [],
       "sourceIds": [
         "bodyparts3d-4"
       ],
@@ -12393,9 +12144,9 @@ export const bodyParts3DMusculoskeletalStats = {
   "structures": 255,
   "assets": 23,
   "coverage": {
-    "direct": 175,
+    "direct": 149,
     "compound": 51,
-    "context": 0,
+    "context": 26,
     "unavailable": 29
   }
 } as const;

@@ -14,23 +14,23 @@
     },
     {
       "uri": "assets/bodyparts3d/elbow-forearm.glb",
-      "bytes": 188000,
-      "sha256": "11dd4446f38622903490c36d21ea86d82872c3bbf93fe344b8aec7e41e923229"
+      "bytes": 36540,
+      "sha256": "2943edfba300489def9e8f925a3f6fe9c23303e34036ae8462f488913b3de8f1"
     },
     {
       "uri": "assets/bodyparts3d/head-neck.glb",
-      "bytes": 3429076,
-      "sha256": "296eba3c1fdd91eaff770e95bc3d84fdf685766e68737473ad476ec6c6e601de"
+      "bytes": 3404352,
+      "sha256": "4dc4faf4359d849b63cda83c1c63449567e90ad85482096c7a971136c7b3c5ac"
     },
     {
       "uri": "assets/bodyparts3d/hip-pelvis.glb",
-      "bytes": 641388,
-      "sha256": "25bb37cb47c2f51917bbe7ff6c88c1571f1f69b377b75edeb094c706abf44940"
+      "bytes": 362228,
+      "sha256": "bd8082d950af9cc952fe38896f668339ca77e9989e882bf6bbb16dca2500f4ea"
     },
     {
       "uri": "assets/bodyparts3d/knee.glb",
-      "bytes": 239896,
-      "sha256": "a8b468223b5ec028a1e6040e21dbfd40edbe26eede35cfbd678291bf02215846"
+      "bytes": 123024,
+      "sha256": "3fd6a4084513af36a7e374b684c8434d112f43dc57e2edc7fa924276bfa52d84"
     },
     {
       "uri": "assets/bodyparts3d/shoulder.glb",
@@ -39,8 +39,8 @@
     },
     {
       "uri": "assets/bodyparts3d/spine-trunk.glb",
-      "bytes": 4552616,
-      "sha256": "7cfc11d9e4895bf3df0c3bf610c2cfec705592e2f690b61493199a92e9f5ad3c"
+      "bytes": 4218040,
+      "sha256": "a84d7c65e05a2566ea75b097ab9ce0b35e9ceeb4149f68c61d2fb02643baf5de"
     },
     {
       "uri": "assets/bodyparts3d/supplement-ankle-foot-muscle.glb",
@@ -94,8 +94,8 @@
     },
     {
       "uri": "assets/bodyparts3d/supplement-ankle-foot-connective.glb",
-      "bytes": 682580,
-      "sha256": "854d7f38333208496d716620bf713de9337746d4b014271308517a13a64364a7"
+      "bytes": 377608,
+      "sha256": "ff158b0b0894191ae51ed08951f2b04efe518e255d102ea6ab4a27ad159deef8"
     },
     {
       "uri": "assets/bodyparts3d/supplement-elbow-forearm-connective.glb",
@@ -114,8 +114,8 @@
     },
     {
       "uri": "assets/bodyparts3d/supplement-spine-trunk-connective.glb",
-      "bytes": 3010384,
-      "sha256": "9ea0b47af3e0221a74c076010477b99b8b82a2b9fe163977a88ffda87e2efa9e"
+      "bytes": 1565776,
+      "sha256": "67ef5501e27a48416edf5a5128492ff032130797f8543f8668ce46385febe799"
     },
     {
       "uri": "assets/bodyparts3d/supplement-wrist-hand-connective.glb",
@@ -128,6 +128,7 @@
       {
         "slug": "intervertebral-symphysis",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -143,6 +144,8 @@
       {
         "slug": "intervertebral-symphysis-of-axis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "intervertebral-disk-of-axis",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -158,6 +161,8 @@
       {
         "slug": "third-cervical-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "third-cervical-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -173,6 +178,8 @@
       {
         "slug": "fourth-cervical-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "fourth-cervical-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -188,6 +195,8 @@
       {
         "slug": "fifth-cervical-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "fifth-cervical-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -203,6 +212,8 @@
       {
         "slug": "sixth-cervical-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "sixth-cervical-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -218,6 +229,8 @@
       {
         "slug": "seventh-cervical-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "seventh-cervical-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -233,6 +246,8 @@
       {
         "slug": "first-thoracic-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "first-thoracic-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -248,6 +263,8 @@
       {
         "slug": "second-thoracic-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "second-thoracic-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -263,6 +280,8 @@
       {
         "slug": "third-thoracic-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "third-thoracic-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -278,6 +297,8 @@
       {
         "slug": "fourth-thoracic-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "fourth-thoracic-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -293,6 +314,8 @@
       {
         "slug": "fifth-thoracic-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "fifth-thoracic-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -308,6 +331,8 @@
       {
         "slug": "sixth-thoracic-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "sixth-thoracic-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -323,6 +348,8 @@
       {
         "slug": "seventh-thoracic-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "seventh-thoracic-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -338,6 +365,8 @@
       {
         "slug": "eighth-thoracic-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "eighth-thoracic-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -353,6 +382,8 @@
       {
         "slug": "ninth-thoracic-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "ninth-thoracic-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -368,6 +399,8 @@
       {
         "slug": "tenth-thoracic-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "tenth-thoracic-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -383,6 +416,8 @@
       {
         "slug": "eleventh-thoracic-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "eleventh-thoracic-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -398,6 +433,8 @@
       {
         "slug": "first-lumbar-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "first-lumbar-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -413,6 +450,8 @@
       {
         "slug": "second-lumbar-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "second-lumbar-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -428,6 +467,8 @@
       {
         "slug": "third-lumbar-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "third-lumbar-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -443,6 +484,8 @@
       {
         "slug": "fourth-lumbar-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "fourth-lumbar-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -458,6 +501,8 @@
       {
         "slug": "fifth-lumbar-intervertebral-symphysis",
         "type": "joint",
+        "mode": "context",
+        "contextSlug": "fifth-lumbar-intervertebral-disk",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -473,6 +518,7 @@
       {
         "slug": "intervertebral-disk-of-axis",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -488,6 +534,7 @@
       {
         "slug": "third-cervical-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -503,6 +550,7 @@
       {
         "slug": "fourth-cervical-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -518,6 +566,7 @@
       {
         "slug": "fifth-cervical-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -533,6 +582,7 @@
       {
         "slug": "sixth-cervical-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -548,6 +598,7 @@
       {
         "slug": "seventh-cervical-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -563,6 +614,7 @@
       {
         "slug": "first-thoracic-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -578,6 +630,7 @@
       {
         "slug": "second-thoracic-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -593,6 +646,7 @@
       {
         "slug": "third-thoracic-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -608,6 +662,7 @@
       {
         "slug": "fourth-thoracic-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -623,6 +678,7 @@
       {
         "slug": "fifth-thoracic-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -638,6 +694,7 @@
       {
         "slug": "sixth-thoracic-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -653,6 +710,7 @@
       {
         "slug": "seventh-thoracic-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -668,6 +726,7 @@
       {
         "slug": "eighth-thoracic-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -683,6 +742,7 @@
       {
         "slug": "ninth-thoracic-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -698,6 +758,7 @@
       {
         "slug": "tenth-thoracic-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -713,6 +774,7 @@
       {
         "slug": "eleventh-thoracic-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -728,6 +790,7 @@
       {
         "slug": "first-lumbar-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -743,6 +806,7 @@
       {
         "slug": "second-lumbar-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -758,6 +822,7 @@
       {
         "slug": "third-lumbar-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -773,6 +838,7 @@
       {
         "slug": "fourth-lumbar-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -788,6 +854,7 @@
       {
         "slug": "fifth-lumbar-intervertebral-disk",
         "type": "joint",
+        "mode": "direct",
         "regionId": "spine-trunk",
         "laterality": "midline",
         "source": {
@@ -803,6 +870,8 @@
       {
         "slug": "tarsal-ligament",
         "type": "ligament",
+        "mode": "context",
+        "contextSlug": "long-plantar-ligament",
         "regionId": "ankle-foot",
         "laterality": "paired",
         "source": {
@@ -819,6 +888,8 @@
       {
         "slug": "plantar-tarsal-ligament",
         "type": "ligament",
+        "mode": "context",
+        "contextSlug": "long-plantar-ligament",
         "regionId": "ankle-foot",
         "laterality": "paired",
         "source": {
@@ -835,6 +906,7 @@
       {
         "slug": "long-plantar-ligament",
         "type": "ligament",
+        "mode": "direct",
         "regionId": "ankle-foot",
         "laterality": "paired",
         "source": {
@@ -851,6 +923,7 @@
       {
         "slug": "calcaneal-tendon",
         "type": "tendon",
+        "mode": "direct",
         "regionId": "ankle-foot",
         "laterality": "paired",
         "source": {
@@ -867,6 +940,7 @@
       {
         "slug": "stylohyoid-ligament",
         "type": "ligament",
+        "mode": "direct",
         "regionId": "head-neck",
         "laterality": "paired",
         "source": {
@@ -883,6 +957,7 @@
       {
         "slug": "intermediate-tendon",
         "type": "tendon",
+        "mode": "direct",
         "regionId": "head-neck",
         "laterality": "variable",
         "source": {
@@ -898,6 +973,7 @@
       {
         "slug": "flexor-retinaculum-of-wrist",
         "type": "ligament",
+        "mode": "direct",
         "regionId": "wrist-hand",
         "laterality": "paired",
         "source": {
@@ -914,6 +990,7 @@
       {
         "slug": "interosseous-membrane-of-forearm",
         "type": "ligament",
+        "mode": "direct",
         "regionId": "elbow-forearm",
         "laterality": "paired",
         "source": {
@@ -930,6 +1007,7 @@
       {
         "slug": "interosseous-membrane-of-leg",
         "type": "ligament",
+        "mode": "direct",
         "regionId": "knee",
         "laterality": "paired",
         "source": {
@@ -1828,9 +1906,9 @@
     }
   ],
   "coverage": {
-    "direct": 175,
+    "direct": 149,
     "compound": 51,
-    "context": 0,
+    "context": 26,
     "unavailable": 29
   }
 }

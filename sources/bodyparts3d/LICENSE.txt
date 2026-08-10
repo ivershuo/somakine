@@ -6,9 +6,10 @@ Dataset license record: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.ht
 Source: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
 
 Modifications:
-- Mapped all 203 public graph structures: 123 direct, 51 compound, and 29 contextual.
+- Mapped all 203 public graph structures: 119 direct, 51 compound, and 33 contextual.
 - Selected exact source elements from the verified BodyParts3D 4.0 IS-A and PART-OF archives.
 - Combined direct meshes into eight region GLBs and packaged compound structures as lazy region supplements.
 - Applied a reviewed 18% vertex-removal web LOD to shoulder meshes so base plus first supplement stays inside the cumulative region budget.
 - Converted Z-up millimetres to Y-up metres, indexed duplicate vertices, and added application grouping and category materials.
+- Enforced one mesh owner per source geometry; aggregate and alias structures reference the canonical owner as context.
 - Context entries reference related source-backed meshes only; no missing joint, ligament, muscle, or tendon geometry was inferred.

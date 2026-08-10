@@ -5,7 +5,7 @@ npm install @somakine/viewer@alpha @somakine/bodyparts3d-musculoskeletal@alpha t
 ```
 
 Real musculoskeletal geometry derived from BodyParts3D 4.0. The pack contains
-255 canonical structures and 411 renderable instances across eight regions,
+255 canonical structures and 383 renderable instances across eight regions,
 including source-native
 joint/ligament/tendon meshes, reviewed compound coverage, and explicit
 unavailable states where the source has no exact target representation.

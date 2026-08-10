@@ -30,7 +30,7 @@ Release highlights:
 - type-scoped exploded layouts that keep unselected visible structures anchored;
 - no-reframe layer visibility controls that exclude hidden structures from picking and move mode;
 - React/Vue alpha.4 forwarding for loading, layout, layer ghosting, layer visibility, deep-picking, and scoped explosion APIs;
-- expanded BodyParts3D coverage: 255 structures, 411 instances, and 23 assets.
+- expanded BodyParts3D coverage: 255 structures, 383 instances, and 23 assets.
 
 ## Preflight
 

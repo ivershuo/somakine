@@ -17,7 +17,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA25571", "representationId": "BP10172" },
-      "label": { "en": "Intervertebral symphysis of axis", "zh-CN": "寰枢椎间联合" }
+      "label": { "en": "Intervertebral symphysis of axis", "zh-CN": "寰枢椎间联合" },
+      "mode": "context",
+      "contextSlug": "intervertebral-disk-of-axis"
     },
     {
       "slug": "third-cervical-intervertebral-symphysis",
@@ -25,7 +27,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26078", "representationId": "BP10194" },
-      "label": { "en": "Third cervical intervertebral symphysis", "zh-CN": "第三颈椎椎间联合" }
+      "label": { "en": "Third cervical intervertebral symphysis", "zh-CN": "第三颈椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "third-cervical-intervertebral-disk"
     },
     {
       "slug": "fourth-cervical-intervertebral-symphysis",
@@ -33,7 +37,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26083", "representationId": "BP9924" },
-      "label": { "en": "Fourth cervical intervertebral symphysis", "zh-CN": "第四颈椎椎间联合" }
+      "label": { "en": "Fourth cervical intervertebral symphysis", "zh-CN": "第四颈椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "fourth-cervical-intervertebral-disk"
     },
     {
       "slug": "fifth-cervical-intervertebral-symphysis",
@@ -41,7 +47,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26084", "representationId": "BP9492" },
-      "label": { "en": "Fifth cervical intervertebral symphysis", "zh-CN": "第五颈椎椎间联合" }
+      "label": { "en": "Fifth cervical intervertebral symphysis", "zh-CN": "第五颈椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "fifth-cervical-intervertebral-disk"
     },
     {
       "slug": "sixth-cervical-intervertebral-symphysis",
@@ -49,7 +57,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26085", "representationId": "BP10188" },
-      "label": { "en": "Sixth cervical intervertebral symphysis", "zh-CN": "第六颈椎椎间联合" }
+      "label": { "en": "Sixth cervical intervertebral symphysis", "zh-CN": "第六颈椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "sixth-cervical-intervertebral-disk"
     },
     {
       "slug": "seventh-cervical-intervertebral-symphysis",
@@ -57,7 +67,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26086", "representationId": "BP9683" },
-      "label": { "en": "Seventh cervical intervertebral symphysis", "zh-CN": "第七颈椎椎间联合" }
+      "label": { "en": "Seventh cervical intervertebral symphysis", "zh-CN": "第七颈椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "seventh-cervical-intervertebral-disk"
     },
     {
       "slug": "first-thoracic-intervertebral-symphysis",
@@ -65,7 +77,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26089", "representationId": "BP10176" },
-      "label": { "en": "First thoracic intervertebral symphysis", "zh-CN": "第一胸椎椎间联合" }
+      "label": { "en": "First thoracic intervertebral symphysis", "zh-CN": "第一胸椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "first-thoracic-intervertebral-disk"
     },
     {
       "slug": "second-thoracic-intervertebral-symphysis",
@@ -73,7 +87,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26094", "representationId": "BP9816" },
-      "label": { "en": "Second thoracic intervertebral symphysis", "zh-CN": "第二胸椎椎间联合" }
+      "label": { "en": "Second thoracic intervertebral symphysis", "zh-CN": "第二胸椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "second-thoracic-intervertebral-disk"
     },
     {
       "slug": "third-thoracic-intervertebral-symphysis",
@@ -81,7 +97,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26095", "representationId": "BP10095" },
-      "label": { "en": "Third thoracic intervertebral symphysis", "zh-CN": "第三胸椎椎间联合" }
+      "label": { "en": "Third thoracic intervertebral symphysis", "zh-CN": "第三胸椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "third-thoracic-intervertebral-disk"
     },
     {
       "slug": "fourth-thoracic-intervertebral-symphysis",
@@ -89,7 +107,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26096", "representationId": "BP10224" },
-      "label": { "en": "Fourth thoracic intervertebral symphysis", "zh-CN": "第四胸椎椎间联合" }
+      "label": { "en": "Fourth thoracic intervertebral symphysis", "zh-CN": "第四胸椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "fourth-thoracic-intervertebral-disk"
     },
     {
       "slug": "fifth-thoracic-intervertebral-symphysis",
@@ -97,7 +117,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26097", "representationId": "BP9871" },
-      "label": { "en": "Fifth thoracic intervertebral symphysis", "zh-CN": "第五胸椎椎间联合" }
+      "label": { "en": "Fifth thoracic intervertebral symphysis", "zh-CN": "第五胸椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "fifth-thoracic-intervertebral-disk"
     },
     {
       "slug": "sixth-thoracic-intervertebral-symphysis",
@@ -105,7 +127,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26098", "representationId": "BP9890" },
-      "label": { "en": "Sixth thoracic intervertebral symphysis", "zh-CN": "第六胸椎椎间联合" }
+      "label": { "en": "Sixth thoracic intervertebral symphysis", "zh-CN": "第六胸椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "sixth-thoracic-intervertebral-disk"
     },
     {
       "slug": "seventh-thoracic-intervertebral-symphysis",
@@ -113,7 +137,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26099", "representationId": "BP9770" },
-      "label": { "en": "Seventh thoracic intervertebral symphysis", "zh-CN": "第七胸椎椎间联合" }
+      "label": { "en": "Seventh thoracic intervertebral symphysis", "zh-CN": "第七胸椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "seventh-thoracic-intervertebral-disk"
     },
     {
       "slug": "eighth-thoracic-intervertebral-symphysis",
@@ -121,7 +147,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26100", "representationId": "BP9995" },
-      "label": { "en": "Eighth thoracic intervertebral symphysis", "zh-CN": "第八胸椎椎间联合" }
+      "label": { "en": "Eighth thoracic intervertebral symphysis", "zh-CN": "第八胸椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "eighth-thoracic-intervertebral-disk"
     },
     {
       "slug": "ninth-thoracic-intervertebral-symphysis",
@@ -129,7 +157,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26101", "representationId": "BP9917" },
-      "label": { "en": "Ninth thoracic intervertebral symphysis", "zh-CN": "第九胸椎椎间联合" }
+      "label": { "en": "Ninth thoracic intervertebral symphysis", "zh-CN": "第九胸椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "ninth-thoracic-intervertebral-disk"
     },
     {
       "slug": "tenth-thoracic-intervertebral-symphysis",
@@ -137,7 +167,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26102", "representationId": "BP10129" },
-      "label": { "en": "Tenth thoracic intervertebral symphysis", "zh-CN": "第十胸椎椎间联合" }
+      "label": { "en": "Tenth thoracic intervertebral symphysis", "zh-CN": "第十胸椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "tenth-thoracic-intervertebral-disk"
     },
     {
       "slug": "eleventh-thoracic-intervertebral-symphysis",
@@ -145,7 +177,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26103", "representationId": "BP9338" },
-      "label": { "en": "Eleventh thoracic intervertebral symphysis", "zh-CN": "第十一胸椎椎间联合" }
+      "label": { "en": "Eleventh thoracic intervertebral symphysis", "zh-CN": "第十一胸椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "eleventh-thoracic-intervertebral-disk"
     },
     {
       "slug": "first-lumbar-intervertebral-symphysis",
@@ -153,7 +187,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26105", "representationId": "BP10039" },
-      "label": { "en": "First lumbar intervertebral symphysis", "zh-CN": "第一腰椎椎间联合" }
+      "label": { "en": "First lumbar intervertebral symphysis", "zh-CN": "第一腰椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "first-lumbar-intervertebral-disk"
     },
     {
       "slug": "second-lumbar-intervertebral-symphysis",
@@ -161,7 +197,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26106", "representationId": "BP9908" },
-      "label": { "en": "Second lumbar intervertebral symphysis", "zh-CN": "第二腰椎椎间联合" }
+      "label": { "en": "Second lumbar intervertebral symphysis", "zh-CN": "第二腰椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "second-lumbar-intervertebral-disk"
     },
     {
       "slug": "third-lumbar-intervertebral-symphysis",
@@ -169,7 +207,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26107", "representationId": "BP9568" },
-      "label": { "en": "Third lumbar intervertebral symphysis", "zh-CN": "第三腰椎椎间联合" }
+      "label": { "en": "Third lumbar intervertebral symphysis", "zh-CN": "第三腰椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "third-lumbar-intervertebral-disk"
     },
     {
       "slug": "fourth-lumbar-intervertebral-symphysis",
@@ -177,7 +217,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26108", "representationId": "BP9689" },
-      "label": { "en": "Fourth lumbar intervertebral symphysis", "zh-CN": "第四腰椎椎间联合" }
+      "label": { "en": "Fourth lumbar intervertebral symphysis", "zh-CN": "第四腰椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "fourth-lumbar-intervertebral-disk"
     },
     {
       "slug": "fifth-lumbar-intervertebral-symphysis",
@@ -185,7 +227,9 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA26109", "representationId": "BP9969" },
-      "label": { "en": "Fifth lumbar intervertebral symphysis", "zh-CN": "第五腰椎椎间联合" }
+      "label": { "en": "Fifth lumbar intervertebral symphysis", "zh-CN": "第五腰椎椎间联合" },
+      "mode": "context",
+      "contextSlug": "fifth-lumbar-intervertebral-disk"
     },
     {
       "slug": "intervertebral-disk-of-axis",
@@ -193,7 +237,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA25058", "representationId": "BP10171" },
-      "label": { "en": "Intervertebral disk of axis", "zh-CN": "枢椎椎间盘" }
+      "label": { "en": "Intervertebral disk of axis", "zh-CN": "枢椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "third-cervical-intervertebral-disk",
@@ -201,7 +246,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13896", "representationId": "BP10193" },
-      "label": { "en": "Third cervical intervertebral disk", "zh-CN": "第三颈椎椎间盘" }
+      "label": { "en": "Third cervical intervertebral disk", "zh-CN": "第三颈椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "fourth-cervical-intervertebral-disk",
@@ -209,7 +255,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13897", "representationId": "BP9923" },
-      "label": { "en": "Fourth cervical intervertebral disk", "zh-CN": "第四颈椎椎间盘" }
+      "label": { "en": "Fourth cervical intervertebral disk", "zh-CN": "第四颈椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "fifth-cervical-intervertebral-disk",
@@ -217,7 +264,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13898", "representationId": "BP9491" },
-      "label": { "en": "Fifth cervical intervertebral disk", "zh-CN": "第五颈椎椎间盘" }
+      "label": { "en": "Fifth cervical intervertebral disk", "zh-CN": "第五颈椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "sixth-cervical-intervertebral-disk",
@@ -225,7 +273,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13899", "representationId": "BP10187" },
-      "label": { "en": "Sixth cervical intervertebral disk", "zh-CN": "第六颈椎椎间盘" }
+      "label": { "en": "Sixth cervical intervertebral disk", "zh-CN": "第六颈椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "seventh-cervical-intervertebral-disk",
@@ -233,7 +282,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13900", "representationId": "BP9682" },
-      "label": { "en": "Seventh cervical intervertebral disk", "zh-CN": "第七颈椎椎间盘" }
+      "label": { "en": "Seventh cervical intervertebral disk", "zh-CN": "第七颈椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "first-thoracic-intervertebral-disk",
@@ -241,7 +291,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA10458", "representationId": "BP10175" },
-      "label": { "en": "First thoracic intervertebral disk", "zh-CN": "第一胸椎椎间盘" }
+      "label": { "en": "First thoracic intervertebral disk", "zh-CN": "第一胸椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "second-thoracic-intervertebral-disk",
@@ -249,7 +300,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13495", "representationId": "BP9815" },
-      "label": { "en": "Second thoracic intervertebral disk", "zh-CN": "第二胸椎椎间盘" }
+      "label": { "en": "Second thoracic intervertebral disk", "zh-CN": "第二胸椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "third-thoracic-intervertebral-disk",
@@ -257,7 +309,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13500", "representationId": "BP10094" },
-      "label": { "en": "Third thoracic intervertebral disk", "zh-CN": "第三胸椎椎间盘" }
+      "label": { "en": "Third thoracic intervertebral disk", "zh-CN": "第三胸椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "fourth-thoracic-intervertebral-disk",
@@ -265,7 +318,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13501", "representationId": "BP10223" },
-      "label": { "en": "Fourth thoracic intervertebral disk", "zh-CN": "第四胸椎椎间盘" }
+      "label": { "en": "Fourth thoracic intervertebral disk", "zh-CN": "第四胸椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "fifth-thoracic-intervertebral-disk",
@@ -273,7 +327,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13502", "representationId": "BP9870" },
-      "label": { "en": "Fifth thoracic intervertebral disk", "zh-CN": "第五胸椎椎间盘" }
+      "label": { "en": "Fifth thoracic intervertebral disk", "zh-CN": "第五胸椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "sixth-thoracic-intervertebral-disk",
@@ -281,7 +336,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13503", "representationId": "BP9889" },
-      "label": { "en": "Sixth thoracic intervertebral disk", "zh-CN": "第六胸椎椎间盘" }
+      "label": { "en": "Sixth thoracic intervertebral disk", "zh-CN": "第六胸椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "seventh-thoracic-intervertebral-disk",
@@ -289,7 +345,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13504", "representationId": "BP9769" },
-      "label": { "en": "Seventh thoracic intervertebral disk", "zh-CN": "第七胸椎椎间盘" }
+      "label": { "en": "Seventh thoracic intervertebral disk", "zh-CN": "第七胸椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "eighth-thoracic-intervertebral-disk",
@@ -297,7 +354,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13505", "representationId": "BP9994" },
-      "label": { "en": "Eighth thoracic intervertebral disk", "zh-CN": "第八胸椎椎间盘" }
+      "label": { "en": "Eighth thoracic intervertebral disk", "zh-CN": "第八胸椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "ninth-thoracic-intervertebral-disk",
@@ -305,7 +363,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13506", "representationId": "BP9916" },
-      "label": { "en": "Ninth thoracic intervertebral disk", "zh-CN": "第九胸椎椎间盘" }
+      "label": { "en": "Ninth thoracic intervertebral disk", "zh-CN": "第九胸椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "tenth-thoracic-intervertebral-disk",
@@ -313,7 +372,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13507", "representationId": "BP10128" },
-      "label": { "en": "Tenth thoracic intervertebral disk", "zh-CN": "第十胸椎椎间盘" }
+      "label": { "en": "Tenth thoracic intervertebral disk", "zh-CN": "第十胸椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "eleventh-thoracic-intervertebral-disk",
@@ -321,7 +381,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA13508", "representationId": "BP9337" },
-      "label": { "en": "Eleventh thoracic intervertebral disk", "zh-CN": "第十一胸椎椎间盘" }
+      "label": { "en": "Eleventh thoracic intervertebral disk", "zh-CN": "第十一胸椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "first-lumbar-intervertebral-disk",
@@ -329,7 +390,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA16033", "representationId": "BP10038" },
-      "label": { "en": "First lumbar intervertebral disk", "zh-CN": "第一腰椎椎间盘" }
+      "label": { "en": "First lumbar intervertebral disk", "zh-CN": "第一腰椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "second-lumbar-intervertebral-disk",
@@ -337,7 +399,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA16034", "representationId": "BP9907" },
-      "label": { "en": "Second lumbar intervertebral disk", "zh-CN": "第二腰椎椎间盘" }
+      "label": { "en": "Second lumbar intervertebral disk", "zh-CN": "第二腰椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "third-lumbar-intervertebral-disk",
@@ -345,7 +408,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA16035", "representationId": "BP9567" },
-      "label": { "en": "Third lumbar intervertebral disk", "zh-CN": "第三腰椎椎间盘" }
+      "label": { "en": "Third lumbar intervertebral disk", "zh-CN": "第三腰椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "fourth-lumbar-intervertebral-disk",
@@ -353,7 +417,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA16036", "representationId": "BP9688" },
-      "label": { "en": "Fourth lumbar intervertebral disk", "zh-CN": "第四腰椎椎间盘" }
+      "label": { "en": "Fourth lumbar intervertebral disk", "zh-CN": "第四腰椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "fifth-lumbar-intervertebral-disk",
@@ -361,7 +426,8 @@
       "regionId": "spine-trunk",
       "laterality": "midline",
       "source": { "tree": "partof", "fmaId": "FMA16037", "representationId": "BP9968" },
-      "label": { "en": "Fifth lumbar intervertebral disk", "zh-CN": "第五腰椎椎间盘" }
+      "label": { "en": "Fifth lumbar intervertebral disk", "zh-CN": "第五腰椎椎间盘" },
+      "mode": "direct"
     },
     {
       "slug": "tarsal-ligament",
@@ -369,7 +435,9 @@
       "regionId": "ankle-foot",
       "laterality": "paired",
       "source": { "tree": "isa", "fmaId": "FMA44197", "representationId": "BP9276" },
-      "label": { "en": "Tarsal ligament", "zh-CN": "跗骨韧带" }
+      "label": { "en": "Tarsal ligament", "zh-CN": "跗骨韧带" },
+      "mode": "context",
+      "contextSlug": "long-plantar-ligament"
     },
     {
       "slug": "plantar-tarsal-ligament",
@@ -377,7 +445,9 @@
       "regionId": "ankle-foot",
       "laterality": "paired",
       "source": { "tree": "isa", "fmaId": "FMA44245", "representationId": "BP9275" },
-      "label": { "en": "Plantar tarsal ligament", "zh-CN": "足底跗骨韧带" }
+      "label": { "en": "Plantar tarsal ligament", "zh-CN": "足底跗骨韧带" },
+      "mode": "context",
+      "contextSlug": "long-plantar-ligament"
     },
     {
       "slug": "long-plantar-ligament",
@@ -385,7 +455,8 @@
       "regionId": "ankle-foot",
       "laterality": "paired",
       "source": { "tree": "isa", "fmaId": "FMA44248", "representationId": "BP9274" },
-      "label": { "en": "Long plantar ligament", "zh-CN": "长跖韧带" }
+      "label": { "en": "Long plantar ligament", "zh-CN": "长跖韧带" },
+      "mode": "direct"
     },
     {
       "slug": "calcaneal-tendon",

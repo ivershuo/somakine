@@ -124,13 +124,10 @@
     },
     {
       "nodeId": "elbow-forearm:humerus",
-      "mode": "direct",
-      "meshSources": [
-        {
-          "tree": "isa",
-          "fmaId": "FMA13303",
-          "representationId": "BP9192"
-        }
+      "mode": "context",
+      "contextRelationship": "regional-bony-frame",
+      "contextNodeIds": [
+        "shoulder:humerus"
       ]
     },
     {
@@ -254,13 +251,15 @@
     },
     {
       "nodeId": "spine-trunk:lumbar-vertebra",
-      "mode": "direct",
-      "meshSources": [
-        {
-          "tree": "isa",
-          "fmaId": "FMA9921",
-          "representationId": "BP8134"
-        }
+      "mode": "context",
+      "renderMode": "context",
+      "contextRelationship": "regional-bony-frame",
+      "contextNodeIds": [
+        "spine-trunk:first-lumbar-vertebra",
+        "spine-trunk:second-lumbar-vertebra",
+        "spine-trunk:third-lumbar-vertebra",
+        "spine-trunk:fourth-lumbar-vertebra",
+        "spine-trunk:fifth-lumbar-vertebra"
       ]
     },
     {
@@ -312,13 +311,12 @@
     },
     {
       "nodeId": "hip-pelvis:pelvis",
-      "mode": "direct",
-      "meshSources": [
-        {
-          "tree": "partof",
-          "fmaId": "FMA16580",
-          "representationId": "BP9951"
-        }
+      "mode": "context",
+      "renderMode": "context",
+      "contextRelationship": "regional-bony-frame",
+      "contextNodeIds": [
+        "hip-pelvis:hip-bone",
+        "spine-trunk:sacrum"
       ]
     },
     {
@@ -371,13 +369,10 @@
     },
     {
       "nodeId": "knee:femur",
-      "mode": "direct",
-      "meshSources": [
-        {
-          "tree": "isa",
-          "fmaId": "FMA9611",
-          "representationId": "BP8921"
-        }
+      "mode": "context",
+      "contextRelationship": "regional-bony-frame",
+      "contextNodeIds": [
+        "hip-pelvis:femur"
       ]
     },
     {
@@ -947,7 +942,10 @@
         {
           "tree": "isa",
           "fmaId": "FMA52749",
-          "representationId": "BP8836"
+          "representationId": "BP8836",
+          "elementIds": [
+            "FJ2772"
+          ]
         }
       ]
     },

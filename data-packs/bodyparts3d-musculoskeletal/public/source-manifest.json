@@ -15,11 +15,12 @@
     "transform": "rotate -90 degrees around X, then scale by 0.001"
   },
   "modifications": [
-    "Mapped all 203 public graph structures: 123 direct, 51 compound, and 29 contextual.",
+    "Mapped all 203 public graph structures: 119 direct, 51 compound, and 33 contextual.",
     "Selected exact source elements from the verified BodyParts3D 4.0 IS-A and PART-OF archives.",
     "Combined direct meshes into eight region GLBs and packaged compound structures as lazy region supplements.",
     "Applied a reviewed 18% vertex-removal web LOD to shoulder meshes so base plus first supplement stays inside the cumulative region budget.",
     "Converted Z-up millimetres to Y-up metres, indexed duplicate vertices, and added application grouping and category materials.",
+    "Enforced one mesh owner per source geometry; aggregate and alias structures reference the canonical owner as context.",
     "Context entries reference related source-backed meshes only; no missing joint, ligament, muscle, or tendon geometry was inferred."
   ],
   "coverage": [
@@ -215,20 +216,12 @@
       "nodeId": "elbow-forearm:humerus",
       "regionId": "elbow-forearm",
       "type": "bone",
-      "mode": "direct",
-      "hasDirectMesh": true,
-      "meshSources": [
-        {
-          "tree": "isa",
-          "fmaId": "FMA13303",
-          "representationId": "BP9192",
-          "name": "humerus",
-          "elementIds": [
-            "FJ3262",
-            "FJ3368"
-          ]
-        }
-      ]
+      "mode": "context",
+      "hasDirectMesh": false,
+      "contextNodeIds": [
+        "shoulder:humerus"
+      ],
+      "contextRelationship": "regional-bony-frame"
     },
     {
       "nodeId": "elbow-forearm:ulna",
@@ -423,23 +416,17 @@
       "nodeId": "spine-trunk:lumbar-vertebra",
       "regionId": "spine-trunk",
       "type": "bone",
-      "mode": "direct",
-      "hasDirectMesh": true,
-      "meshSources": [
-        {
-          "tree": "isa",
-          "fmaId": "FMA9921",
-          "representationId": "BP8134",
-          "name": "lumbar vertebra",
-          "elementIds": [
-            "FJ3157",
-            "FJ3159",
-            "FJ3162",
-            "FJ3165",
-            "FJ3168"
-          ]
-        }
-      ]
+      "mode": "context",
+      "hasDirectMesh": false,
+      "contextNodeIds": [
+        "spine-trunk:first-lumbar-vertebra",
+        "spine-trunk:second-lumbar-vertebra",
+        "spine-trunk:third-lumbar-vertebra",
+        "spine-trunk:fourth-lumbar-vertebra",
+        "spine-trunk:fifth-lumbar-vertebra"
+      ],
+      "contextRelationship": "regional-bony-frame",
+      "renderMode": "context"
     },
     {
       "nodeId": "spine-trunk:sacrum",
@@ -511,21 +498,14 @@
       "nodeId": "hip-pelvis:pelvis",
       "regionId": "hip-pelvis",
       "type": "bone",
-      "mode": "direct",
-      "hasDirectMesh": true,
-      "meshSources": [
-        {
-          "tree": "partof",
-          "fmaId": "FMA16580",
-          "representationId": "BP9951",
-          "name": "bony pelvis",
-          "elementIds": [
-            "FJ3152",
-            "FJ3288",
-            "FJ3393"
-          ]
-        }
-      ]
+      "mode": "context",
+      "hasDirectMesh": false,
+      "contextNodeIds": [
+        "hip-pelvis:hip-bone",
+        "spine-trunk:sacrum"
+      ],
+      "contextRelationship": "regional-bony-frame",
+      "renderMode": "context"
     },
     {
       "nodeId": "hip-pelvis:femur",
@@ -604,20 +584,12 @@
       "nodeId": "knee:femur",
       "regionId": "knee",
       "type": "bone",
-      "mode": "direct",
-      "hasDirectMesh": true,
-      "meshSources": [
-        {
-          "tree": "isa",
-          "fmaId": "FMA9611",
-          "representationId": "BP8921",
-          "name": "femur",
-          "elementIds": [
-            "FJ3259",
-            "FJ3365"
-          ]
-        }
-      ]
+      "mode": "context",
+      "hasDirectMesh": false,
+      "contextNodeIds": [
+        "hip-pelvis:femur"
+      ],
+      "contextRelationship": "regional-bony-frame"
     },
     {
       "nodeId": "knee:tibia",
@@ -1571,8 +1543,7 @@
           "representationId": "BP8836",
           "name": "hyoid bone",
           "elementIds": [
-            "FJ2772",
-            "FJ3201"
+            "FJ2772"
           ]
         }
       ]
@@ -3824,12 +3795,12 @@
     "regions": {
       "head-neck": {
         "file": "/static/bodyparts3d/head-neck.glb",
-        "bytes": 3429076,
-        "sha256": "296eba3c1fdd91eaff770e95bc3d84fdf685766e68737473ad476ec6c6e601de",
+        "bytes": 3404352,
+        "sha256": "4dc4faf4359d849b63cda83c1c63449567e90ad85482096c7a971136c7b3c5ac",
         "geometry": {
-          "vertices": 99864,
-          "triangles": 165266,
-          "gpuBytes": 3388332
+          "vertices": 99177,
+          "triangles": 164070,
+          "gpuBytes": 3364668
         },
         "entities": [
           {
@@ -4006,14 +3977,12 @@
                 "representationId": "BP8836",
                 "name": "hyoid bone",
                 "elementIds": [
-                  "FJ2772",
-                  "FJ3201"
+                  "FJ2772"
                 ]
               }
             ],
             "elementIds": [
-              "FJ2772",
-              "FJ3201"
+              "FJ2772"
             ]
           },
           {
@@ -4394,36 +4363,14 @@
       },
       "elbow-forearm": {
         "file": "/static/bodyparts3d/elbow-forearm.glb",
-        "bytes": 188000,
-        "sha256": "11dd4446f38622903490c36d21ea86d82872c3bbf93fe344b8aec7e41e923229",
+        "bytes": 36540,
+        "sha256": "2943edfba300489def9e8f925a3f6fe9c23303e34036ae8462f488913b3de8f1",
         "geometry": {
-          "vertices": 5302,
-          "triangles": 9286,
-          "gpuBytes": 182964
+          "vertices": 996,
+          "triangles": 1658,
+          "gpuBytes": 33852
         },
         "entities": [
-          {
-            "nodeId": "elbow-forearm:humerus",
-            "regionId": "elbow-forearm",
-            "type": "bone",
-            "mode": "direct",
-            "meshSources": [
-              {
-                "tree": "isa",
-                "fmaId": "FMA13303",
-                "representationId": "BP9192",
-                "name": "humerus",
-                "elementIds": [
-                  "FJ3262",
-                  "FJ3368"
-                ]
-              }
-            ],
-            "elementIds": [
-              "FJ3262",
-              "FJ3368"
-            ]
-          },
           {
             "nodeId": "elbow-forearm:ulna",
             "regionId": "elbow-forearm",
@@ -5078,42 +5025,14 @@
       },
       "spine-trunk": {
         "file": "/static/bodyparts3d/spine-trunk.glb",
-        "bytes": 4552616,
-        "sha256": "7cfc11d9e4895bf3df0c3bf610c2cfec705592e2f690b61493199a92e9f5ad3c",
+        "bytes": 4218040,
+        "sha256": "a84d7c65e05a2566ea75b097ab9ce0b35e9ceeb4149f68c61d2fb02643baf5de",
         "geometry": {
-          "vertices": 126635,
-          "triangles": 242498,
-          "gpuBytes": 4494228
+          "vertices": 117146,
+          "triangles": 225636,
+          "gpuBytes": 4165320
         },
         "entities": [
-          {
-            "nodeId": "spine-trunk:lumbar-vertebra",
-            "regionId": "spine-trunk",
-            "type": "bone",
-            "mode": "direct",
-            "meshSources": [
-              {
-                "tree": "isa",
-                "fmaId": "FMA9921",
-                "representationId": "BP8134",
-                "name": "lumbar vertebra",
-                "elementIds": [
-                  "FJ3157",
-                  "FJ3159",
-                  "FJ3162",
-                  "FJ3165",
-                  "FJ3168"
-                ]
-              }
-            ],
-            "elementIds": [
-              "FJ3157",
-              "FJ3159",
-              "FJ3162",
-              "FJ3165",
-              "FJ3168"
-            ]
-          },
           {
             "nodeId": "spine-trunk:sacrum",
             "regionId": "spine-trunk",
@@ -5742,38 +5661,14 @@
       },
       "hip-pelvis": {
         "file": "/static/bodyparts3d/hip-pelvis.glb",
-        "bytes": 641388,
-        "sha256": "25bb37cb47c2f51917bbe7ff6c88c1571f1f69b377b75edeb094c706abf44940",
+        "bytes": 362228,
+        "sha256": "bd8082d950af9cc952fe38896f668339ca77e9989e882bf6bbb16dca2500f4ea",
         "geometry": {
-          "vertices": 18188,
-          "triangles": 32352,
-          "gpuBytes": 630624
+          "vertices": 10356,
+          "triangles": 17724,
+          "gpuBytes": 354888
         },
         "entities": [
-          {
-            "nodeId": "hip-pelvis:pelvis",
-            "regionId": "hip-pelvis",
-            "type": "bone",
-            "mode": "direct",
-            "meshSources": [
-              {
-                "tree": "partof",
-                "fmaId": "FMA16580",
-                "representationId": "BP9951",
-                "name": "bony pelvis",
-                "elementIds": [
-                  "FJ3152",
-                  "FJ3288",
-                  "FJ3393"
-                ]
-              }
-            ],
-            "elementIds": [
-              "FJ3152",
-              "FJ3288",
-              "FJ3393"
-            ]
-          },
           {
             "nodeId": "hip-pelvis:femur",
             "regionId": "hip-pelvis",
@@ -5844,36 +5739,14 @@
       },
       "knee": {
         "file": "/static/bodyparts3d/knee.glb",
-        "bytes": 239896,
-        "sha256": "a8b468223b5ec028a1e6040e21dbfd40edbe26eede35cfbd678291bf02215846",
+        "bytes": 123024,
+        "sha256": "3fd6a4084513af36a7e374b684c8434d112f43dc57e2edc7fa924276bfa52d84",
         "geometry": {
-          "vertices": 6462,
-          "triangles": 12544,
-          "gpuBytes": 230352
+          "vertices": 3265,
+          "triangles": 6238,
+          "gpuBytes": 115788
         },
         "entities": [
-          {
-            "nodeId": "knee:femur",
-            "regionId": "knee",
-            "type": "bone",
-            "mode": "direct",
-            "meshSources": [
-              {
-                "tree": "isa",
-                "fmaId": "FMA9611",
-                "representationId": "BP8921",
-                "name": "femur",
-                "elementIds": [
-                  "FJ3259",
-                  "FJ3365"
-                ]
-              }
-            ],
-            "elementIds": [
-              "FJ3259",
-              "FJ3365"
-            ]
-          },
           {
             "nodeId": "knee:tibia",
             "regionId": "knee",

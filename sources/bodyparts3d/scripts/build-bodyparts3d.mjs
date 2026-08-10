@@ -60,20 +60,21 @@ const directEntries = meshEntries.filter((entry) => entry.mode === "direct");
 const compoundEntries = meshEntries.filter((entry) => entry.mode === "compound");
 const directByRegion = new Map(graph.regions.map((region) => [region.id, []]));
 for (const entry of directEntries) directByRegion.get(entry.regionId)?.push(entry);
+const geometryOwners = new Map();
 
 await mkdir(path.dirname(outputRoot), { recursive: true });
 const stagingRoot = await mkdtemp(path.join(path.dirname(outputRoot), ".4.0-stage-"));
 
 try {
   const assets = {
-    atlas: await exportAsset(stagingRoot, "atlas", [resolveAtlasContext()]),
+    atlas: await exportAsset(stagingRoot, "atlas", [resolveAtlasContext()], geometryOwners),
     regions: {},
     supplements: {},
   };
 
   for (const [regionId, nodes] of directByRegion) {
     if (nodes.length === 0) throw new Error(`${regionId}: no direct BodyParts3D base geometry`);
-    assets.regions[regionId] = await exportAsset(stagingRoot, regionId, nodes);
+    assets.regions[regionId] = await exportAsset(stagingRoot, regionId, nodes, geometryOwners);
   }
 
   // Aggregate compound muscles per region, split by an optional authored
@@ -91,13 +92,13 @@ try {
     for (const [assetGroup, nodes] of groups) {
       if (nodes.length === 0) continue;
       const suffix = assetGroup ? `-${assetGroup}` : "";
-      const asset = await exportAsset(stagingRoot, `supplement-${regionId}-muscle${suffix}`, nodes);
+      const asset = await exportAsset(stagingRoot, `supplement-${regionId}-muscle${suffix}`, nodes, geometryOwners);
       (assets.supplements[regionId] ??= []).push(asset);
     }
   }
 
   const coverage = resolved.map(
-    ({ nodeId, regionId, type, mode, meshSources, contextNodeIds, contextRelationship, reviewReason }) => ({
+    ({ nodeId, regionId, type, mode, renderMode, meshSources, contextNodeIds, contextRelationship, reviewReason }) => ({
     nodeId,
     regionId,
     type,
@@ -116,6 +117,7 @@ try {
       : {}),
     ...(contextNodeIds ? { contextNodeIds } : {}),
     ...(contextRelationship ? { contextRelationship } : {}),
+    ...(renderMode ? { renderMode } : {}),
     ...(reviewReason ? { reviewReason } : {}),
   }),
   );
@@ -142,6 +144,7 @@ try {
       "Combined direct meshes into eight region GLBs and packaged compound structures as lazy region supplements.",
       `Applied a reviewed ${Math.round(SHOULDER_LOD_REMOVAL_RATIO * 100)}% vertex-removal web LOD to shoulder meshes so base plus first supplement stays inside the cumulative region budget.`,
       "Converted Z-up millimetres to Y-up metres, indexed duplicate vertices, and added application grouping and category materials.",
+      "Enforced one mesh owner per source geometry; aggregate and alias structures reference the canonical owner as context.",
       "Context entries reference related source-backed meshes only; no missing joint, ligament, muscle, or tendon geometry was inferred.",
     ],
     coverage,
@@ -223,7 +226,8 @@ function resolveMappings(config, sourceGraph, trees) {
         entry.meshSources ||
         !CONTEXT_RELATIONSHIPS.has(entry.contextRelationship) ||
         !Array.isArray(entry.contextNodeIds) ||
-        entry.contextNodeIds.length === 0
+        entry.contextNodeIds.length === 0 ||
+        (entry.renderMode !== undefined && entry.renderMode !== "context")
       ) {
         throw new Error(`${entry.nodeId}: contextual mapping must reference mesh-backed graph nodes`);
       }
@@ -232,6 +236,7 @@ function resolveMappings(config, sourceGraph, trees) {
         regionId: node.regionId,
         type: node.type,
         mode: entry.mode,
+        ...(entry.renderMode ? { renderMode: entry.renderMode } : {}),
         contextRelationship: entry.contextRelationship,
         contextNodeIds: [...new Set(entry.contextNodeIds)],
       };
@@ -279,10 +284,20 @@ function resolveMappings(config, sourceGraph, trees) {
   });
 
   const meshIds = new Set(entries.filter((entry) => entry.mode !== "context").map((entry) => entry.nodeId));
+  const contextById = new Map(entries.filter((entry) => entry.mode === "context").map((entry) => [entry.nodeId, entry]));
+  const hasMeshBacking = (nodeId, visiting = new Set()) => {
+    if (meshIds.has(nodeId)) return true;
+    if (visiting.has(nodeId)) return false;
+    const context = contextById.get(nodeId);
+    if (!context) return false;
+    const next = new Set(visiting).add(nodeId);
+    return context.contextNodeIds.every((contextNodeId) => hasMeshBacking(contextNodeId, next));
+  };
   for (const entry of entries.filter((candidate) => candidate.mode === "context")) {
     for (const contextNodeId of entry.contextNodeIds) {
       const contextNode = nodeById.get(contextNodeId);
-      if (!meshIds.has(contextNodeId) || contextNode?.regionId !== entry.regionId) {
+      const crossRegionContext = entry.contextRelationship === "regional-bony-frame";
+      if (!hasMeshBacking(contextNodeId, new Set([entry.nodeId])) || (!crossRegionContext && contextNode?.regionId !== entry.regionId)) {
         throw new Error(`${entry.nodeId}: invalid contextual mesh reference ${contextNodeId}`);
       }
     }
@@ -300,8 +315,13 @@ function resolveSource(nodeId, source, trees) {
   if (!part || part.representationId !== source.representationId) {
     throw new Error(`${nodeId}: BodyParts3D representation does not match the official ${source.tree} table`);
   }
-  const elementIds = tree.elements.get(source.fmaId);
-  if (!elementIds?.length || elementIds.some((id) => !ELEMENT_ID.test(id))) {
+  const availableElementIds = tree.elements.get(source.fmaId);
+  const elementIds = source.elementIds ?? availableElementIds;
+  if (
+    !availableElementIds?.length ||
+    !elementIds?.length ||
+    elementIds.some((id) => !ELEMENT_ID.test(id) || !availableElementIds.includes(id))
+  ) {
     throw new Error(`${nodeId}: invalid or missing BodyParts3D element files`);
   }
   return {
@@ -328,7 +348,7 @@ function resolveAtlasContext() {
   };
 }
 
-async function exportAsset(destination, id, nodes) {
+async function exportAsset(destination, id, nodes, geometryOwners) {
   const scene = new THREE.Scene();
   scene.name = `bodyparts3d-${id}`;
   const root = new THREE.Group();
@@ -337,7 +357,7 @@ async function exportAsset(destination, id, nodes) {
   root.scale.setScalar(0.001);
   scene.add(root);
 
-  for (const node of nodes) root.add(await loadEntity(node));
+  for (const node of nodes) root.add(await loadEntity(node, geometryOwners));
   const geometry = geometryMetrics(root);
 
   const glb = await new GLTFExporter().parseAsync(scene, {
@@ -371,7 +391,7 @@ async function exportAsset(destination, id, nodes) {
   };
 }
 
-async function loadEntity(node) {
+async function loadEntity(node, geometryOwners) {
   const group = new THREE.Group();
   group.name = node.nodeId ?? `context:${node.type}`;
   group.userData = {
@@ -386,6 +406,7 @@ async function loadEntity(node) {
 
   for (const { tree, elementId } of node.elementSources) {
     const sourceBytes = await readArchiveObject(tree, elementId);
+    registerGeometryOwner(geometryOwners, node, tree, elementId, sourceBytes);
     const object = new OBJLoader().parse(sourceBytes.toString("utf8"));
     object.name = `${tree}:${elementId}`;
     object.traverse((child) => {
@@ -415,6 +436,28 @@ async function loadEntity(node) {
     group.add(object);
   }
   return group;
+}
+
+function registerGeometryOwner(owners, node, tree, elementId, sourceBytes) {
+  if (node.context) return;
+  const fingerprint = createHash("sha256")
+    .update(sourceBytes.toString("utf8").split(/\r?\n/).filter((line) => /^(?:v|f)\s/.test(line)).join("\n"))
+    .digest("hex");
+  const sourceKey = `${tree}:${elementId}`;
+  const existing = owners.get(fingerprint);
+  if (existing && existing.nodeId !== node.nodeId) {
+    throw new Error(
+      `duplicate BodyParts3D geometry ${sourceKey} for ${node.nodeId}; ` +
+      `already owned by ${existing.sourceKey} (${existing.nodeId})`,
+    );
+  }
+  if (existing && existing.sourceKey !== sourceKey) {
+    throw new Error(
+      `duplicate BodyParts3D geometry ${sourceKey} within ${node.nodeId}; ` +
+      `already loaded from ${existing.sourceKey}`,
+    );
+  }
+  owners.set(fingerprint, { nodeId: node.nodeId, sourceKey });
 }
 
 async function readArchiveObject(treeName, elementId) {

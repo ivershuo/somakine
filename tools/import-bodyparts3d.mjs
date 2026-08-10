@@ -48,11 +48,13 @@ await ensureSafeDirectory(destination, ["public", "assets", "bodyparts3d"]);
 const destinationReal = await realpath(destination);
 
 const assetRecords = flattenAssets(manifest.assets);
+assertUniqueMeshSourceOwners(assetRecords, supplementalEntries);
 const assetByNode = indexAssetsByNode(assetRecords);
 const glbNodeNames = new Map();
 const regionCenters = new Map();
 const supplementalCenters = new Map();
 const muscleCenters = new Map();
+const supplementalGeometryOwners = new Map();
 const assets = [];
 for (const record of assetRecords) {
   const filename = path.basename(record.file);
@@ -85,7 +87,7 @@ for (const record of assetRecords) {
   });
 }
 
-const supplementalAssets = await exportSupplementalAssets(supplementalEntries, glbNodeNames);
+const supplementalAssets = await exportSupplementalAssets(supplementalEntries, glbNodeNames, supplementalGeometryOwners);
 for (const record of supplementalAssets.values()) {
   const bytes = await readFile(path.join(assetRoot, path.basename(record.file)));
   const arrayBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
@@ -114,11 +116,10 @@ const meshInstances = [];
 const representations = [];
 
 for (const [slug, entries] of [...grouped].sort(([a], [b]) => a.localeCompare(b))) {
-  const first = entries[0];
+  const first = canonicalCoverageEntry(entries);
   const id = structureId(slug);
   const types = new Set(entries.map((entry) => entry.type));
-  const modes = new Set(entries.map((entry) => entry.mode));
-  if (types.size !== 1 || modes.size !== 1) throw new Error(`Conflicting canonical structure ${slug}`);
+  if (types.size !== 1) throw new Error(`Conflicting canonical structure ${slug}`);
   structures.push({
     id,
     type: first.type,
@@ -132,11 +133,13 @@ for (const [slug, entries] of [...grouped].sort(([a], [b]) => a.localeCompare(b)
 }
 
 for (const [slug, entries] of [...grouped].sort(([a], [b]) => a.localeCompare(b))) {
-  const entry = entries[0];
+  const entry = canonicalCoverageEntry(entries);
   const structure = structureId(slug);
   const instanceIds = [];
-  let contextStructureIds = [];
-  const mode = entry.mode === "context" ? "unavailable" : entry.mode;
+  const contextStructureIds = entry.mode === "context" && entry.renderMode === "context"
+    ? entry.contextNodeIds.map((nodeId) => structureId(nodeId.split(":").at(-1)))
+    : [];
+  const mode = entry.mode === "context" ? (entry.renderMode === "context" ? "context" : "unavailable") : entry.mode;
   if (mode === "direct") {
     const asset = exactAsset(assetByNode, entry.nodeId, entry.regionId, "region");
     const paired = pairedBones.get(slug);
@@ -184,7 +187,7 @@ for (const [slug, entries] of [...grouped].sort(([a], [b]) => a.localeCompare(b)
       });
       instanceIds.push(instanceId);
     }
-  } else if (mode !== "unavailable") {
+  } else if (mode !== "unavailable" && mode !== "context") {
     throw new Error(`Unsupported legacy coverage mode: ${entry.mode}`);
   }
   representations.push({
@@ -200,23 +203,26 @@ for (const [slug, entries] of [...grouped].sort(([a], [b]) => a.localeCompare(b)
 
 for (const entry of supplementalEntries) {
   const structure = structureId(entry.slug);
-  const asset = supplementalAssets.get(entry.regionId);
-  if (!asset) throw new Error(`${entry.slug}: missing generated supplemental asset`);
-  const centers = supplementalCenters.get(path.basename(asset.file));
-  const instanceIds = entry.elementIds.map((elementId) => {
-    const tree = entry.source.tree;
-    const nodeName = supplementalNodeName(entry.slug, tree, elementId);
-    assertNode(glbNodeNames, asset, nodeName);
-    const centerX = centers?.get(THREE.PropertyBinding.sanitizeNodeName(nodeName));
-    const instanceId = `somakine:instance:${entry.slug}-${elementId.toLowerCase()}`;
-    meshInstances.push({
-      id: instanceId,
-      assetId: assetId(path.basename(asset.file)),
-      laterality: supplementalInstanceLaterality(entry.laterality, elementId, centerX),
-      selector: { kind: "node-name", value: nodeName },
-    });
-    return instanceId;
-  });
+  const instanceIds = [];
+  if (entry.mode !== "context") {
+    const asset = supplementalAssets.get(entry.regionId);
+    if (!asset) throw new Error(`${entry.slug}: missing generated supplemental asset`);
+    const centers = supplementalCenters.get(path.basename(asset.file));
+    instanceIds.push(...entry.elementIds.map((elementId) => {
+      const tree = entry.source.tree;
+      const nodeName = supplementalNodeName(entry.slug, tree, elementId);
+      assertNode(glbNodeNames, asset, nodeName);
+      const centerX = centers?.get(THREE.PropertyBinding.sanitizeNodeName(nodeName));
+      const instanceId = `somakine:instance:${entry.slug}-${elementId.toLowerCase()}`;
+      meshInstances.push({
+        id: instanceId,
+        assetId: assetId(path.basename(asset.file)),
+        laterality: supplementalInstanceLaterality(entry.laterality, elementId, centerX),
+        selector: { kind: "node-name", value: nodeName },
+      });
+      return instanceId;
+    }));
+  }
   structures.push({
     id: structure,
     type: entry.type,
@@ -232,9 +238,9 @@ for (const entry of supplementalEntries) {
   representations.push({
     id: `somakine:representation:${entry.slug}`,
     structureId: structure,
-    mode: "direct",
+    mode: entry.mode,
     instanceIds,
-    contextStructureIds: [],
+    contextStructureIds: entry.mode === "context" ? [structureId(entry.contextSlug)] : [],
     sourceIds: ["bodyparts3d-4"],
     reviewState: "source-reviewed",
   });
@@ -303,9 +309,11 @@ const report = {
   upstreamSnapshot: { files: upstream.completeSnapshot.fileCount, bytes: upstream.completeSnapshot.totalBytes },
   copiedAssets: assets.map(({ uri, bytes, sha256 }) => ({ uri, bytes, sha256 })),
   supplementalCoverage: {
-    selected: supplementalEntries.map(({ slug, type, regionId: selectedRegion, laterality, source, sourceName, elementIds }) => ({
+    selected: supplementalEntries.map(({ slug, type, mode, contextSlug, regionId: selectedRegion, laterality, source, sourceName, elementIds }) => ({
       slug,
       type,
+      mode,
+      ...(contextSlug ? { contextSlug } : {}),
       regionId: selectedRegion,
       laterality,
       source: { ...source, name: sourceName },
@@ -315,7 +323,11 @@ const report = {
   },
   sourceAudit,
   unavailableLegacy: manifest.coverage
-    .filter((entry) => entry.mode === "context")
+    .filter((entry) => {
+      if (entry.mode !== "context" || entry.renderMode === "context") return false;
+      const slug = entry.nodeId.split(":").at(-1);
+      return canonicalCoverageEntry(grouped.get(slug)).mode === "context";
+    })
     .map(({ nodeId, regionId: unavailableRegion, type }) => ({ nodeId, regionId: unavailableRegion, type })),
   coverage: coverageSummary(pack),
 };
@@ -377,7 +389,7 @@ async function loadSourceTrees() {
 function resolveSupplementalEntries(config, trees, sourceGraph) {
   const regionIds = new Set(sourceGraph.regions.map((region) => region.id));
   const seen = new Set();
-  return config.entries.map((entry) => {
+  const resolved = config.entries.map((entry) => {
     if (!entry || typeof entry !== "object") throw new Error("supplemental entry must be an object");
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(entry.slug) || seen.has(entry.slug)) {
       throw new Error(`invalid or duplicate supplemental slug: ${entry.slug}`);
@@ -386,6 +398,11 @@ function resolveSupplementalEntries(config, trees, sourceGraph) {
     if (!STRUCTURE_TYPES.has(entry.type)) throw new Error(`${entry.slug}: unsupported supplemental type`);
     if (!regionIds.has(entry.regionId)) throw new Error(`${entry.slug}: unknown region ${entry.regionId}`);
     if (!SOURCE_LATERALITIES.has(entry.laterality)) throw new Error(`${entry.slug}: unsupported laterality`);
+    const mode = entry.mode ?? "direct";
+    if (!["direct", "context"].includes(mode)) throw new Error(`${entry.slug}: unsupported supplemental mode`);
+    if (mode === "context" && (!entry.contextSlug || entry.contextSlug === entry.slug)) {
+      throw new Error(`${entry.slug}: contextual supplemental entry must name a different owner`);
+    }
     if (!entry.label?.en || !entry.label?.["zh-CN"]) throw new Error(`${entry.slug}: bilingual labels are required`);
     const source = entry.source;
     if (!source || !SOURCE_TREES.has(source.tree)) throw new Error(`${entry.slug}: invalid source tree`);
@@ -405,6 +422,8 @@ function resolveSupplementalEntries(config, trees, sourceGraph) {
       laterality: entry.laterality,
       structureLaterality: ["left", "right"].includes(entry.laterality) ? "none" : entry.laterality,
       label: entry.label,
+      mode,
+      ...(entry.contextSlug ? { contextSlug: entry.contextSlug } : {}),
       source: {
         tree: source.tree,
         fmaId: source.fmaId,
@@ -414,6 +433,17 @@ function resolveSupplementalEntries(config, trees, sourceGraph) {
       elementIds: [...new Set(elementIds)],
     };
   });
+  const bySlug = new Map(resolved.map((entry) => [entry.slug, entry]));
+  for (const entry of resolved.filter((candidate) => candidate.mode === "context")) {
+    const owner = bySlug.get(entry.contextSlug);
+    if (!owner || owner.mode === "context") {
+      throw new Error(`${entry.slug}: context owner ${entry.contextSlug} must be a direct supplemental entry`);
+    }
+    if (owner.regionId !== entry.regionId) {
+      throw new Error(`${entry.slug}: context owner ${entry.contextSlug} must stay in the same region`);
+    }
+  }
+  return resolved;
 }
 
 function auditSourceCoverage(trees, selectedEntries) {
@@ -442,16 +472,16 @@ function auditSourceCoverage(trees, selectedEntries) {
   };
 }
 
-async function exportSupplementalAssets(entries, nodeIndex) {
+async function exportSupplementalAssets(entries, nodeIndex, geometryOwners) {
   const byRegion = new Map();
-  for (const entry of entries) {
+  for (const entry of entries.filter((candidate) => candidate.mode !== "context")) {
     const list = byRegion.get(entry.regionId) ?? [];
     list.push(entry);
     byRegion.set(entry.regionId, list);
   }
   const assetsByRegion = new Map();
   for (const region of [...byRegion.keys()].sort()) {
-    const record = await exportSupplementalAsset(region, byRegion.get(region));
+    const record = await exportSupplementalAsset(region, byRegion.get(region), geometryOwners);
     const bytes = await readFile(path.join(assetRoot, path.basename(record.file)));
     const arrayBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
     assertSelfContainedGlb(arrayBuffer);
@@ -461,7 +491,7 @@ async function exportSupplementalAssets(entries, nodeIndex) {
   return assetsByRegion;
 }
 
-async function exportSupplementalAsset(region, entries) {
+async function exportSupplementalAsset(region, entries, geometryOwners) {
   const scene = new THREE.Scene();
   scene.name = `bodyparts3d-supplement-${region}`;
   const root = new THREE.Group();
@@ -477,7 +507,7 @@ async function exportSupplementalAsset(region, entries) {
     meshSources: [entry.source],
     elementSources: entry.elementIds.map((elementId) => ({ tree: entry.source.tree, elementId })),
   }));
-  for (const node of nodes) root.add(await loadEntity(node));
+  for (const node of nodes) root.add(await loadEntity(node, geometryOwners));
   const geometry = geometryMetrics(root);
   const glb = await new GLTFExporter().parseAsync(scene, { binary: true, onlyVisible: true, trs: true });
   const fileName = `supplement-${region}-connective.glb`;
@@ -502,7 +532,7 @@ async function exportSupplementalAsset(region, entries) {
   return info;
 }
 
-async function loadEntity(node) {
+async function loadEntity(node, geometryOwners) {
   const group = new THREE.Group();
   group.name = node.nodeId ?? `context:${node.type}`;
   group.userData = {
@@ -516,6 +546,7 @@ async function loadEntity(node) {
   };
   for (const { tree, elementId } of node.elementSources) {
     const sourceBytes = await readArchiveObject(tree, elementId);
+    registerGeometryOwner(geometryOwners, node, tree, elementId, sourceBytes);
     const object = new OBJLoader().parse(sourceBytes.toString("utf8"));
     object.name = `${tree}:${elementId}`;
     object.traverse((child) => {
@@ -534,6 +565,28 @@ async function loadEntity(node) {
     group.add(object);
   }
   return group;
+}
+
+function registerGeometryOwner(owners, node, tree, elementId, sourceBytes) {
+  if (node.context) return;
+  const fingerprint = createHash("sha256")
+    .update(sourceBytes.toString("utf8").split(/\r?\n/).filter((line) => /^(?:v|f)\s/.test(line)).join("\n"))
+    .digest("hex");
+  const sourceKey = `${tree}:${elementId}`;
+  const existing = owners.get(fingerprint);
+  if (existing && existing.nodeId !== node.nodeId) {
+    throw new Error(
+      `duplicate BodyParts3D geometry ${sourceKey} for ${node.nodeId}; ` +
+      `already owned by ${existing.sourceKey} (${existing.nodeId})`,
+    );
+  }
+  if (existing && existing.sourceKey !== sourceKey) {
+    throw new Error(
+      `duplicate BodyParts3D geometry ${sourceKey} within ${node.nodeId}; ` +
+      `already loaded from ${existing.sourceKey}`,
+    );
+  }
+  owners.set(fingerprint, { nodeId: node.nodeId, sourceKey });
 }
 
 async function readArchiveObject(treeName, elementId) {
@@ -640,6 +693,28 @@ function indexAssetsByNode(records) {
   return index;
 }
 
+function assertUniqueMeshSourceOwners(records, supplemental) {
+  const owners = new Map();
+  const register = (key, owner) => {
+    const existing = owners.get(key);
+    if (existing && existing !== owner) {
+      throw new Error(`duplicate BodyParts3D source ${key}: ${owner} and ${existing}`);
+    }
+    owners.set(key, owner);
+  };
+  for (const record of records) {
+    for (const entity of record.entities) {
+      if (entity.mode === "context") continue;
+      for (const source of entity.meshSources ?? []) {
+        for (const elementId of source.elementIds ?? []) register(`${source.tree}:${elementId}`, entity.nodeId);
+      }
+    }
+  }
+  for (const entry of supplemental.filter((candidate) => candidate.mode !== "context")) {
+    for (const elementId of entry.elementIds) register(`${entry.source.tree}:${elementId}`, `supplemental:${entry.slug}`);
+  }
+}
+
 function exactAsset(index, nodeId, region, role) {
   const matches = (index.get(nodeId) ?? []).filter((asset) => asset.region === region && asset.role === role);
   if (matches.length !== 1) throw new Error(`Expected one ${role} asset for ${nodeId}, received ${matches.length}`);
@@ -683,7 +758,7 @@ async function sideCentersOfGlb(arrayBuffer) {
 function resolvePairedBones(grouped, assetByNode, glbNodeNames, regionCenters) {
   const paired = new Map();
   for (const [slug, entries] of grouped) {
-    const entry = entries[0];
+    const entry = canonicalCoverageEntry(entries);
     if (entry.mode !== "direct") continue;
     const meshSource = entry.meshSources?.[0];
     const elementIds = [...new Set(meshSource?.elementIds ?? [])];
@@ -729,6 +804,16 @@ function groupCoverage(coverage) {
   return groups;
 }
 
+function canonicalCoverageEntry(entries) {
+  const meshEntries = entries.filter((entry) => entry.mode !== "context");
+  const modes = new Set(meshEntries.map((entry) => entry.mode));
+  if (modes.size > 1) throw new Error(`Conflicting mesh coverage modes for ${entries[0].nodeId.split(":").at(-1)}`);
+  if (meshEntries.length > 1) {
+    throw new Error(`Multiple mesh owners for ${entries[0].nodeId.split(":").at(-1)}: ${meshEntries.map((entry) => entry.nodeId).join(", ")}`);
+  }
+  return meshEntries[0] ?? entries[0];
+}
+
 function externalIds(entries, nodes) {
   const fma = new Set();
   const bodyParts3D = new Set();
@@ -762,8 +847,9 @@ function localePack(locale, content) {
     if (value.aliases?.length) aliases[regionId(id)] = value.aliases;
   }
   for (const [slug, entries] of grouped) {
-    const localized = content.nodes[entries[0].nodeId];
-    if (!localized?.name) throw new Error(`Missing ${locale} label for ${entries[0].nodeId}`);
+    const canonical = canonicalCoverageEntry(entries);
+    const localized = content.nodes[canonical.nodeId] ?? content.nodes[entries[0].nodeId];
+    if (!localized?.name) throw new Error(`Missing ${locale} label for ${canonical.nodeId}`);
     labels[structureId(slug)] = normalize(localized.name);
     if (localized.aliases?.length) aliases[structureId(slug)] = localized.aliases;
   }
@@ -799,12 +885,12 @@ function zhOrdinalToArabic(numeral) {
 
 function assertCoverage(packValue, regionalCoverage, selectedEntries) {
   const counts = coverageSummary(packValue);
-  if (counts.direct !== 175 || counts.compound !== 51 || counts.context !== 0 || counts.unavailable !== 29) {
+  if (counts.direct !== 149 || counts.compound !== 51 || counts.context !== 26 || counts.unavailable !== 29) {
     throw new Error(`Unexpected canonical coverage: ${JSON.stringify(counts)}`);
   }
   if (selectedEntries.length !== 54) throw new Error(`Unexpected supplemental entry count: ${selectedEntries.length}`);
   const regional = Object.fromEntries(["direct", "compound", "context"].map((mode) => [mode, regionalCoverage.filter((entry) => entry.mode === mode).length]));
-  if (regional.direct !== 123 || regional.compound !== 51 || regional.context !== 29) throw new Error(`Unexpected regional coverage: ${JSON.stringify(regional)}`);
+  if (regional.direct !== 119 || regional.compound !== 51 || regional.context !== 33) throw new Error(`Unexpected regional coverage: ${JSON.stringify(regional)}`);
   for (const slug of ["humerus", "femur"]) {
     const structure = packValue.structures.find((entry) => entry.id === structureId(slug));
     if (structure?.regionIds.length !== 2) throw new Error(`${slug} must be one canonical structure in two regions`);

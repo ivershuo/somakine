@@ -15,7 +15,7 @@ test("real BodyParts3D pack has canonical bilingual whole-body coverage", () => 
     regions: 8,
     structures: 255,
     assets: 23,
-    coverage: { direct: 175, compound: 51, context: 0, unavailable: 29 },
+    coverage: { direct: 149, compound: 51, context: 26, unavailable: 29 },
   });
   const catalog = new SomakineCatalog(bodyParts3DMusculoskeletal);
   const humerus = catalog.structure("somakine:structure:humerus");
@@ -32,6 +32,21 @@ test("real BodyParts3D pack has canonical bilingual whole-body coverage", () => 
   assert.equal(calcanealTendon.externalIds.fma, "FMA51061");
   assert.equal(catalog.representation(calcanealTendon.id).mode, "direct");
   assert.equal(catalog.label(calcanealTendon.id, "zh-CN"), "跟腱");
+  assert.equal(catalog.representation("somakine:structure:pelvis").mode, "context");
+  assert.deepEqual(catalog.contextFor("somakine:structure:pelvis").map((structure) => structure.id).sort(), [
+    "somakine:structure:hip-bone",
+    "somakine:structure:sacrum",
+  ]);
+  assert.equal(catalog.representation("somakine:structure:lumbar-vertebra").mode, "context");
+  assert.deepEqual(catalog.contextFor("somakine:structure:lumbar-vertebra").map((structure) => structure.id).sort(), [
+    "somakine:structure:first-lumbar-vertebra",
+    "somakine:structure:second-lumbar-vertebra",
+    "somakine:structure:third-lumbar-vertebra",
+    "somakine:structure:fourth-lumbar-vertebra",
+    "somakine:structure:fifth-lumbar-vertebra",
+  ].sort());
+  assert.equal(catalog.representation("somakine:structure:intervertebral-symphysis-of-axis").mode, "context");
+  assert.equal(catalog.representation("somakine:structure:tarsal-ligament").mode, "context");
   // Paired supplemental whose OBJ elements carry no M suffix (stylohyoid ligament)
   // must still resolve one instance per side via the geometry convention.
   const stylohyoid = catalog.structure("somakine:structure:stylohyoid-ligament");
@@ -104,4 +119,60 @@ test("supplemental manifest records the source comparison boundary", async () =>
     },
     { candidates: 140, selected: 54, excluded: 86 },
   );
+});
+
+test("BodyParts3D mesh ownership has no cross-structure duplicates", async () => {
+  const sourceManifest = JSON.parse(await readFile(path.join(
+    repositoryRoot,
+    "data-packs/bodyparts3d-musculoskeletal/public/source-manifest.json",
+  ), "utf8"));
+  const importReport = JSON.parse(await readFile(path.join(
+    repositoryRoot,
+    "data-packs/bodyparts3d-musculoskeletal/public/import-report.json",
+  ), "utf8"));
+  const owners = new Map();
+  const sourceAssets = [
+    ...Object.values(sourceManifest.assets.regions),
+    ...Object.values(sourceManifest.assets.supplements).flat(),
+  ];
+  for (const asset of sourceAssets) {
+    for (const entity of asset.entities) {
+      if (entity.mode === "context") continue;
+      for (const source of entity.meshSources ?? []) {
+        for (const elementId of source.elementIds ?? []) {
+          const key = `${source.tree}:${elementId}`;
+          const list = owners.get(key) ?? [];
+          list.push(entity.nodeId);
+          owners.set(key, list);
+        }
+      }
+    }
+  }
+  for (const entry of importReport.supplementalCoverage.selected.filter((candidate) => candidate.mode !== "context")) {
+    const keyPrefix = entry.source.tree;
+    for (const elementId of entry.elementIds) {
+      const key = `${keyPrefix}:${elementId}`;
+      const list = owners.get(key) ?? [];
+      list.push(`supplemental:${entry.slug}`);
+      owners.set(key, list);
+    }
+  }
+  const duplicates = [...owners.entries()]
+    .map(([key, list]) => [key, [...new Set(list)]])
+    .filter(([, list]) => list.length > 1);
+  assert.deepEqual(duplicates, []);
+
+  const directEntities = sourceAssets
+    .flatMap((asset) => asset.entities)
+    .filter((entity) => entity.mode !== "context");
+  for (const nodeId of [
+    "elbow-forearm:humerus",
+    "knee:femur",
+    "spine-trunk:lumbar-vertebra",
+    "hip-pelvis:pelvis",
+  ]) {
+    assert.equal(directEntities.some((entity) => entity.nodeId === nodeId), false, `${nodeId} must not own a mesh`);
+  }
+  const hyoid = directEntities.find((entity) => entity.nodeId === "head-neck:hyoid-bone");
+  assert.deepEqual(hyoid?.elementIds, ["FJ2772"]);
 });

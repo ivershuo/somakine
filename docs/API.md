@@ -569,7 +569,7 @@ bodyParts3DMusculoskeletalStats;
 //   regions: 8,
 //   structures: 255,
 //   assets: 23,
-//   coverage: { direct: 175, compound: 51, context: 0, unavailable: 29 },
+//   coverage: { direct: 149, compound: 51, context: 26, unavailable: 29 },
 // }
 ```
 
