@@ -32,6 +32,9 @@ function createViewerHandle(
     setLayer: (type) => {
       viewer.current?.setLayer(type);
     },
+    setLayerVisibility: (type, visible) => {
+      viewer.current?.setLayerVisibility(type, visible);
+    },
     selectStructure: (id, options) => {
       viewer.current?.selectStructure(id, options);
     },

@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { assertSelfContainedGlb, applySideVisibility, calculateViewFit, combineStructureSides, createPrimitiveObject, disposeObject3D, findGltfNode, matchesSide, normalizeViewVector, pickStructureHit, structureHighlightObjects, verifyAssetBytes, visibleStructureHits } from "@somakine/viewer";
 import { buildExplosionPlan } from "../packages/viewer/dist/explode.js";
 import { AssetLoadQueue } from "../packages/viewer/dist/loading.js";
+import { isEffectiveStructureVisible } from "../packages/viewer/dist/visibility.js";
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 
@@ -250,6 +251,20 @@ test("picking skips hits on hidden structures and takes the nearest visible one"
   assert.equal(pickStructureHit([muscle, bone], () => false), undefined);
   // Hits without a structure id (decorations, controls) are ignored.
   assert.equal(pickStructureHit([pickHit(), bone], () => true).structureId, "somakine:structure:femur");
+});
+
+test("layer visibility restores only the current semantic structure set", () => {
+  const semanticVisibleIds = new Set(["bone", "muscle"]);
+  const hiddenLayerTypes = new Set(["muscle"]);
+
+  assert.equal(isEffectiveStructureVisible("bone", "bone", semanticVisibleIds, hiddenLayerTypes), true);
+  assert.equal(isEffectiveStructureVisible("muscle", "muscle", semanticVisibleIds, hiddenLayerTypes), false);
+  assert.equal(isEffectiveStructureVisible("unselected-muscle", "muscle", semanticVisibleIds, hiddenLayerTypes), false);
+
+  hiddenLayerTypes.delete("muscle");
+  assert.equal(isEffectiveStructureVisible("bone", "bone", semanticVisibleIds, hiddenLayerTypes), true);
+  assert.equal(isEffectiveStructureVisible("muscle", "muscle", semanticVisibleIds, hiddenLayerTypes), true);
+  assert.equal(isEffectiveStructureVisible("unselected-muscle", "muscle", semanticVisibleIds, hiddenLayerTypes), false);
 });
 
 test("picking skips hit objects hidden by themselves or an ancestor", () => {

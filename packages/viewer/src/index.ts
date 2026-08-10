@@ -18,6 +18,7 @@ import {
 } from "@somakine/core";
 import { buildExplosionPlan, type ExplosionTarget } from "./explode.js";
 import { AssetLoadQueue } from "./loading.js";
+import { isEffectiveStructureVisible } from "./visibility.js";
 
 export type StructureSide = "none" | "left" | "right" | "bilateral";
 
@@ -194,6 +195,8 @@ export interface SomakineViewer {
   /** Set the primary pointer gesture: rotate/pan the camera, or move picked structures. */
   setInteractionMode(mode: InteractionMode): void;
   setLayer(type: StructureType | null): void;
+  /** Hide or restore a semantic layer without loading geometry or reframing the camera. */
+  setLayerVisibility(type: StructureType, visible: boolean): void;
   selectStructure(id: StructureId, options?: StructureSelectionOptions): void;
   selectStructures(entries: readonly StructureSelectionEntry[], options?: StructureSelectionOptions): void;
   focusStructure(id: StructureId, options?: StructureSelectionOptions): void;
@@ -363,9 +366,10 @@ function isObjectVisible(object: THREE.Object3D): boolean {
  *
  * Three.js `Raycaster` ignores `Object3D.visible`, so without filtering a hit on
  * a structure hidden by `setLayer`/`setVisible`/`focusRegion`/`focusStructure`
- * would still be selectable — for example clicking a bone and selecting an
- * overlapped, hidden muscle. Pass a predicate that reports whether a structure's
- * group is currently shown; hits with no `structureId` or a hidden object/
+ * or `setLayerVisibility` would still be selectable — for example clicking a
+ * bone and selecting an overlapped, hidden muscle. Pass a predicate that
+ * reports whether a structure's group is currently shown; hits with no
+ * `structureId` or a hidden object/
  * ancestor are skipped.
  */
 export function pickStructureHit(
@@ -391,7 +395,7 @@ export interface StructureHit {
 /**
  * All visible hits for occlusion-aware picking, deduplicated per
  * structure-and-side and ordered nearest-first (raycast order). Hits on
- * structures hidden by `setLayer`/`setVisible`/`focus*` and hits without a
+ * structures hidden by `setLayer`/`setVisible`/`focus*`/`setLayerVisibility` and hits without a
  * structure id or a hidden object/ancestor are skipped; occluded-but-visible
  * structures are kept so a host can cycle through or list what lies beneath
  * overlapping muscles.
@@ -505,6 +509,11 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   const explodeObjectOffsets = new Map<THREE.Object3D, THREE.Vector3>();
   const contextStructuresByDirect = new Map<StructureId, StructureId[]>();
   const layerStyles = new Map<StructureType, StructureStyle | null>();
+  // The semantic set is the result of setVisible/setLayer/focus/showBody/reset.
+  // Layer visibility is an independent effective-visibility override so a
+  // hidden layer can be restored without showing structures outside that set.
+  const semanticVisibleIds = new Set<StructureId>();
+  const hiddenLayerTypes = new Set<StructureType>();
   const structureStyles = new Map<StructureId, {
     whole?: StructureStyle | null;
     sides: Map<LateralSide, StructureStyle | null>;
@@ -623,7 +632,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     }
 
     const initialVisible = options.initialVisibleStructureIds ? new Set(options.initialVisibleStructureIds) : null;
-    for (const [id, group] of groups) group.visible = initialVisible ? initialVisible.has(id) : true;
+    setSemanticVisibleIds(initialVisible ? renderableStructureIds.filter((id) => initialVisible.has(id)) : renderableStructureIds);
     const initialLoadIds = loading.mode === "visible" && initialVisible
       ? renderableStructureIds.filter((id) => initialVisible.has(id))
       : renderableStructureIds;
@@ -643,7 +652,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
         frameObjects(allVisible, false);
         initialBodyView = snapshotView();
       }
-      for (const [id, group] of groups) group.visible = initialVisible.has(id);
+      applyEffectiveVisibility();
       if (visible.length > 0) frameObjects(visible, false);
     } else if (!initialVisible || loading.mode === "eager") {
       initialBodyView = initialView;
@@ -662,6 +671,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     setLocale,
     setInteractionMode,
     setLayer,
+    setLayerVisibility,
     selectStructure,
     selectStructures,
     focusStructure,
@@ -1054,13 +1064,13 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     restoreInstanceVisibility();
     clearHighlight();
     const ids = type === null ? renderableStructureIds : renderableStructureIds.filter((id) => catalog.structure(id)?.type === type);
-    for (const [id, group] of groups) group.visible = type === null || catalog.structure(id)?.type === type;
+    setSemanticVisibleIds(ids);
     runAfterStructures(ids, revision, type ? `Loading ${type} layer` : "Loading anatomy", () => applyLayerState(type));
   }
 
   function applyLayerState(type: StructureType | null): void {
     restoreInstanceVisibility();
-    for (const [id, group] of groups) group.visible = type === null || catalog.structure(id)?.type === type;
+    applyEffectiveVisibility();
     if (explodeAmount > 0) applyExplodeToVisible();
     const visible = visibleGroups();
     if (visible.length > 0) {
@@ -1233,7 +1243,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     clearHighlight();
     restoreInstanceVisibility();
     const wanted = new Set(expandRenderableStructureIds([id]));
-    for (const [groupId, group] of groups) group.visible = wanted.has(groupId);
+    setSemanticVisibleIds(wanted);
     runAfterStructures([id], revision, `Loading ${catalog.label(id, locale)}`, () => applyFocusStructure(id, representation, side));
   }
 
@@ -1246,14 +1256,18 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     const targets = structureHighlightObjects(groups, id, representation, side);
     const visibleGroupIds = new Set<StructureId>();
     for (const object of targets) visibleGroupIds.add(targetStructureId(object, id));
-    for (const [groupId, group] of groups) group.visible = visibleGroupIds.has(groupId);
+    setSemanticVisibleIds(visibleGroupIds);
     if (side !== undefined) {
-      for (const group of groups.values()) if (group.visible) applySideVisibility(group, side);
+      for (const groupId of visibleGroupIds) {
+        const group = groups.get(groupId);
+        if (group) applySideVisibility(group, side);
+      }
     }
     if (explodeAmount > 0) applyExplodeToVisible();
     for (const object of targets) setHighlighted(object, true);
     selectedTargets = targets.map((object) => ({ object, structureId: targetStructureId(object, id) }));
-    if (targets.length > 0) frameObjects(targets, true);
+    const frameTargets = targets.filter(isObjectVisible);
+    if (frameTargets.length > 0) frameObjects(frameTargets, true);
     announceSelection(catalog.structure(id)!, representation, targets);
   }
 
@@ -1264,13 +1278,13 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     clearHighlight();
     const regionStructures = new Set(catalog.structures({ regionId: id }).map((structure) => structure.id));
     const requested = renderableStructureIds.filter((structureId) => regionStructures.has(structureId));
-    for (const [structureId, group] of groups) group.visible = regionStructures.has(structureId);
+    setSemanticVisibleIds(requested);
     runAfterStructures(requested, revision, `Loading ${catalog.label(id, locale)}`, () => applyFocusRegion(id, regionStructures));
   }
 
   function applyFocusRegion(id: RegionId, regionStructures: ReadonlySet<StructureId>): void {
     restoreInstanceVisibility();
-    for (const [structureId, group] of groups) group.visible = regionStructures.has(structureId);
+    setSemanticVisibleIds(renderableStructureIds.filter((structureId) => regionStructures.has(structureId)));
     if (explodeAmount > 0) applyExplodeToVisible();
     const visible = visibleGroups();
     if (visible.length > 0) { frameObjects(visible, true); emitState("ready", catalog.label(id, locale)) }
@@ -1286,15 +1300,18 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     const wanted = new Set(ids);
     const side = options?.side;
     const requested = renderableStructureIds.filter((id) => wanted.has(id));
-    for (const [id, group] of groups) group.visible = wanted.has(id);
+    setSemanticVisibleIds(requested);
     runAfterStructures(requested, revision, "Loading visible structures", () => applyVisibleState(wanted, side));
   }
 
   function applyVisibleState(wanted: ReadonlySet<StructureId>, side: LateralSide | undefined): void {
     restoreInstanceVisibility();
-    for (const [id, group] of groups) group.visible = wanted.has(id);
+    setSemanticVisibleIds(renderableStructureIds.filter((id) => wanted.has(id)));
     if (side !== undefined) {
-      for (const group of groups.values()) if (group.visible) applySideVisibility(group, side);
+      for (const groupId of semanticVisibleIds) {
+        const group = groups.get(groupId);
+        if (group) applySideVisibility(group, side);
+      }
     }
     if (explodeAmount > 0) applyExplodeToVisible();
     const visible = visibleGroups();
@@ -1326,6 +1343,16 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     for (const id of groups.keys()) {
       if (catalog.structure(id)?.type === type) applyLayerStyle(id, normalized);
     }
+    render();
+  }
+
+  function setLayerVisibility(type: StructureType, visible: boolean): void {
+    ensureActive();
+    if (visible) hiddenLayerTypes.delete(type);
+    else hiddenLayerTypes.add(type);
+    // This deliberately does not call a visibility operation: no loading,
+    // camera framing, highlight clearing, explode planning, or offset changes.
+    applyEffectiveVisibility();
     render();
   }
 
@@ -1391,13 +1418,13 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     const revision = ++operationRevision;
     restoreInstanceVisibility();
     clearHighlight();
-    for (const group of groups.values()) group.visible = true;
+    setSemanticVisibleIds(renderableStructureIds);
     runAfterStructures(renderableStructureIds, revision, "Loading whole anatomy", () => applyWholeBodyState(resetCamera));
   }
 
   function applyWholeBodyState(resetCamera: boolean): void {
     restoreInstanceVisibility();
-    for (const group of groups.values()) group.visible = true;
+    setSemanticVisibleIds(renderableStructureIds);
     if (explodeAmount > 0) applyExplodeToVisible();
     const visible = visibleGroups();
     if (visible.length > 0) {
@@ -1475,6 +1502,19 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     // Defer rebuilding until explosion is next displayed.
     explosionPlanDirty = true;
     for (const group of groups.values()) for (const child of group.children) child.visible = true;
+  }
+
+  function setSemanticVisibleIds(ids: Iterable<StructureId>): void {
+    semanticVisibleIds.clear();
+    for (const id of ids) if (groups.has(id)) semanticVisibleIds.add(id);
+    applyEffectiveVisibility();
+  }
+
+  function applyEffectiveVisibility(): void {
+    for (const [id, group] of groups) {
+      const type = catalog.structure(id)?.type;
+      group.visible = isEffectiveStructureVisible(id, type, semanticVisibleIds, hiddenLayerTypes);
+    }
   }
 
   function selectionsFromTargets(targets: readonly HighlightTarget[]): ViewerSelection[] {

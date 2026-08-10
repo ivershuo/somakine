@@ -72,7 +72,12 @@ direct/compound structure (or one side of it, or its declared context
 structures) visible. `setStructureStyle(id, style, options?)` sets or clears a
 per-structure material style — colour, emissive treatment, opacity, and surface
 parameters; a `{ side }` styles one side, overriding the structure's base.
-`showBody` and `reset` restore whole-body visibility; `showBody` clears
+`setLayerVisibility(type, visible)` hides or restores a type without loading
+assets, changing the camera, clearing selection, or changing explode/offset
+state. Hidden groups are excluded from click, `pickAt`, and move-mode picking;
+restoring only returns the structures in the current semantic visible set.
+`showBody` and `reset` restore the whole-body semantic visibility set, while an
+active layer visibility override remains in effect; `showBody` clears
 highlighting and may reframe the camera, while `reset` also restores the initial
 camera position.
 `setExplode(amount, options?)` applies a bounded holographic separation only to the

@@ -144,6 +144,9 @@ whole-body startup behavior, while providing it makes creation load only that
 subset. `setVisible`, `setLayer`, `focus*`, `showBody`, and `reset` automatically
 load any missing geometry they need. Use `preloadStructures` when a host wants
 to warm a route or interaction before making it visible.
+`setLayerVisibility` is intentionally different: it only toggles an already
+created structure group's effective visibility, so it never loads assets or
+re-frames the camera.
 
 The concurrency limit covers the resolver, byte verification, and GLB parse
 job. It bounds network pressure and the number of outstanding parse jobs; GLTF
@@ -209,6 +212,8 @@ multi-select only `onSelectionGroup` fires with more than one entry. Operations
 that change visibility, such as `setLayer`, `focusRegion`, `setVisible`,
 `showBody`, and `reset`, clear highlighting without emitting these selection
 callbacks.
+`setLayerVisibility` is an effective-visibility override and intentionally does
+not clear the current selection or emit a selection callback.
 
 `side` reports which side of a paired structure the selection resolves to. A
 canvas click on one half of a paired structure (for example the left femur)
@@ -304,6 +309,7 @@ interface SomakineViewer {
   setLocale(locale: string): void;
   setInteractionMode(mode: InteractionMode): void;
   setLayer(type: StructureType | null): void;
+  setLayerVisibility(type: StructureType, visible: boolean): void;
   selectStructure(id: StructureId, options?: StructureSelectionOptions): void;
   selectStructures(entries: readonly StructureSelectionEntry[], options?: StructureSelectionOptions): void;
   focusStructure(id: StructureId, options?: StructureSelectionOptions): void;
@@ -495,12 +501,39 @@ Clears the current highlight, replaces the current visibility set, re-frames the
 visible bounds, and emits a state message such as `"bone layer"` (or `"No direct
 bone geometry"` for an `empty` result). This is a visibility operation rather
 than a persistent filter; later calls to `setVisible`, `focus*`, or `showBody`
-replace its result.
+replace its semantic result. An explicit `setLayerVisibility(type, false)`
+override remains active until cleared.
 
 ```ts
 viewer.setLayer("bone");
 viewer.setLayer(null); // everything
 ```
+
+#### `.setLayerVisibility(type, visible)`
+
+```ts
+setLayerVisibility(type: StructureType, visible: boolean): void
+```
+
+Temporarily hides or restores every currently semantic-visible structure of a
+type without changing the camera, loading assets, clearing selection, or
+recomputing explode/offset state. Hiding uses real `Object3D.visible = false`,
+so the structures are excluded from clicks, `pickAt`, and move-mode dragging.
+Restoring removes only the layer override: it does not show structures excluded
+by the latest `setVisible`, `setLayer`, `focus*`, `showBody`, or `reset` call.
+
+Layer visibility is independent from layer style. For example, a ghost style is
+preserved while a layer is hidden and is still present when that layer is
+restored:
+
+```ts
+viewer.setLayerStyle("muscle", { opacity: 0.2, transparent: true });
+viewer.setLayerVisibility("muscle", false); // real hidden state; no camera change
+viewer.setLayerVisibility("muscle", true);  // restores the current semantic subset
+```
+
+The override remains active across later semantic visibility operations,
+`showBody()`, and `reset()` until the host explicitly passes `true`.
 
 #### `.selectStructure(id, options?)`
 
@@ -643,8 +676,10 @@ viewer.canvas.addEventListener("click", (event) => {
 showBody(): void
 ```
 
-Restores the whole-body view: every required structure is loaded, made visible,
-the current highlight is cleared, and the visible bounds are framed. In
+Restores the whole-body semantic visibility set: every required structure is
+loaded, and every type without an active `setLayerVisibility(type, false)` override
+is made visible. The current highlight is cleared and the visible bounds are
+framed. In
 `loading.mode: "visible"`, this may emit loading progress before the operation
 completes. Framing may move the camera; use `reset()` when you also want the
 initial camera position and target.
@@ -656,6 +691,9 @@ reset(): void
 ```
 
 `showBody()` plus a return to the initial full-body camera position and target.
+Active layer visibility overrides remain in effect, so call
+`setLayerVisibility(type, true)` first when a reset control should show every
+layer.
 It also clears the active explode amount and all host-owned structure offsets,
 returning the arrangement to the authored data-pack transforms.
 When `initialVisibleStructureIds` is provided, the viewer keeps a separate
@@ -738,7 +776,7 @@ function pickStructureHit(
 
 Returns the nearest raycast hit that belongs to a currently visible structure.
 Three.js raycasting ignores `Object3D.visible`, so without this filter a hit on a
-structure hidden by `setLayer`/`setVisible`/`focus*` (including a hidden object
+structure hidden by `setLayer`/`setVisible`/`focus*`/`setLayerVisibility` (including a hidden object
 ancestor) would still be selectable.
 
 ### `visibleStructureHits(hits, isVisible)`

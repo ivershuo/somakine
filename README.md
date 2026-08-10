@@ -66,6 +66,8 @@ const viewer = await createSomakine(container, {
 });
 
 viewer.setLayer("bone");
+viewer.setLayer(null);
+viewer.setLayerVisibility("muscle", false); // hide without reframing or loading
 viewer.setStructureStyle("somakine:structure:femur", {
   color: "#bf7a5a",
   emissive: "#3a1610",

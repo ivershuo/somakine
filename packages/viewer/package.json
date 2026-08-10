@@ -1,6 +1,6 @@
 {
   "name": "@somakine/viewer",
-  "version": "0.2.0-alpha.2",
+  "version": "0.2.0-alpha.3",
   "description": "Framework-neutral Three.js viewer for Somakine.",
   "repository": { "type": "git", "url": "git+https://github.com/ivershuo/somakine.git", "directory": "packages/viewer" },
   "homepage": "https://github.com/ivershuo/somakine#readme",

@@ -106,6 +106,7 @@ interface SomakineViewerHandle {
   setLocale(locale: string): void;
   setInteractionMode(mode: InteractionMode): void;
   setLayer(type: StructureType | null): void;
+  setLayerVisibility(type: StructureType, visible: boolean): void;
   selectStructure(id: StructureId, options?: StructureSelectionOptions): void;
   selectStructures(entries: readonly StructureSelectionEntry[], options?: StructureSelectionOptions): void;
   focusStructure(id: StructureId, options?: StructureSelectionOptions): void;
@@ -136,6 +137,7 @@ viewer.current?.focusRegion("somakine:region:knee");
 viewer.current?.setExplode(0.5, { types: ["muscle"] });
 viewer.current?.setInteractionMode("move");
 viewer.current?.setLayerStyle("muscle", { opacity: 0.2, transparent: true });
+viewer.current?.setLayerVisibility("muscle", false); // hide without reframing
 function inspectPoint(clientX: number, clientY: number) {
   return viewer.current?.pickAt(clientX, clientY) ?? [];
 }
@@ -146,6 +148,10 @@ viewer.current?.reset();
 `setLayerStyle` applies a shared style such as a ghosted layer. `pickAt` returns
 all visible structures under the client-point, nearest first, including
 occluded structures; before the viewer is ready it returns an empty array.
+`setLayerVisibility` hides a type with real scene visibility, excludes it from
+picking and move-mode dragging, and restores only the current semantic subset;
+it does not load assets or change the camera. It is independent from
+`setLayerStyle`, so a ghost style is preserved while a layer is hidden.
 `setExplode` accepts the same optional `ExplodeOptions` as the framework-neutral
 viewer, so a host can move only muscles, bones, or another semantic type while
 keeping the remaining visible anatomy fixed.

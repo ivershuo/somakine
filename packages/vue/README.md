@@ -81,6 +81,7 @@ viewer.value?.focusRegion("somakine:region:knee");
 viewer.value?.setExplode(0.5, { types: ["muscle"] });
 viewer.value?.setInteractionMode("move");
 viewer.value?.setLayerStyle("muscle", { opacity: 0.2, transparent: true });
+viewer.value?.setLayerVisibility("muscle", false); // hide without reframing
 function inspectPoint(clientX: number, clientY: number) {
   return viewer.value?.pickAt(clientX, clientY) ?? [];
 }
@@ -91,6 +92,9 @@ viewer.value?.reset();
 The handle also supports shared layer ghosting through `setLayerStyle` and
 occlusion-aware deep picking through `pickAt`. `pickAt` returns an empty array
 until the viewer is ready.
+`setLayerVisibility` hides a layer without loading or changing the camera, and
+restores only the current semantic visible subset. Hidden structures are
+excluded from normal picking, `pickAt`, and move-mode dragging.
 
 `setLayer`, `setVisible`, `focusRegion`, `showBody`, and `reset` clear
 highlighting without emitting a selection event. `focusStructure` is the

@@ -107,6 +107,8 @@ const viewer = await createSomakine(container, {
 });
 
 viewer.setLayer("bone");
+viewer.setLayer(null);
+viewer.setLayerVisibility("muscle", false); // hide without reframing or loading
 viewer.selectStructure("somakine:structure:femur");
 ```
 
@@ -305,14 +307,20 @@ highlighting always wins while a structure is picked. See
 
 ### Control layers and visibility
 
-Layer, focus, and arbitrary visibility commands all update the same visibility
-set; they are not intersecting filters. Call the operation that describes the
-view you want last.
+Layer, focus, and arbitrary visibility commands all update the same semantic
+visibility set; they are not intersecting filters. `setLayerVisibility` is the
+exception: it is an independent type-level override that does not replace that
+set. Call the operation that describes the semantic view you want last, then
+clear any temporary layer overrides explicitly.
 
 ```ts
 // Layer: show only one anatomical type (null = all).
 viewer.setLayer("bone");
 viewer.setLayer(null); // everything
+
+// Temporary layer override: hide muscles without reframing or changing picks.
+viewer.setLayerVisibility("muscle", false);
+viewer.setLayerVisibility("muscle", true); // restores the current semantic set
 
 // Focus: isolate one structure (or its declared context structures) and frame it.
 viewer.focusStructure("somakine:structure:femur");
@@ -325,6 +333,8 @@ viewer.setVisible([
 ]);
 
 // Return to the whole-body view.
+// If a layer was explicitly hidden, restore it before framing:
+viewer.setLayerVisibility("muscle", true);
 viewer.showBody();
 viewer.reset(); // also restores the initial camera
 ```
@@ -334,6 +344,14 @@ clear highlighting without emitting a selection callback, and re-frame the
 visible bounds. `focusStructure` is the exception: it isolates the target and
 announces it through the selection callbacks. See
 [viewer methods](api/viewer.md#somakineviewer-methods).
+
+`setLayerVisibility` is an independent effective-visibility override. It uses
+real scene visibility, so hidden structures are excluded from click picking,
+`pickAt`, and move-mode dragging. It does not load assets, change the camera,
+clear selection, or change explode/offset state. Restoring a layer only brings
+back structures in the current semantic visibility set; the override remains
+active across later visibility operations, `showBody()`, and `reset()` until
+the host passes `true`.
 
 ### Arrange and move structures
 

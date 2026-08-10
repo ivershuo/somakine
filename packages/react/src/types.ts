@@ -87,6 +87,7 @@ export interface SomakineViewerHandle {
   setLocale(locale: string): void;
   setInteractionMode(mode: InteractionMode): void;
   setLayer(type: StructureType | null): void;
+  setLayerVisibility(type: StructureType, visible: boolean): void;
   selectStructure(id: StructureId, options?: StructureSelectionOptions): void;
   selectStructures(entries: readonly StructureSelectionEntry[], options?: StructureSelectionOptions): void;
   focusStructure(id: StructureId, options?: StructureSelectionOptions): void;

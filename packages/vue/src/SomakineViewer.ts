@@ -129,6 +129,9 @@ export const SomakineViewer = defineComponent({
       setLayer: (type) => {
         viewer?.setLayer(type);
       },
+      setLayerVisibility: (type, visible) => {
+        viewer?.setLayerVisibility(type, visible);
+      },
       selectStructure: (id, options) => {
         viewer?.selectStructure(id, options);
       },

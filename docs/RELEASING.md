@@ -17,8 +17,8 @@ publishing must leave the npm `latest` tag unchanged until an explicit promotion
 For the current alpha release set:
 
 - framework baseline (`core`, CLI, and data packs): `0.2.0-alpha.1`
-- viewer runtime: `0.2.0-alpha.2`
-- wrapper update (`react`, `vue`): `0.2.0-alpha.3`
+- viewer runtime: `0.2.0-alpha.3`
+- wrapper update (`react`, `vue`): `0.2.0-alpha.4`
 - BodyParts3D data-pack content version: `4.0.0-somakine.2`
 - schema version: `0.1.0`
 
@@ -28,7 +28,8 @@ Release highlights:
 - initial visible subsets, layer/structure styling, and occlusion-aware picking;
 - deterministic constraint-aware exploded layouts and host-owned structure moves;
 - type-scoped exploded layouts that keep unselected visible structures anchored;
-- React/Vue alpha.3 forwarding for loading, layout, layer ghosting, deep-picking, and scoped explosion APIs;
+- no-reframe layer visibility controls that exclude hidden structures from picking and move mode;
+- React/Vue alpha.4 forwarding for loading, layout, layer ghosting, layer visibility, deep-picking, and scoped explosion APIs;
 - expanded BodyParts3D coverage: 255 structures, 411 instances, and 23 assets.
 
 ## Preflight
@@ -46,10 +47,10 @@ npm pack --dry-run --workspace @somakine/react
 npm pack --dry-run --workspace @somakine/vue
 ```
 
-Confirm that the viewer tarball reports `0.2.0-alpha.2` and the wrapper tarballs
-report `0.2.0-alpha.3`, retain
+Confirm that the viewer tarball reports `0.2.0-alpha.3` and the wrapper tarballs
+report `0.2.0-alpha.4`, retain
 `publishConfig.tag: "alpha"`, and point to the already published
-`@somakine/core@0.2.0-alpha.1` and `@somakine/viewer@0.2.0-alpha.2`.
+`@somakine/core@0.2.0-alpha.1` and `@somakine/viewer@0.2.0-alpha.3`.
 
 ## Publish order
 
@@ -90,6 +91,6 @@ npm view @somakine/bodyparts3d-musculoskeletal@alpha version
 ```
 
 The expected versions are `0.2.0-alpha.1` for the baseline packages,
-`0.2.0-alpha.2` for the viewer, and `0.2.0-alpha.3` for React/Vue. Installing
+`0.2.0-alpha.3` for the viewer, and `0.2.0-alpha.4` for React/Vue. Installing
 the documented `@alpha` packages in a clean consumer project is the final smoke
 test.

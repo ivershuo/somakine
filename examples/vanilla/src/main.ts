@@ -60,6 +60,7 @@ let interactionMode: InteractionMode = "rotate";
 let explodeAmount = 0;
 let explodeScope: StructureType | "all" = "all";
 let ghostMuscles = false;
+let musclesHidden = false;
 // Primary-muscles-only scope: muscles outside the curated "primary" group are
 // hidden unless the host opts them back in. Matches the initial render set.
 let muscleFilter: "all" | "primary" = "primary";
@@ -147,9 +148,11 @@ resetButton.addEventListener("click", () => {
   regionFilter = "body";
   layerFilter = null;
   muscleFilter = "all";
+  musclesHidden = false;
   explodeAmount = 0;
   explodeScope = "all";
   clearSelection();
+  viewer.setLayerVisibility("muscle", true);
   renderControls();
   viewer.reset();
 });
@@ -245,6 +248,16 @@ function renderControls(): void {
       renderControls();
     });
     layers.append(ghost);
+    const visibility = document.createElement("button");
+    visibility.type = "button";
+    visibility.dataset.muscleVisibility = "";
+    visibility.setAttribute("aria-pressed", "false");
+    visibility.addEventListener("click", () => {
+      musclesHidden = !musclesHidden;
+      viewer.setLayerVisibility("muscle", !musclesHidden);
+      renderControls();
+    });
+    layers.append(visibility);
     const primaryToggle = document.createElement("button");
     primaryToggle.type = "button";
     primaryToggle.dataset.muscleScope = "";
@@ -268,6 +281,13 @@ function renderControls(): void {
     if (button.dataset.muscleScope !== undefined) {
       button.textContent = locale === "zh-CN" ? "主要肌肉" : "Primary muscles";
       button.setAttribute("aria-pressed", String(muscleFilter === "primary"));
+      continue;
+    }
+    if (button.dataset.muscleVisibility !== undefined) {
+      button.textContent = musclesHidden
+        ? (locale === "zh-CN" ? "显示肌肉" : "Show muscles")
+        : (locale === "zh-CN" ? "隐藏肌肉" : "Hide muscles");
+      button.setAttribute("aria-pressed", String(musclesHidden));
       continue;
     }
     const key = button.dataset.layer as keyof typeof layerLabels;
