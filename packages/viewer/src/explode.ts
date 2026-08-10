@@ -5,6 +5,8 @@ export interface ExplosionTarget {
   bounds: THREE.Box3;
   regionId: string;
   lateralSign: -1 | 0 | 1;
+  /** Keep this target as an anatomical anchor/blocker without moving it. */
+  movable?: boolean;
 }
 
 export interface ExplosionPlanStats {
@@ -50,7 +52,7 @@ const DIRECTIONS = canonicalDirections();
 export function buildExplosionPlan(input: readonly ExplosionTarget[]): ExplosionPlan {
   const targets = input
     .filter((target) => !target.bounds.isEmpty())
-    .map((target) => ({ ...target, bounds: target.bounds.clone() }))
+    .map((target) => ({ ...target, bounds: target.bounds.clone(), movable: target.movable !== false }))
     .sort((a, b) => a.key.localeCompare(b.key));
   const emptyStats: ExplosionPlanStats = {
     targets: targets.length,
@@ -131,7 +133,7 @@ export function buildExplosionPlan(input: readonly ExplosionTarget[]): Explosion
   // Outside-in planning approximates reverse topological disassembly: exposed
   // parts claim their best direction before central parts choose among the
   // remaining compact directions in the same anatomical region.
-  const planningOrder = [...prepared].sort((a, b) => {
+  const planningOrder = prepared.filter((target) => target.movable).sort((a, b) => {
     const radialDifference = b.center.distanceToSquared(bodyCenter) - a.center.distanceToSquared(bodyCenter);
     return Math.abs(radialDifference) > EPSILON ? radialDifference : a.key.localeCompare(b.key);
   });
@@ -196,9 +198,10 @@ export function buildExplosionPlan(input: readonly ExplosionTarget[]): Explosion
   // Blocking alone does not understand anatomy. Preserve clearly distinct
   // original axis order so skull/cervical, left/right and anterior/posterior
   // structures cannot overtake one another in the final layout.
-  preserveAxisOrder(prepared, offsets, "x", bodyRadius * 0.015);
-  preserveAxisOrder(prepared, offsets, "y", bodyRadius * 0.012);
-  preserveAxisOrder(prepared, offsets, "z", bodyRadius * 0.015);
+  const movableTargets = prepared.filter((target) => target.movable);
+  preserveAxisOrder(movableTargets, offsets, "x", bodyRadius * 0.015);
+  preserveAxisOrder(movableTargets, offsets, "y", bodyRadius * 0.012);
+  preserveAxisOrder(movableTargets, offsets, "z", bodyRadius * 0.015);
 
   return {
     offsets,

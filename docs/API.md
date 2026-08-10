@@ -337,13 +337,17 @@ announces it through the selection callbacks. See
 
 ### Arrange and move structures
 
-`setExplode(amount)` separates the currently visible renderable instances using
-a cached, constraint-aware three-dimensional plan. `amount` is normalized from
-`0` (authored layout) to `1` (fully separated). Visibility or loading changes
-rebuild the plan; moving the slider only interpolates cached offsets.
+`setExplode(amount, options?)` separates the currently visible renderable
+instances using a cached, constraint-aware three-dimensional plan. `amount` is
+normalized from `0` (authored layout) to `1` (fully separated). Omit `options`
+to move all visible types, or pass `types` to move only selected semantic types;
+other visible types remain fixed as spatial anchors and blockers. Visibility,
+loading, or scope changes rebuild the plan; moving the slider only interpolates
+cached offsets.
 
 ```ts
 viewer.setExplode(0.55);
+viewer.setExplode(0.55, { types: ["muscle"] }); // move muscles around a fixed reference
 viewer.setExplode(0); // restore the data pack's authored positions
 ```
 

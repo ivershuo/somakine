@@ -48,8 +48,8 @@ function createViewerHandle(
       viewer.current?.setVisible(ids, options);
     },
     preloadStructures: (ids) => viewer.current?.preloadStructures(ids) ?? Promise.resolve(),
-    setExplode: (amount) => {
-      viewer.current?.setExplode(amount);
+    setExplode: (amount, options) => {
+      viewer.current?.setExplode(amount, options);
     },
     setStructureOffset: (id, offset, options) => {
       viewer.current?.setStructureOffset(id, offset, options);

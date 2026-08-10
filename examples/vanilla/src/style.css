@@ -269,6 +269,10 @@ fieldset {
   accent-color: var(--color-accent);
 }
 
+.layout-fieldset select {
+  width: 100%;
+}
+
 .layout-status {
   margin: 0;
   color: var(--color-muted);

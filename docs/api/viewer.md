@@ -22,6 +22,7 @@ application owns the surrounding markup, controls, navigation, and content.
   - [`InteractionMode`](#interactionmode)
   - [`SomakineViewer`](#somakineviewer)
   - [`StructureSelectionOptions` / `StructureSelectionEntry`](#structureselectionoptions--structureselectionentry)
+  - [`ExplodeOptions`](#explodeoptions)
   - [`SomakineViewer` methods](#somakineviewer-methods)
 - [Selection helpers](#selection-helpers)
 - [Camera helpers](#camera-helpers)
@@ -309,7 +310,7 @@ interface SomakineViewer {
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
   preloadStructures(ids: readonly StructureId[]): Promise<void>;
-  setExplode(amount: number): void;
+  setExplode(amount: number, options?: ExplodeOptions): void;
   setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
   resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
@@ -347,6 +348,21 @@ the derived output dimension, `StructureSide` (`"none" | "left" | "right" |
 structures. An `options.side` passed to `selectStructures` is the default for
 entries that do not specify their own.
 
+### `ExplodeOptions`
+
+```ts
+interface ExplodeOptions {
+  types?: readonly StructureType[];
+}
+```
+
+When `types` is omitted, every currently visible renderable type participates in
+the exploded layout. When it is provided, only structures whose semantic type
+is listed receive explode offsets; other visible types remain in their authored
+positions and continue to act as anatomical anchors and blockers. Passing an
+empty array moves no structures. This makes it possible to inspect muscles
+against a fixed skeleton without changing the visibility set.
+
 ### `SomakineViewer` methods
 
 Every method except `dispose()` throws `"Somakine viewer is disposed"` after
@@ -364,10 +380,10 @@ change visibility or camera state, and resolves after the structures have been
 decoded and attached to the scene. It rejects if a resolver, verification, or
 GLB parse fails.
 
-#### `.setExplode(amount)`
+#### `.setExplode(amount, options?)`
 
 ```ts
-setExplode(amount: number): void
+setExplode(amount: number, options?: ExplodeOptions): void
 ```
 
 Applies a bounded, constraint-aware exploded layout to the structures currently
@@ -383,13 +399,21 @@ as a single rigid cluster; host-authored drag offsets remain structure-level.
 Paired structures are addressed per lateral instance. The operation only
 transforms already-visible geometry and never loads hidden structures.
 
-The plan is recomputed when the loaded visible set changes. Changing only
-`amount` interpolates the cached offsets in O(n) time without recomputing bounds,
-blocking pairs, or directions, and preserves the current camera. Visibility and
-focus operations continue to frame their resulting view as usual.
+Pass `options.types` to scope the movement to semantic structure types. The
+unselected visible structures stay fixed, but are still included in body bounds
+and blocking calculations so the selected parts separate away from the intact
+anatomical reference instead of being planned as an isolated mini-model.
+
+The plan is recomputed when the loaded visible set or `options.types` changes.
+Changing only `amount` interpolates the cached offsets in O(n) time without
+recomputing bounds, blocking pairs, or directions, and preserves the current
+camera. Visibility and focus operations continue to frame their resulting view
+as usual.
 
 ```ts
 viewer.setExplode(0.5);
+viewer.setExplode(0.5, { types: ["muscle"] }); // move muscles; keep other visible types fixed
+viewer.setExplode(0.5, { types: ["bone"] });   // move bones; keep other visible types fixed
 viewer.setExplode(0);
 ```
 

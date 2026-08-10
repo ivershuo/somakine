@@ -112,7 +112,7 @@ interface SomakineViewerHandle {
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
   preloadStructures(ids: readonly StructureId[]): Promise<void>;
-  setExplode(amount: number): void;
+  setExplode(amount: number, options?: ExplodeOptions): void;
   setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
   resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
@@ -133,7 +133,7 @@ viewer.current?.setLocale("zh-CN");
 viewer.current?.setInteractionMode("pan");
 viewer.current?.selectStructure("somakine:structure:femur");
 viewer.current?.focusRegion("somakine:region:knee");
-viewer.current?.setExplode(0.5);
+viewer.current?.setExplode(0.5, { types: ["muscle"] });
 viewer.current?.setInteractionMode("move");
 viewer.current?.setLayerStyle("muscle", { opacity: 0.2, transparent: true });
 function inspectPoint(clientX: number, clientY: number) {
@@ -146,6 +146,9 @@ viewer.current?.reset();
 `setLayerStyle` applies a shared style such as a ghosted layer. `pickAt` returns
 all visible structures under the client-point, nearest first, including
 occluded structures; before the viewer is ready it returns an empty array.
+`setExplode` accepts the same optional `ExplodeOptions` as the framework-neutral
+viewer, so a host can move only muscles, bones, or another semantic type while
+keeping the remaining visible anatomy fixed.
 
 ## Callbacks and events
 

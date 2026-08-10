@@ -17,6 +17,7 @@ const viewer = await createSomakine(container, {
 viewer.setLocale("zh-CN");
 viewer.setInteractionMode("pan");
 viewer.setExplode(0.5);
+viewer.setExplode(0.5, { types: ["muscle"] }); // move muscles around fixed visible anatomy
 viewer.setInteractionMode("move"); // drag a picked structure; blank space pans
 
 // Demand-driven startup for hosts that know an initial semantic subset.
@@ -74,7 +75,7 @@ parameters; a `{ side }` styles one side, overriding the structure's base.
 `showBody` and `reset` restore whole-body visibility; `showBody` clears
 highlighting and may reframe the camera, while `reset` also restores the initial
 camera position.
-`setExplode(amount)` applies a bounded holographic separation only to the
+`setExplode(amount, options?)` applies a bounded holographic separation only to the
 structures currently visible. A bounds-only planner chooses among canonical
 three-dimensional directions, accounts for nearby blocking structures, and
 minimizes unnecessary travel. It also preserves clear original up/down,
@@ -83,7 +84,11 @@ their anatomical neighbours. The plan is rebuilt only when loaded visibility
 changes; changing `amount` interpolates cached offsets. Each renderable instance
 receives its own explode transform even when several instances belong to one
 compound semantic structure. Host drag offsets remain structure-level, and
-hidden geometry is never loaded.
+hidden geometry is never loaded. Pass `{ types: ["muscle"] }` (or another
+semantic type list) to move only those types; other visible types remain in
+their authored positions and anchor the layout. An empty list moves nothing.
+The plan is rebuilt when the visible set or type scope changes; changing only
+`amount` stays on the cached O(n) interpolation path.
 `setStructureOffset(id, offset, { side })`
 applies a session-level host translation without mutating the data pack, and
 `resetStructureOffsets()` clears those translations. `onStructureTransformChange`

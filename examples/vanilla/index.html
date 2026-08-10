@@ -47,7 +47,9 @@
               <output id="explode-value" for="explode">0%</output>
             </label>
             <input id="explode" type="range" min="0" max="1" step="0.01" value="0" />
-            <p id="layout-status" class="layout-status" role="status" aria-live="polite">Drag mode moves a picked structure.</p>
+            <label for="explode-scope">Explode scope</label>
+            <select id="explode-scope"></select>
+            <p id="layout-status" class="layout-status" role="status" aria-live="polite">Unselected types stay in place as spatial anchors.</p>
             <button id="reset-layout" class="reset-button" type="button">Reset layout</button>
           </fieldset>
 
@@ -126,7 +128,7 @@
 });
 
 <span class="code-keyword">await</span> viewer.preloadStructures(nextStructureIds); <span class="code-comment">// warm a likely next view</span>
-viewer.setExplode(<span class="code-number">0.5</span>); <span class="code-comment">// separate the currently visible structures</span>
+viewer.setExplode(<span class="code-number">0.5</span>, { types: [<span class="code-string">"muscle"</span>] }); <span class="code-comment">// separate muscles; keep other visible types anchored</span>
 viewer.setInteractionMode(<span class="code-string">"move"</span>); <span class="code-comment">// primary drag moves a picked structure</span>
 viewer.setLayer(<span class="code-string">"muscle"</span>);
 viewer.selectStructure(structureId);
@@ -157,7 +159,7 @@ viewer.setLayerStyle(<span class="code-string">"muscle"</span>, { opacity: <span
               <div><dt><code>loading: { mode, concurrency }</code></dt><dd>Use <code>mode: "visible"</code> for demand-driven loading and bound active fetch, verification, and GLB decode jobs with <code>concurrency</code>.</dd></div>
               <div><dt><code>onAssetProgress(progress)</code></dt><dd>Observe de-duplicated asset lifecycle events and cumulative cached progress for a host-owned loading UI.</dd></div>
               <div><dt><code>preloadStructures(ids)</code></dt><dd>Warm the geometry for a likely next interaction without changing the current visibility or selection.</dd></div>
-              <div><dt><code>setExplode(amount)</code></dt><dd>Interpolate a cached, constraint-aware exploded layout for visible structures; <code>0</code> restores the authored arrangement.</dd></div>
+              <div><dt><code>setExplode(amount, options?)</code></dt><dd>Interpolate a cached exploded layout; pass <code>{ types: ["muscle"] }</code> to move only muscles while other visible types stay anchored.</dd></div>
               <div><dt><code>setInteractionMode("move")</code></dt><dd>Make primary drag move the picked structure on a camera-facing plane; blank space remains available for camera panning.</dd></div>
               <div><dt><code>setStructureOffset(id, offset, options?)</code></dt><dd>Apply a host-owned translation to a structure or one lateral side. Use <code>onStructureTransformChange</code> to persist user edits.</dd></div>
               <div><dt><code>showBody() · reset()</code></dt><dd>Restore the complete framed model and initial camera.</dd></div>

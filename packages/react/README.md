@@ -70,7 +70,7 @@ viewer.current?.setLocale("zh-CN");
 viewer.current?.setInteractionMode("pan");
 viewer.current?.selectStructure("somakine:structure:femur");
 viewer.current?.focusRegion("somakine:region:knee");
-viewer.current?.setExplode(0.5);
+viewer.current?.setExplode(0.5, { types: ["muscle"] });
 viewer.current?.setInteractionMode("move");
 viewer.current?.setLayerStyle("muscle", { opacity: 0.2, transparent: true });
 function inspectPoint(clientX: number, clientY: number) {

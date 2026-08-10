@@ -122,6 +122,16 @@ test("explosion planner is deterministic and preserves anatomical axis order", (
   assert.ok([...first.offsets.values()].some((offset) => Math.abs(offset.z) > 1e-6));
 });
 
+test("explosion planner keeps unselected structures as fixed anatomical anchors", () => {
+  const plan = buildExplosionPlan([
+    explosionTarget("bone", [0, 0, 0], [4, 4, 4], "body", 0, false),
+    explosionTarget("muscle", [0, 0, 0], [1, 1, 1], "body", 0, true),
+  ]);
+  assert.equal(plan.stats.targets, 2);
+  assert.equal(plan.offsets.has("bone"), false);
+  assert.equal(plan.offsets.has("muscle"), true);
+});
+
 test("explosion planning stays a bounded low-frequency operation at full-pack scale", () => {
   const targets = [];
   for (let index = 0; index < 411; index += 1) {
@@ -303,7 +313,7 @@ function pairedGroup(id, sides) {
   return group;
 }
 
-function explosionTarget(key, center, size, regionId, lateralSign) {
+function explosionTarget(key, center, size, regionId, lateralSign, movable = true) {
   const half = new THREE.Vector3(...size).multiplyScalar(0.5);
   const middle = new THREE.Vector3(...center);
   return {
@@ -311,6 +321,7 @@ function explosionTarget(key, center, size, regionId, lateralSign) {
     bounds: new THREE.Box3(middle.clone().sub(half), middle.clone().add(half)),
     regionId,
     lateralSign,
+    movable,
   };
 }
 

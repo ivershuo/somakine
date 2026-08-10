@@ -2,6 +2,7 @@ export { SomakineViewer } from "./SomakineViewer.js";
 export type { SomakineViewerHandle } from "./types.js";
 export type {
   AssetResolver,
+  ExplodeOptions,
   DataPack,
   InteractionMode,
   LateralSide,

@@ -2,6 +2,7 @@ import "./style.css";
 import { SomakineCatalog, type RegionId, type StructureId, type StructureType } from "@somakine/core";
 import {
   createSomakine,
+  type ExplodeOptions,
   type InteractionMode,
   type ViewerAssetProgress,
   type ViewerSelection,
@@ -32,6 +33,7 @@ const layers = required<HTMLElement>("layers");
 const dragModes = required<HTMLElement>("drag-modes");
 const explodeInput = required<HTMLInputElement>("explode");
 const explodeValue = required<HTMLOutputElement>("explode-value");
+const explodeScopeSelect = required<HTMLSelectElement>("explode-scope");
 const layoutStatus = required<HTMLElement>("layout-status");
 const resetLayoutButton = required<HTMLButtonElement>("reset-layout");
 const resetButton = required<HTMLButtonElement>("reset");
@@ -56,6 +58,7 @@ let layerFilter: StructureType | null = null;
 let selectedStructureId: StructureId | null = null;
 let interactionMode: InteractionMode = "rotate";
 let explodeAmount = 0;
+let explodeScope: StructureType | "all" = "all";
 let ghostMuscles = false;
 // Primary-muscles-only scope: muscles outside the curated "primary" group are
 // hidden unless the host opts them back in. Matches the initial render set.
@@ -145,6 +148,7 @@ resetButton.addEventListener("click", () => {
   layerFilter = null;
   muscleFilter = "all";
   explodeAmount = 0;
+  explodeScope = "all";
   clearSelection();
   renderControls();
   viewer.reset();
@@ -152,13 +156,20 @@ resetButton.addEventListener("click", () => {
 
 explodeInput.addEventListener("input", () => {
   explodeAmount = Number(explodeInput.value);
-  viewer.setExplode(explodeAmount);
+  applyExplode();
+  renderControls();
+});
+
+explodeScopeSelect.addEventListener("change", () => {
+  explodeScope = (explodeScopeSelect.value || "all") as StructureType | "all";
+  applyExplode();
   renderControls();
 });
 
 resetLayoutButton.addEventListener("click", () => {
   explodeAmount = 0;
-  viewer.setExplode(0);
+  explodeScope = "all";
+  applyExplode();
   viewer.resetStructureOffsets();
   renderControls();
 });
@@ -180,6 +191,31 @@ function renderControls(): void {
     structureSelect.append(option(structure.id, `${catalog.label(structure.id, locale)} · ${coverage}`));
   }
   structureSelect.value = selectedStructureId ?? "";
+
+  const explodeScopeLabels: Record<StructureType | "all", string> = locale === "zh-CN"
+    ? {
+      all: "全部可见结构",
+      bone: "仅骨骼（其他类型保持原位）",
+      muscle: "仅肌肉（其他类型保持原位）",
+      joint: "仅关节（其他类型保持原位）",
+      ligament: "仅韧带（其他类型保持原位）",
+      tendon: "仅肌腱（其他类型保持原位）",
+      skin: "仅皮肤（其他类型保持原位）",
+    }
+    : {
+      all: "All visible structures",
+      bone: "Bones only (others stay anchored)",
+      muscle: "Muscles only (others stay anchored)",
+      joint: "Joints only (others stay anchored)",
+      ligament: "Ligaments only (others stay anchored)",
+      tendon: "Tendons only (others stay anchored)",
+      skin: "Skin only (others stay anchored)",
+    };
+  explodeScopeSelect.replaceChildren();
+  for (const scope of ["all", "bone", "muscle", "joint", "ligament", "tendon", "skin"] as const) {
+    explodeScopeSelect.append(option(scope, explodeScopeLabels[scope]));
+  }
+  explodeScopeSelect.value = explodeScope;
 
   if (!layers.childElementCount) {
     const definitions: Array<[string, StructureType | null]> = [
@@ -267,6 +303,10 @@ function renderControls(): void {
   resetButton.textContent = locale === "zh-CN" ? "重置全身视图" : "Reset body";
   explodeValue.textContent = `${Math.round(explodeAmount * 100)}%`;
   explodeInput.value = String(explodeAmount);
+  const scopeLabel = explodeScopeLabels[explodeScope];
+  layoutStatus.textContent = locale === "zh-CN"
+    ? `打散范围：${scopeLabel}。未选类型保持原位并作为空间锚点。`
+    : `Scope: ${scopeLabel}. Unselected types stay in place as spatial anchors.`;
   resetLayoutButton.textContent = locale === "zh-CN" ? "重置结构布局" : "Reset layout";
   demoSideButton.textContent = locale === "zh-CN" ? "聚焦左侧第二跖骨" : "Focus left 2nd metatarsal";
   viewerHelp.textContent = interactionMode === "rotate"
@@ -280,6 +320,16 @@ function renderControls(): void {
       : (locale === "zh-CN"
         ? "拖拽结构使其移动 · 空白处平移 · 右键旋转 · 滚轮缩放"
         : "Drag a structure to move it · Drag empty space to pan · Right-drag to rotate · Scroll to zoom");
+}
+
+function applyExplode(): void {
+  const options = explodeOptions();
+  if (options) viewer.setExplode(explodeAmount, options);
+  else viewer.setExplode(explodeAmount);
+}
+
+function explodeOptions(): ExplodeOptions | undefined {
+  return explodeScope === "all" ? undefined : { types: [explodeScope] };
 }
 
 function applyFilters(): void {

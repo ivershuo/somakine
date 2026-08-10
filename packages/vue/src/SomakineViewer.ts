@@ -145,8 +145,8 @@ export const SomakineViewer = defineComponent({
         viewer?.setVisible(ids, options);
       },
       preloadStructures: (ids) => viewer?.preloadStructures(ids) ?? Promise.resolve(),
-      setExplode: (amount) => {
-        viewer?.setExplode(amount);
+      setExplode: (amount, options) => {
+        viewer?.setExplode(amount, options);
       },
       setStructureOffset: (id, offset, options) => {
         viewer?.setStructureOffset(id, offset, options);

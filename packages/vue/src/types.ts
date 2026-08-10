@@ -1,6 +1,7 @@
 import type { DataPack, RegionId, Structure, StructureId, StructureType } from "@somakine/core";
 import type {
   AssetResolver,
+  ExplodeOptions,
   InteractionMode,
   LateralSide,
   StructureSelectionEntry,
@@ -42,7 +43,7 @@ export interface SomakineViewerHandle {
   focusRegion(id: RegionId): void;
   setVisible(ids: readonly StructureId[], options?: StructureSelectionOptions): void;
   preloadStructures(ids: readonly StructureId[]): Promise<void>;
-  setExplode(amount: number): void;
+  setExplode(amount: number, options?: ExplodeOptions): void;
   setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
   resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
@@ -54,6 +55,7 @@ export interface SomakineViewerHandle {
 
 export type {
   AssetResolver,
+  ExplodeOptions,
   DataPack,
   InteractionMode,
   LateralSide,

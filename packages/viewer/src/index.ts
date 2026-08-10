@@ -80,6 +80,16 @@ export interface StructureOffsetOptions {
   side?: LateralSide;
 }
 
+/** Restrict an exploded layout to selected semantic structure types. */
+export interface ExplodeOptions {
+  /**
+   * Only structures of these types receive explode offsets. Omit to move all
+   * visible renderable types; non-selected visible types remain as anatomical
+   * anchors and blockers.
+   */
+  types?: readonly StructureType[];
+}
+
 export interface StructureTransformChange {
   structureId: StructureId;
   /** The addressed side, or the resolved whole-structure side. */
@@ -192,7 +202,7 @@ export interface SomakineViewer {
   /** Load the geometry needed by the listed direct, compound, or context structures. */
   preloadStructures(ids: readonly StructureId[]): Promise<void>;
   /** Interpolate a cached, constraint-aware exploded layout for visible structures. Amount is normalized to [0, 1]. */
-  setExplode(amount: number): void;
+  setExplode(amount: number, options?: ExplodeOptions): void;
   /** Set a host/user translation without changing the data pack's authored transform. */
   setStructureOffset(id: StructureId, offset: StructureOffset, options?: StructureOffsetOptions): void;
   /** Clear host/user translations. Omit ids to clear every structure without loading new geometry. */
@@ -508,6 +518,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
   let pointerDragged = false;
   let dragSession: StructureDragSession | null = null;
   let explodeAmount = 0;
+  let explodeTypes: ReadonlySet<StructureType> | null = null;
   let explosionPlanDirty = true;
   let operationRevision = 0;
 
@@ -767,11 +778,14 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     });
   }
 
-  function setExplode(amount: number): void {
+  function setExplode(amount: number, options?: ExplodeOptions): void {
     ensureActive();
     if (!Number.isFinite(amount) || amount < 0 || amount > 1) {
       throw new TypeError("Somakine explode amount must be a finite number between 0 and 1");
     }
+    const nextTypes = options?.types === undefined ? null : new Set(options.types);
+    if (!sameExplodeTypes(explodeTypes, nextTypes)) explosionPlanDirty = true;
+    explodeTypes = nextTypes;
     explodeAmount = amount;
     if (explodeAmount > 0 && explosionPlanDirty) applyExplodeToVisible();
     else for (const id of renderableStructureIds) applyTransformsForStructure(id);
@@ -930,6 +944,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
           bounds: targetBounds,
           center: targetCenter,
           regionId: structure.regionIds[0] ?? id,
+          movable: explodeTypes === null || explodeTypes.has(structure.type),
         });
       }
     }
@@ -941,6 +956,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
       object: target.object,
       bounds: target.bounds,
       regionId: target.regionId,
+      movable: target.movable !== false,
       lateralSign: target.center.x < center.x - bodyRadius * 0.04
         ? -1
         : target.center.x > center.x + bodyRadius * 0.04 ? 1 : 0,
@@ -960,6 +976,16 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     // Ease out so useful separation appears before the end of the slider while
     // preserving fine control near the authored arrangement.
     return explodeAmount * (2 - explodeAmount);
+  }
+
+  function sameExplodeTypes(
+    previous: ReadonlySet<StructureType> | null,
+    next: ReadonlySet<StructureType> | null,
+  ): boolean {
+    if (previous === next) return true;
+    if (previous === null || next === null || previous.size !== next.size) return false;
+    for (const type of previous) if (!next.has(type)) return false;
+    return true;
   }
 
   function structureOffsetKey(id: StructureId, side: LateralSide | undefined): string {
@@ -1391,6 +1417,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
 
   function reset(): void {
     explodeAmount = 0;
+    explodeTypes = null;
     explodeObjectOffsets.clear();
     structureOffsets.clear();
     for (const id of renderableStructureIds) applyTransformsForStructure(id);
