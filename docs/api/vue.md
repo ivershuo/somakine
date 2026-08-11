@@ -1,7 +1,7 @@
 # `@somakine/vue` API reference
 
 ```sh
-npm install @somakine/vue@alpha vue three
+npm install @somakine/vue vue three
 ```
 
 A Vue 3 component that mounts the framework-neutral Somakine viewer. The

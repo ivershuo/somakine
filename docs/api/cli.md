@@ -1,7 +1,7 @@
 # `@somakine/cli` API reference
 
 ```sh
-npm install @somakine/cli@alpha
+npm install @somakine/cli
 ```
 
 The `soma` command-line tool validates, inspects, measures coverage, verifies
@@ -33,7 +33,7 @@ globally when a system-wide command is preferred.
 
 ```sh
 npx soma validate pack.json
-# or, after `npm install -g @somakine/cli@alpha`
+# or, after `npm install -g @somakine/cli`
 soma validate pack.json
 ```
 
@@ -57,7 +57,7 @@ pack `id` and `version`. On failure prints the validation issues.
 
 ```sh
 soma validate pack.json --json
-# { "ok": true, "command": "validate", "data": { "id": "somakine-musculoskeletal-basic", "version": "0.2.0-alpha.1" } }
+# { "ok": true, "command": "validate", "data": { "id": "somakine-musculoskeletal-basic", "version": "0.2.0" } }
 ```
 
 ### `soma inspect`
@@ -74,7 +74,7 @@ locale codes.
 ```jsonc
 {
   "id": "somakine-musculoskeletal-basic",
-  "version": "0.2.0-alpha.1",
+  "version": "0.2.0",
   "schemaVersion": "0.1.0",
   "regions": 5,
   "structures": 9,

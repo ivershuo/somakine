@@ -1,7 +1,7 @@
 # `@somakine/viewer` API reference
 
 ```sh
-npm install @somakine/viewer@alpha three
+npm install @somakine/viewer three
 ```
 
 A framework-neutral Three.js viewer for Somakine data packs. It owns the canvas,

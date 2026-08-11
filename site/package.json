@@ -13,6 +13,7 @@
     "@radix-ui/react-slot": "^1.1.2",
     "@somakine/bodyparts3d-musculoskeletal": "0.2.0-alpha.2",
     "@somakine/core": "0.2.0-alpha.1",
+    "@somakine/musculoskeletal-basic": "0.2.0-alpha.1",
     "@somakine/react": "0.2.0-alpha.5",
     "@somakine/viewer": "0.2.0-alpha.4",
     "class-variance-authority": "^0.7.1",

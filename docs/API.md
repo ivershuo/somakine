@@ -68,13 +68,13 @@ targets Node.js `>= 20` and modern browsers.
 
 ```sh
 # Render the starter pack (synthetic shapes, no asset loader required)
-npm install @somakine/viewer@alpha @somakine/musculoskeletal-basic@alpha three
+npm install @somakine/viewer @somakine/musculoskeletal-basic three
 
 # Render verified BodyParts3D geometry instead
-npm install @somakine/viewer@alpha @somakine/bodyparts3d-musculoskeletal@alpha three
+npm install @somakine/viewer @somakine/bodyparts3d-musculoskeletal three
 
 # Server-side validation, inspection, and composition only (no viewer)
-npm install @somakine/core@alpha @somakine/cli@alpha
+npm install @somakine/core @somakine/cli
 ```
 
 `three` is a peer dependency of the viewer and must be installed by the host
@@ -554,7 +554,7 @@ initialization itself.
 | `@somakine/vue` | Vue 3 lifecycle wrapper and imperative handle | `@somakine/core`, `@somakine/viewer`, `vue`/`three` (peers) |
 | `@somakine/bodyparts3d` | BodyParts3D provenance + pack builder | `@somakine/core` |
 | `@somakine/cli` | `soma` validation, inspection, composition CLI | `@somakine/core` |
-| `@somakine/musculoskeletal-basic` | Synthetic alpha fixture | `@somakine/core` |
+| `@somakine/musculoskeletal-basic` | Synthetic fixture | `@somakine/core` |
 | `@somakine/bodyparts3d-musculoskeletal` | Verified BodyParts3D 4.0 geometry | `@somakine/core` |
 
 `@somakine/bodyparts3d` is an adapter, not a privileged core dependency — a

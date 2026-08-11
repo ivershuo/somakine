@@ -1,7 +1,7 @@
 # `@somakine/react` API reference
 
 ```sh
-npm install @somakine/react@alpha react three
+npm install @somakine/react react three
 ```
 
 A React component that mounts the framework-neutral Somakine viewer. The

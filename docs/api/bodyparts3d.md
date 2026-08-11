@@ -1,7 +1,7 @@
 # `@somakine/bodyparts3d` API reference
 
 ```sh
-npm install @somakine/bodyparts3d@alpha
+npm install @somakine/bodyparts3d
 ```
 
 An adapter that builds strictly validated Somakine data packs whose real geometry
@@ -9,7 +9,7 @@ comes from [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/d
 It injects the required BodyParts3D source record and the CC BY 4.0 license, and
 it refuses any asset that does not carry that exact provenance.
 
-> This alpha adapter package contains **no BodyParts3D geometry**. To render
+> This adapter package contains **no BodyParts3D geometry**. To render
 > verified geometry, use the published
 > `@somakine/bodyparts3d-musculoskeletal` pack, which was built with this
 > adapter.
