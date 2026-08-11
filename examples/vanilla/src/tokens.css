@@ -67,7 +67,7 @@
   --size-hit: 2.75rem;
   --size-control: 2.25rem;
   --size-chip: 2rem;
-  --size-workspace-min: 30rem;
+  --size-workspace-min: min(70vh, 40rem);
   --size-viewer-min: 26rem;
   --size-viewer-mobile: 22rem;
   --size-select-min: 12rem;

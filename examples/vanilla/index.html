@@ -22,51 +22,24 @@
 
       <section class="workspace" aria-label="Somakine interactive example">
         <aside class="panel controls-panel">
-          <div class="field">
-            <label for="locale">Language</label>
-            <select id="locale">
-              <option value="en">English</option>
-              <option value="zh-CN">简体中文</option>
-            </select>
-          </div>
+          <fieldset class="control-group">
+            <legend>Region view</legend>
+            <div id="region" class="pick-list"></div>
+          </fieldset>
 
-          <div class="field">
-            <label for="region">Region view</label>
-            <select id="region"></select>
-          </div>
-
-          <fieldset>
+          <fieldset class="control-group">
             <legend>Visual layer</legend>
-            <select id="layer-select" aria-label="Visual layer"></select>
-            <div id="layers" class="chip-row compact-toggle-row"></div>
+            <div id="layer-select" class="pills"></div>
           </fieldset>
 
-          <fieldset class="layout-fieldset">
-            <legend>Structure layout</legend>
-            <label for="explode">
-              <span>Explode visible structures</span>
-              <output id="explode-value" for="explode">0%</output>
-            </label>
-            <input id="explode" type="range" min="0" max="1" step="0.01" value="0" />
-            <label for="explode-scope">Explode scope</label>
-            <select id="explode-scope"></select>
-            <p id="layout-status" class="layout-status" role="status" aria-live="polite">Unselected types stay in place as spatial anchors.</p>
-            <button id="reset-layout" class="reset-button" type="button">Reset layout</button>
-          </fieldset>
-
-          <fieldset>
+          <fieldset class="control-group">
             <legend>Drag mode</legend>
-            <select id="drag-mode" aria-label="Drag mode"></select>
+            <div id="drag-mode" class="toolbar"></div>
           </fieldset>
 
-          <div class="field grow">
-            <label for="structure">Structure</label>
-            <select id="structure" size="6"></select>
+          <div class="actions-footer">
+            <button id="reset" class="reset-button" type="button">Reset</button>
           </div>
-
-          <button id="reset-view" class="reset-button reset-view-button" type="button">Reset view (keep current set)</button>
-          <button id="reset" class="reset-button" type="button">Reset initial state</button>
-          <button id="demo-side" class="reset-button" type="button">Focus left 2nd metatarsal</button>
         </aside>
 
         <div class="viewer-column">
@@ -120,27 +93,16 @@
   dataset,
   initialVisibleStructureIds,
   loading: { mode: <span class="code-string">"visible"</span>, concurrency: <span class="code-number">3</span> },
-  accessibleLabel: <span class="code-string">"Interactive body model"</span>,
-  onAssetProgress: ({ completed, total }) =&gt; {
-    console.log(<span class="code-string">`Loaded ${completed}/${total} assets`</span>);
-  },
-  onSelection: ({ structure }) =&gt; {
-    console.log(structure.id);
-  },
+  onSelection: ({ structure }) =&gt; console.log(structure.id),
 });
 
-<span class="code-keyword">await</span> viewer.preloadStructures(nextStructureIds); <span class="code-comment">// warm a likely next view</span>
-viewer.setExplode(<span class="code-number">0.5</span>, { types: [<span class="code-string">"muscle"</span>] }); <span class="code-comment">// separate muscles; keep other visible types anchored</span>
-viewer.setInteractionMode(<span class="code-string">"move"</span>); <span class="code-comment">// primary drag moves a picked structure</span>
-viewer.setLayer(<span class="code-string">"muscle"</span>);
-viewer.setLayerVisibility(<span class="code-string">"muscle"</span>, <span class="code-keyword">false</span>); <span class="code-comment">// hide without reframing</span>
-viewer.selectStructure(structureId);
-viewer.selectStructure(structureId, { side: <span class="code-string">"left"</span> }); <span class="code-comment">// one side of a paired structure</span>
-viewer.selectStructures([structureId, anotherStructureId]); <span class="code-comment">// IDs may span Regions</span>
-viewer.setStructureStyle(structureId, { color: <span class="code-string">"#e19a5b"</span> });
-viewer.setLayerStyle(<span class="code-string">"muscle"</span>, { opacity: <span class="code-number">0.2</span>, transparent: <span class="code-keyword">true</span> }); <span class="code-comment">// ghost every muscle</span>
-<span class="code-keyword">const</span> underCursor = viewer.pickAt(event.clientX, event.clientY); <span class="code-comment">// occluded picks included</span>
-viewer.resetView(); <span class="code-comment">// restore camera, keep the current semantic set</span></code></pre>
+viewer.setLayer(<span class="code-string">"muscle"</span>); <span class="code-comment">// show one structure type</span>
+viewer.setVisible(boneIds); <span class="code-comment">// …or a host-computed set</span>
+viewer.setLayerStyle(<span class="code-string">"muscle"</span>, { opacity: <span class="code-number">0.2</span>, transparent: <span class="code-keyword">true</span> }); <span class="code-comment">// ghost a layer</span>
+viewer.selectStructure(id, { side: <span class="code-string">"left"</span> }); <span class="code-comment">// one side of a paired structure</span>
+viewer.setExplode(<span class="code-number">0.5</span>, { types: [<span class="code-string">"muscle"</span>] }); <span class="code-comment">// separate muscles, keep others anchored</span>
+<span class="code-keyword">const</span> hits = viewer.pickAt(event.clientX, event.clientY); <span class="code-comment">// occluded picks included</span>
+viewer.resetView(); <span class="code-comment">// restore camera, keep the current set</span></code></pre>
           </article>
 
           <article class="api-card api-reference">
@@ -149,29 +111,16 @@ viewer.resetView(); <span class="code-comment">// restore camera, keep the curre
               <span class="api-file">viewer</span>
             </div>
             <dl class="api-list">
-              <div><dt><code>createSomakine(container, options)</code></dt><dd>Create a viewer with a verified data pack and host callbacks.</dd></div>
-              <div><dt><code>setLocale(locale) · setInteractionMode(mode)</code></dt><dd>Switch labels and choose primary drag rotation, panning, or structure movement.</dd></div>
-              <div><dt><code>setLayer(type | null) · setVisible(ids, options?)</code></dt><dd>Show one structure type or apply a host-computed visibility set; <code>{ side }</code> isolates one side.</dd></div>
-              <div><dt><code>selectStructure(id, options?) · selectStructures(entries, options?)</code></dt><dd>Highlight one structure or a cross-Region set; entries may be <code>{ id, side }</code> for mixed sides. Unknown IDs are ignored and visibility is preserved.</dd></div>
-              <div><dt><code>focusStructure(id, options?)</code></dt><dd>Explicitly isolate one structure (or one side) and its declared context geometry.</dd></div>
-              <div><dt><code>{ side: "left" | "right" }</code></dt><dd>Restrict select/focus/visible/style to one side of a paired structure; <code>ViewerSelection.side</code> reports the resolved side.</dd></div>
-              <div><dt><code>onSelectionGroup(selections)</code></dt><dd>Receive the resolved selection records after a single or multi-structure highlight; canvas Ctrl/Cmd-click toggles picked meshes.</dd></div>
-              <div><dt><code>setStructureStyle(id, style, options?)</code></dt><dd>Set a structure-specific colour, emissive, opacity, or surface style; a <code>{ side }</code> styles one side. Pass <code>null</code> to reset.</dd></div>
-              <div><dt><code>setLayerStyle(type, style | null)</code></dt><dd>Apply a colour/opacity style to every structure of a type — e.g. ghost all muscles so the tissue underneath shows through.</dd></div>
-              <div><dt><code>setLayerVisibility(type, visible)</code></dt><dd>Hide or restore a layer without reframing or loading; hidden structures are excluded from picking and move mode.</dd></div>
-              <div><dt><code>pickAt(clientX, clientY)</code></dt><dd>All visible structures under a screen point, nearest first, including occluded ones — build a picker that reaches past overlapping muscles.</dd></div>
-              <div><dt><code>initialVisibleStructureIds</code></dt><dd>Create option: render only this structure set on load — e.g. bones plus primary muscles — without a show-then-filter flash.</dd></div>
-              <div><dt><code>loading: { mode, concurrency }</code></dt><dd>Use <code>mode: "visible"</code> for demand-driven loading and bound active fetch, verification, and GLB decode jobs with <code>concurrency</code>.</dd></div>
-              <div><dt><code>onAssetProgress(progress)</code></dt><dd>Observe de-duplicated asset lifecycle events and cumulative cached progress for a host-owned loading UI.</dd></div>
-              <div><dt><code>preloadStructures(ids)</code></dt><dd>Warm the geometry for a likely next interaction without changing the current visibility or selection.</dd></div>
-              <div><dt><code>setExplode(amount, options?)</code></dt><dd>Interpolate a cached exploded layout; pass <code>{ types: ["muscle"] }</code> to move only muscles while other visible types stay anchored.</dd></div>
-              <div><dt><code>setInteractionMode("move")</code></dt><dd>Make primary drag move the picked structure on a camera-facing plane; blank space remains available for camera panning.</dd></div>
-              <div><dt><code>setStructureOffset(id, offset, options?)</code></dt><dd>Apply a host-owned translation to a structure or one lateral side. Use <code>onStructureTransformChange</code> to persist user edits.</dd></div>
-              <div><dt><code>showBody()</code></dt><dd>Load and show the whole semantic body while keeping explicit layer hides active.</dd></div>
-              <div><dt><code>resetView() · reset()</code></dt><dd><code>resetView()</code> restores the camera and authored layout without changing the current semantic set; <code>reset()</code> restores the complete creation-time scene state without loading or evicting assets.</dd></div>
-              <div><dt><code>dispose()</code></dt><dd>Release controls, listeners, renderer, and loaded resources.</dd></div>
+              <div><dt><code>createSomakine(container, options)</code></dt><dd>Create a viewer from a verified data pack with host-owned callbacks.</dd></div>
+              <div><dt><code>onSelection · onSelectionGroup</code></dt><dd>Receive resolved selection records for single or multi-structure highlights.</dd></div>
+              <div><dt><code>selectStructure(id, { side }) · selectStructures(entries)</code></dt><dd>Highlight one structure or a cross-Region set; <code>{ side }</code> isolates one side of a pair.</dd></div>
+              <div><dt><code>setVisible(ids) · setLayer(type | null)</code></dt><dd>Apply a host-computed visibility set or show a single structure type.</dd></div>
+              <div><dt><code>setLayerStyle(type, style) · setStructureStyle(id, style)</code></dt><dd>Style a whole layer (e.g. ghost muscles) or a single structure.</dd></div>
+              <div><dt><code>setExplode(amount, { types })</code></dt><dd>Separate a structure type while other visible types stay anchored.</dd></div>
+              <div><dt><code>pickAt(clientX, clientY)</code></dt><dd>All visible structures under a screen point, nearest first, including occluded ones.</dd></div>
+              <div><dt><code>resetView() · reset() · dispose()</code></dt><dd>Restore the camera, the creation-time scene, or release all resources.</dd></div>
             </dl>
-            <p class="api-options"><code>options</code> accepts the data pack, accessibility label, view vectors, abort signal, asset resolver, loading mode/concurrency, progress/state/selection/transform callbacks, canvas background, and an initial visible structure set. Public types include <code>ViewerSelection</code>, <code>ViewerSelectionGroup</code>, <code>ViewerState</code>, <code>ViewerPhase</code>, <code>ViewerLoadingOptions</code>, <code>ViewerAssetProgress</code>, <code>StructureOffset</code>, <code>StructureOffsetOptions</code>, <code>StructureTransformChange</code>, <code>InteractionMode</code>, <code>StructureStyle</code>, <code>StructureSide</code>, <code>LateralSide</code>, <code>StructureSelectionOptions</code>, <code>StructureSelectionEntry</code>, <code>StructurePick</code>, <code>StructureHit</code>, <code>CreateSomakineOptions</code>, <code>SomakineViewer</code>, <code>ViewFit</code>, <code>AssetResolver</code>, and <code>Asset</code>. Utilities: <code>calculateViewFit</code> · <code>normalizeViewVector</code> · <code>createPrimitiveObject</code> · <code>findGltfNode</code> · <code>defaultAssetResolver</code> · <code>verifyAssetBytes</code> · <code>assertSelfContainedGlb</code> · <code>disposeObject3D</code> · <code>combineStructureSides</code> · <code>matchesSide</code> · <code>structureHighlightObjects</code> · <code>applySideVisibility</code> · <code>pickStructureHit</code> · <code>visibleStructureHits</code>.</p>
+            <p class="api-options"><code>options</code> accepts the data pack, accessibility label, loading mode/concurrency, progress/state/selection callbacks, and an initial visible structure set. The full typed surface lives in <code>CreateSomakineOptions</code> and the <code>SomakineViewer</code> handle.</p>
           </article>
         </div>
 
