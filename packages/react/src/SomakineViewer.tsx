@@ -66,6 +66,9 @@ function createViewerHandle(
     setLayerStyle: (type, style) => {
       viewer.current?.setLayerStyle(type, style);
     },
+    setViewYaw: (radians) => {
+      viewer.current?.setViewYaw(radians);
+    },
     pickAt: (clientX, clientY) => viewer.current?.pickAt(clientX, clientY) ?? [],
     showBody: () => {
       viewer.current?.showBody();
@@ -135,13 +138,14 @@ export const SomakineViewer = forwardRef<SomakineViewerHandle, SomakineViewerPro
       };
       // Optional value props are assigned only when defined so the viewer's own
       // defaults apply otherwise (and to respect `exactOptionalPropertyTypes`).
-      const { locale, background, initialViewDirection, initialViewUp, initialVisibleStructureIds, loading, assetResolver } = propsRef.current;
+      const { locale, background, initialViewDirection, initialViewUp, initialVisibleStructureIds, loading, zoomLimits, assetResolver } = propsRef.current;
       if (locale !== undefined) options.locale = locale;
       if (background !== undefined) options.background = background;
       if (initialViewDirection) options.initialViewDirection = initialViewDirection;
       if (initialViewUp) options.initialViewUp = initialViewUp;
       if (initialVisibleStructureIds) options.initialVisibleStructureIds = initialVisibleStructureIds;
       if (loading) options.loading = loading;
+      if (zoomLimits) options.zoomLimits = zoomLimits;
       if (assetResolver) options.assetResolver = assetResolver;
 
       createSomakine(host, options)

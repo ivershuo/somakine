@@ -8,7 +8,8 @@
   "workspaces": [
     "packages/*",
     "data-packs/*",
-    "examples/*"
+    "examples/*",
+    "site"
   ],
   "scripts": {
     "clean": "node tools/clean.mjs",

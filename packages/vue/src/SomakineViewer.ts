@@ -9,6 +9,7 @@ import {
   type ViewerState,
   type ViewerAssetProgress,
   type ViewerLoadingOptions,
+  type ViewerZoomLimits,
   type StructureTransformChange,
 } from "@somakine/viewer";
 import type { DataPack, StructureId } from "@somakine/core";
@@ -46,6 +47,7 @@ export const SomakineViewer = defineComponent({
     initialViewUp: { type: Array as unknown as PropType<readonly [number, number, number]> },
     initialVisibleStructureIds: { type: Array as unknown as PropType<readonly StructureId[]> },
     loading: { type: Object as PropType<ViewerLoadingOptions> },
+    zoomLimits: { type: Object as PropType<ViewerZoomLimits> },
     assetResolver: { type: Function as PropType<AssetResolver> },
   },
   emits: {
@@ -92,6 +94,7 @@ export const SomakineViewer = defineComponent({
       if (props.initialViewUp) options.initialViewUp = props.initialViewUp;
       if (props.initialVisibleStructureIds) options.initialVisibleStructureIds = props.initialVisibleStructureIds;
       if (props.loading !== undefined) options.loading = props.loading;
+      if (props.zoomLimits !== undefined) options.zoomLimits = props.zoomLimits;
       if (props.assetResolver) options.assetResolver = props.assetResolver;
 
       createSomakine(element, options)
@@ -162,6 +165,9 @@ export const SomakineViewer = defineComponent({
       },
       setLayerStyle: (type, style) => {
         viewer?.setLayerStyle(type, style);
+      },
+      setViewYaw: (radians) => {
+        viewer?.setViewYaw(radians);
       },
       pickAt: (clientX, clientY) => viewer?.pickAt(clientX, clientY) ?? [],
       showBody: () => {

@@ -20,6 +20,7 @@ import type {
   ViewerAssetProgress,
   ViewerLoadingMode,
   ViewerLoadingOptions,
+  ViewerZoomLimits,
 } from "@somakine/viewer";
 
 /**
@@ -49,6 +50,7 @@ export interface SomakineViewerHandle {
   resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
+  setViewYaw(radians: number): void;
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
   resetView(): void;
@@ -81,4 +83,5 @@ export type {
   ViewerAssetProgress,
   ViewerLoadingMode,
   ViewerLoadingOptions,
+  ViewerZoomLimits,
 };

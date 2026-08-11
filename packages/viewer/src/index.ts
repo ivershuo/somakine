@@ -147,6 +147,24 @@ export interface ViewerLoadingOptions {
   concurrency?: number;
 }
 
+export interface ViewerZoomLimits {
+  /**
+   * Initial camera distance as a factor of the automatically fitted distance.
+   * This only affects the first frame; later refits use the fitted distance.
+   */
+  initialDistanceFactor?: number;
+  /**
+   * Minimum camera distance as a factor of the automatically fitted distance.
+   * Values below 1 allow the host to zoom into the model.
+   */
+  minDistanceFactor?: number;
+  /**
+   * Maximum camera distance as a factor of the automatically fitted distance.
+   * Values above 1 allow the host to zoom away from the model.
+   */
+  maxDistanceFactor?: number;
+}
+
 export type ViewerAssetLoadingPhase = "queued" | "fetching" | "decoding" | "ready" | "error";
 
 export interface ViewerAssetProgress {
@@ -176,6 +194,8 @@ export interface CreateSomakineOptions {
   initialVisibleStructureIds?: readonly StructureId[];
   /** Demand-driven loading and asset-level concurrency controls. */
   loading?: ViewerLoadingOptions;
+  /** Optional bounds for camera zoom, expressed relative to the fitted view distance. */
+  zoomLimits?: ViewerZoomLimits;
   signal?: AbortSignal;
   assetResolver?: AssetResolver;
   onSelection?: (selection: ViewerSelection) => void;
@@ -219,6 +239,11 @@ export interface SomakineViewer {
    * `null` removes the layer defaults and restores each structure's own style.
    */
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
+  /**
+   * Set a bounded yaw offset around the initial fitted view. The value is in
+   * radians and does not change the current zoom distance.
+   */
+  setViewYaw(radians: number): void;
   /**
    * All visible structures under a screen point, nearest first. Occluded
    * structures are included, so a host can build a picker that reaches past
@@ -270,6 +295,12 @@ export function calculateViewFit(
     near: Math.max(safeRadius * 0.0015, 0.001),
     far: Math.max(safeRadius * 32, distance * 4, 10),
   };
+}
+
+function zoomDistance(distance: number, factor: number | undefined, fallback: number): number {
+  if (factor === undefined) return fallback;
+  if (!Number.isFinite(factor) || factor <= 0) throw new TypeError("Somakine zoom distance factors must be positive finite numbers");
+  return distance * factor;
 }
 
 export function normalizeViewVector(
@@ -679,6 +710,7 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     resetStructureOffsets,
     setStructureStyle,
     setLayerStyle,
+    setViewYaw,
     pickAt,
     showBody,
     resetView,
@@ -697,6 +729,22 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     if (nextMode !== "rotate" && nextMode !== "pan" && nextMode !== "move") throw new TypeError("Somakine interaction mode must be rotate, pan, or move");
     interactionMode = nextMode;
     applyInteractionMode(controls, interactionMode);
+    render();
+  }
+
+  function setViewYaw(radians: number): void {
+    ensureActive();
+    if (!Number.isFinite(radians)) throw new TypeError("Somakine view yaw must be finite");
+    if (!initialView) return;
+
+    const baseOffset = initialView.position.clone().sub(initialView.target);
+    const distance = camera.position.distanceTo(controls.target) || baseOffset.length();
+    const axis = camera.up.clone().normalize();
+    const direction = baseOffset
+      .normalize()
+      .applyAxisAngle(axis, THREE.MathUtils.clamp(radians, -Math.PI / 2, Math.PI / 2));
+    camera.position.copy(controls.target).add(direction.multiplyScalar(distance));
+    controls.update();
     render();
   }
 
@@ -1532,14 +1580,20 @@ export async function createSomakine(container: HTMLElement, options: CreateSoma
     if (direction.lengthSq() === 0) direction.copy(initialViewDirectionVector);
     direction.normalize();
     const fit = calculateViewFit(sphere.radius, camera.fov, camera.aspect);
-    const nextPosition = sphere.center.clone().add(direction.multiplyScalar(fit.distance));
+    const initialDistance = initialView === null
+      ? zoomDistance(fit.distance, options.zoomLimits?.initialDistanceFactor, fit.distance)
+      : fit.distance;
+    const nextPosition = sphere.center.clone().add(direction.multiplyScalar(initialDistance));
     camera.near = fit.near;
     camera.far = fit.far;
     camera.updateProjectionMatrix();
     camera.position.copy(nextPosition);
     controls.target.copy(sphere.center);
-    controls.minDistance = fit.minDistance;
-    controls.maxDistance = fit.maxDistance;
+    const minDistance = zoomDistance(fit.distance, options.zoomLimits?.minDistanceFactor, fit.minDistance);
+    const maxDistance = zoomDistance(fit.distance, options.zoomLimits?.maxDistanceFactor, fit.maxDistance);
+    if (minDistance >= maxDistance) throw new RangeError("Somakine zoom limits must leave a positive distance range");
+    controls.minDistance = minDistance;
+    controls.maxDistance = maxDistance;
     controls.update();
     if (!animate || globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) render();
   }

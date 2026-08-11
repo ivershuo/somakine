@@ -21,6 +21,7 @@ import type {
   ViewerAssetProgress,
   ViewerLoadingMode,
   ViewerLoadingOptions,
+  ViewerZoomLimits,
 } from "@somakine/viewer";
 
 /**
@@ -49,6 +50,8 @@ export interface SomakineViewerProps {
   initialVisibleStructureIds?: readonly StructureId[];
   /** Demand-driven loading and asset-level concurrency controls. */
   loading?: ViewerLoadingOptions;
+  /** Optional bounds for camera zoom, expressed relative to the fitted view distance. */
+  zoomLimits?: ViewerZoomLimits;
   /** Custom asset byte resolver for GLB data packs. */
   assetResolver?: AssetResolver;
   /** Called when exactly one structure is selected or re-selected. */
@@ -99,6 +102,7 @@ export interface SomakineViewerHandle {
   resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
+  setViewYaw(radians: number): void;
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
   resetView(): void;
@@ -131,4 +135,5 @@ export type {
   ViewerAssetProgress,
   ViewerLoadingMode,
   ViewerLoadingOptions,
+  ViewerZoomLimits,
 };

@@ -26,4 +26,5 @@ export type {
   ViewerAssetProgress,
   ViewerLoadingMode,
   ViewerLoadingOptions,
+  ViewerZoomLimits,
 } from "./types.js";
