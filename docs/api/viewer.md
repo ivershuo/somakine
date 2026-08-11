@@ -14,6 +14,7 @@ application owns the surrounding markup, controls, navigation, and content.
 - [Options and types](#options-and-types)
   - [`CreateSomakineOptions`](#createsomakineoptions)
   - [`ViewerLoadingOptions` / `ViewerAssetProgress`](#viewerloadingoptions--viewerassetprogress)
+  - [`ViewerZoomLimits`](#viewerzoomlimits)
   - [`AssetResolver`](#assetresolver)
   - [`ViewerSelection` / `ViewerSelectionGroup`](#viewerselection--viewerselectiongroup)
   - [`ViewerState` / `ViewerPhase`](#viewerstate--viewerphase)
@@ -88,6 +89,7 @@ interface CreateSomakineOptions {
   initialViewUp?: readonly [number, number, number];
   initialVisibleStructureIds?: readonly StructureId[]; // default: whole body
   loading?: ViewerLoadingOptions;
+  zoomLimits?: ViewerZoomLimits;
   signal?: AbortSignal;
   assetResolver?: AssetResolver;
   onSelection?: (selection: ViewerSelection) => void;
@@ -108,6 +110,7 @@ interface CreateSomakineOptions {
 | `initialViewUp` | Up axis used by `OrbitControls`. Defaults to `[0, 1, 0]`. Pass a non-parallel vector for Z-up packs (for example `[0, 0, 1]` for BodyParts3D). |
 | `initialVisibleStructureIds` | Structures visible immediately on load; everything else starts hidden — e.g. bones plus only the primary muscles — so a sparse default render never flashes a fully-covered body. Ids with no geometry (`context`/`unavailable`) are ignored. Omit to show the whole body. |
 | `loading` | Controls demand-driven loading and the maximum number of asset fetch/verify/parse jobs active at once. Defaults to `{ mode: "eager", concurrency: 3 }`. |
+| `zoomLimits` | Optional initial, minimum, and maximum camera distances expressed as factors of the automatically fitted distance. Positive factors only. |
 | `signal` | Abort the entire initialization. An aborted init disposes everything and rejects with `AbortError`. |
 | `assetResolver` | Custom GLB byte loader. Falls back to `defaultAssetResolver`. |
 | `onSelection` | Fires for single-structure selections (programmatic or click). |
@@ -120,6 +123,34 @@ interface CreateSomakineOptions {
 `initialViewDirection` and `initialViewUp` are normalized and validated; a
 non-finite or zero vector falls back to the default, and an up vector parallel
 to the direction is auto-corrected.
+
+### `ViewerZoomLimits`
+
+```ts
+interface ViewerZoomLimits {
+  initialDistanceFactor?: number;
+  minDistanceFactor?: number;
+  maxDistanceFactor?: number;
+}
+```
+
+The factors are relative to the distance calculated by the viewer's automatic
+fit. `initialDistanceFactor` only affects the first frame; later refits use the
+fitted distance. A value below `1` moves the camera closer to the model, while
+a value above `1` moves it farther away. All supplied factors must be positive
+finite numbers, and the resulting minimum must remain below the maximum.
+
+```ts
+const viewer = await createSomakine(container, {
+  dataset: pack,
+  accessibleLabel: "Interactive anatomy model",
+  zoomLimits: {
+    initialDistanceFactor: 0.8,
+    minDistanceFactor: 0.6,
+    maxDistanceFactor: 1.3,
+  },
+});
+```
 
 ### `ViewerLoadingOptions` / `ViewerAssetProgress`
 
@@ -324,6 +355,7 @@ interface SomakineViewer {
   resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
+  setViewYaw(radians: number): void;
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
   resetView(): void;
@@ -493,6 +525,22 @@ Sets the primary drag to rotate, pan, or move a picked structure. In `"move"`
 mode, dragging empty space pans the camera and dragging a visible structure
 moves it on a camera-facing plane; right-drag still rotates. Re-renders
 immediately. Use it to keep your on-screen drag hint in sync.
+
+#### `.setViewYaw(radians)`
+
+```ts
+setViewYaw(radians: number): void
+```
+
+Sets a bounded horizontal camera offset around the initial fitted view. The
+value is in radians and is clamped to `[-Math.PI / 2, Math.PI / 2]`. It keeps
+the current zoom distance, so a host can layer a gentle pointer-follow effect
+on top of the viewer without changing the user's zoom level.
+
+```ts
+viewer.setViewYaw(Math.PI / 12);  // turn toward one side
+viewer.setViewYaw(0);             // return to the initial view
+```
 
 #### `.setLayer(type)`
 

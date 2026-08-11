@@ -67,6 +67,7 @@ interface SomakineViewerProps {
   initialViewUp?: readonly [number, number, number];
   initialVisibleStructureIds?: readonly StructureId[];
   loading?: ViewerLoadingOptions;
+  zoomLimits?: ViewerZoomLimits;
   assetResolver?: AssetResolver;
   onSelection?: (selection: ViewerSelection) => void;
   onSelectionGroup?: (selections: ViewerSelectionGroup) => void;
@@ -89,6 +90,7 @@ interface SomakineViewerProps {
 | `initialViewUp` | `[number, number, number]` | Camera up axis in the pack coordinate system. |
 | `initialVisibleStructureIds` | `readonly StructureId[]` | Initial semantic subset; with `loading.mode: "visible"`, only this subset loads initially. |
 | `loading` | `ViewerLoadingOptions` | Demand-driven mode and asset concurrency. |
+| `zoomLimits` | `ViewerZoomLimits` | Initial and bounded camera distance factors relative to the fitted view. |
 | `assetResolver` | `AssetResolver` | Custom GLB byte resolver. The default resolver fetches `asset.uri`. |
 | `className` | `string` | Host element class (default `"somakine-host"`). |
 | `style` | `CSSProperties` | Host element inline style. Must provide a height. |
@@ -118,6 +120,7 @@ interface SomakineViewerHandle {
   resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
+  setViewYaw(radians: number): void;
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
   resetView(): void;
@@ -138,6 +141,7 @@ viewer.current?.focusRegion("somakine:region:knee");
 viewer.current?.setExplode(0.5, { types: ["muscle"] });
 viewer.current?.setInteractionMode("move");
 viewer.current?.setLayerStyle("muscle", { opacity: 0.2, transparent: true });
+viewer.current?.setViewYaw(Math.PI / 12);
 viewer.current?.setLayerVisibility("muscle", false); // hide without reframing
 function inspectPoint(clientX: number, clientY: number) {
   return viewer.current?.pickAt(clientX, clientY) ?? [];
@@ -187,8 +191,8 @@ The viewer is created in a mount `useEffect` and disposed in its cleanup. An
 re-invocation, so the component is safe under double-invoke.
 
 Creation-time props (`dataset`, `background`, `initialViewDirection`,
-`initialViewUp`, `initialVisibleStructureIds`, `loading`, `assetResolver`,
-`locale`) are read when the viewer is created.
+`initialViewUp`, `initialVisibleStructureIds`, `loading`, `zoomLimits`,
+`assetResolver`, `locale`) are read when the viewer is created.
 To change any of them, remount the component — for example by changing its
 `key`. Callback props are forwarded through a ref, so they can change between
 renders without recreating the viewer.

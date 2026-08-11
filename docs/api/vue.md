@@ -66,6 +66,7 @@ const viewer = ref<SomakineViewerHandle>();
 | `initial-view-up` | `[number, number, number]` | Camera up axis in the pack coordinate system. |
 | `initial-visible-structure-ids` | `readonly StructureId[]` | Initial semantic subset; with `loading.mode: "visible"`, only this subset loads initially. |
 | `loading` | `ViewerLoadingOptions` | Demand-driven mode and asset concurrency. |
+| `zoom-limits` | `ViewerZoomLimits` | Initial and bounded camera distance factors relative to the fitted view. |
 | `asset-resolver` | `AssetResolver` | Custom GLB byte resolver. The default resolver fetches `asset.uri`. |
 
 These mirror `CreateSomakineOptions`; see the
@@ -108,6 +109,7 @@ interface SomakineViewerHandle {
   resetStructureOffsets(ids?: readonly StructureId[]): void;
   setStructureStyle(id: StructureId, style: StructureStyle | null, options?: StructureSelectionOptions): void;
   setLayerStyle(type: StructureType, style: StructureStyle | null): void;
+  setViewYaw(radians: number): void;
   pickAt(clientX: number, clientY: number): readonly StructurePick[];
   showBody(): void;
   resetView(): void;
@@ -128,6 +130,7 @@ viewer.value?.focusRegion("somakine:region:knee");
 viewer.value?.setExplode(0.5, { types: ["muscle"] });
 viewer.value?.setInteractionMode("move");
 viewer.value?.setLayerStyle("muscle", { opacity: 0.2, transparent: true });
+viewer.value?.setViewYaw(Math.PI / 12);
 viewer.value?.setLayerVisibility("muscle", false); // hide without reframing
 function inspectPoint(clientX: number, clientY: number) {
   return viewer.value?.pickAt(clientX, clientY) ?? [];
@@ -162,8 +165,8 @@ The viewer is created in `onMounted` and disposed in `onBeforeUnmount`. An
 loading is safe.
 
 Creation-time props (`dataset`, `background`, `initial-view-direction`,
-`initial-view-up`, `initial-visible-structure-ids`, `loading`, `asset-resolver`,
-`locale`) are read when the viewer is
+`initial-view-up`, `initial-visible-structure-ids`, `loading`, `zoom-limits`,
+`asset-resolver`, `locale`) are read when the viewer is
 created. To change any of them, remount the component — for example with a
 `:key`.
 

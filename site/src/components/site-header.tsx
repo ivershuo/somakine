@@ -20,7 +20,11 @@ export function SiteHeader(): React.JSX.Element {
 
         <nav className="site-nav" aria-label="Primary navigation">
           {navigation.map((item) => (
-            <a key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={pathname === item.href || (item.href === "/docs" && pathname.startsWith("/docs/")) ? "page" : undefined}
+            >
               {item.label}
             </a>
           ))}
