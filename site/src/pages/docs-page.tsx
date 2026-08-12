@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { NotFoundPage } from "@/pages/not-found-page";
 import {
   documentationNavigation,
   documentForRoute,
@@ -77,26 +78,13 @@ function DocumentationToc({ document }: { document: DocumentationEntry }): React
   );
 }
 
-function DocumentationNotFound({ route }: { route: string }): React.JSX.Element {
-  return (
-    <div className="site-page">
-      <SiteHeader />
-      <main className="placeholder-page page-width">
-        <p className="section-kicker">Somakine / docs</p>
-        <h1>Documentation not found.</h1>
-        <p className="placeholder-copy">There is no published document for {route}.</p>
-        <a className="text-link" href="/docs">
-          Return to the developer guide <span aria-hidden="true">↗</span>
-        </a>
-      </main>
-      <SiteFooter />
-    </div>
-  );
+function DocumentationNotFound(): React.JSX.Element {
+  return <NotFoundPage />;
 }
 
 export function DocsPage({ route }: { route: string }): React.JSX.Element {
   const document = documentForRoute(route);
-  if (!document) return <DocumentationNotFound route={route} />;
+  if (!document) return <DocumentationNotFound />;
 
   return (
     <div className="site-page">
