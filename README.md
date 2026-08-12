@@ -8,9 +8,9 @@ mesh instances, assets, provenance, and product content so education, fitness,
 and rehabilitation experiences can share one honest body layer without sharing
 an application architecture.
 
-Try the [live example](https://somakine.pages.dev).
+Try it in the [Playground](https://somakine.pages.dev/playground).
 
-![Screenshot of the live example](https://somakine.pages.dev/screenshot.png)
+![Somakine anatomy viewer example](https://somakine.pages.dev/example.png)
 
 ## Capabilities
 
