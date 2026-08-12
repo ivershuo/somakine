@@ -45,7 +45,23 @@ function commands(state: PlaygroundCodeState): string[] {
 export function generatePlaygroundCode(state: PlaygroundCodeState, target: PlaygroundCodeTarget): string {
   const body = commands(state).map((line) => `  ${line}`).join("\n") || "  // Adjust the controls to generate viewer calls";
   if (target === "typescript") {
-    return `import * as THREE from "three";\nimport { createSomakine } from "@somakine/viewer";\nimport { bodyParts3DMusculoskeletal } from "@somakine/bodyparts3d-musculoskeletal";\n\nconst container = document.querySelector("#somakine-viewer");\nif (!container) throw new Error("Viewer container not found");\n\nconst viewer = await createSomakine({\n  container,\n  dataset: bodyParts3DMusculoskeletal,\n  background: null,\n  initialViewDirection: new THREE.Vector3(0.3, -1, 0.18),\n  initialViewUp: new THREE.Vector3(0, 0, 1),\n});\n\n${body}\n`;
+    return [
+      'import { createSomakine } from "@somakine/viewer";',
+      'import { bodyParts3DMusculoskeletal } from "@somakine/bodyparts3d-musculoskeletal";',
+      "",
+      'const container = document.querySelector<HTMLElement>("#somakine-viewer");',
+      'if (!container) throw new Error("Viewer container not found");',
+      "",
+      "const viewer = await createSomakine(container, {",
+      "  dataset: bodyParts3DMusculoskeletal,",
+      '  accessibleLabel: "Interactive anatomy model",',
+      "  background: null,",
+      "  initialViewDirection: [0.3, -1, 0.18],",
+      "  initialViewUp: [0, 0, 1],",
+      "});",
+      "",
+      body,
+    ].join("\n") + "\n";
   }
   if (target === "react") {
     return `import { useEffect, useRef } from "react";\nimport { SomakineViewer, type SomakineViewerHandle } from "@somakine/react";\nimport { bodyParts3DMusculoskeletal } from "@somakine/bodyparts3d-musculoskeletal";\n\nexport function AnatomyScene() {\n  const viewerRef = useRef<SomakineViewerHandle>(null);\n\n  useEffect(() => {\n    const viewer = viewerRef.current;\n    if (!viewer) return;\n${commands(state).map((line) => `    ${line}`).join("\n") || "    // Adjust the controls to generate viewer calls"}\n  }, []);\n\n  return (\n    <SomakineViewer\n      ref={viewerRef}\n      dataset={bodyParts3DMusculoskeletal}\n      accessibleLabel="Interactive anatomy model"\n      background={null}\n    />\n  );\n}\n`;

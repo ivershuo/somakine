@@ -34,6 +34,11 @@ npm run dev
 
 Then open the local URL printed by Vite.
 
+`npm run check` includes the documentation consistency check. To run that part
+directly after building the packages, use `npm run check:docs`; it validates the
+public documentation manifest and raw routes, local Markdown links, documented
+Somakine imports, TypeScript examples, and viewer/catalog member references.
+
 ## Developer example
 
 Install the published viewer, a small starter data pack, and its Three.js peer
@@ -96,8 +101,6 @@ Function-by-function references:
 - [Architecture](docs/ARCHITECTURE.md) — layer boundaries and identity model
 - [Data-pack schema](docs/SCHEMA.md) — records and coverage modes
 - [Developer data extensions](docs/DATA_EXTENSIONS.md) — authoring and composition
-- [Alpha release checklist](docs/RELEASING.md) — versioning, pack inspection, publish order
-- [React/Vue alpha.2 upgrade notes](docs/UPGRADE-0.2.0-alpha.2.md) — wrapper API additions for downstreams
 - [`@somakine/core`](docs/api/core.md) — catalog, validation, composition
 - [`@somakine/viewer`](docs/api/viewer.md) — Three.js viewer
 - [`@somakine/react`](docs/api/react.md) — React component wrapper

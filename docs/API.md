@@ -136,14 +136,13 @@ const value: unknown = await response.json();
 const result = validateDataPack(value);
 if (!result.valid) {
   console.warn("pack rejected", result.issues);
-  return;
+} else {
+  // Hard check: throws DataPackValidationError if anything is wrong.
+  assertDataPack(value); // narrows `value` to DataPack
+
+  // Constructing a catalog also validates and deep-freezes the input.
+  const catalog = new SomakineCatalog(value);
 }
-
-// Hard check: throws DataPackValidationError if anything is wrong.
-assertDataPack(value); // narrows `value` to DataPack
-
-// Constructing a catalog also validates and deep-freezes the input.
-const catalog = new SomakineCatalog(value as DataPack);
 ```
 
 `validateDataPack` returns every issue (code, JSON path, message); use it when
@@ -399,7 +398,7 @@ viewer.resetStructureOffsets();
 Manual offsets compose with the exploded layout. `resetStructureOffsets()`
 clears only host-owned translations; `resetView()` and `reset()` clear both
 manual offsets and the active explode amount (`resetView()` keeps the selected
-explode type filter). See [viewer layout methods](api/viewer.md#setexplodeamount).
+explode type filter). See [viewer layout methods](api/viewer.md#setexplodeamount-options).
 
 ### Control the camera and interaction
 

@@ -942,28 +942,6 @@ pre,
   font-size: 0.65rem;
 }
 
-.placeholder-page {
-  min-height: 60vh;
-  padding-block: clamp(7rem, 16vw, 13rem);
-}
-
-.placeholder-page h1 {
-  max-width: 12ch;
-  margin-top: var(--space-5);
-  font-size: clamp(3rem, 7vw, 6rem);
-  line-height: 1;
-}
-
-.placeholder-copy {
-  max-width: 48ch;
-  margin-top: var(--space-8);
-  color: var(--muted-foreground);
-}
-
-.placeholder-page .text-link {
-  margin-top: var(--space-8);
-}
-
 .not-found-page {
   display: grid;
   min-height: 60vh;

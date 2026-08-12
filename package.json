@@ -26,7 +26,8 @@
     "check:boundaries": "node tools/check-boundaries.mjs",
     "check:licenses": "node tools/check-licenses.mjs",
     "check:budgets": "node tools/check-budgets.mjs",
-    "check": "npm run typecheck && npm test && npm run check:boundaries && npm run check:licenses && npm run check:budgets && npm run build",
+    "check:docs": "node tools/check-docs.mjs",
+    "check": "npm run typecheck && npm test && npm run check:boundaries && npm run check:licenses && npm run check:budgets && npm run check:docs && npm run build",
     "dev": "npm run build:packages && npm run dev -w @somakine/vanilla-example"
   },
   "engines": {

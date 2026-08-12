@@ -2,7 +2,6 @@ const navigation = [
   { label: "Playground", href: "/playground" },
   { label: "Docs", href: "/docs" },
   { label: "Data packs", href: "/packs" },
-  { label: "Examples", href: "/examples" },
 ];
 
 export function SiteHeader(): React.JSX.Element {

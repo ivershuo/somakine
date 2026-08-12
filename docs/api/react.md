@@ -35,7 +35,8 @@ provide a height.
 
 ```tsx
 import { useRef, useState } from "react";
-import { SomakineViewer, type SomakineViewerHandle, type ViewerState } from "@somakine/react";
+import { SomakineViewer, type SomakineViewerHandle } from "@somakine/react";
+import type { ViewerState } from "@somakine/viewer";
 import { musculoskeletalBasic } from "@somakine/musculoskeletal-basic";
 
 function Anatomy() {
