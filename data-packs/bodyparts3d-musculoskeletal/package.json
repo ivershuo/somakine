@@ -1,6 +1,6 @@
 {
   "name": "@somakine/bodyparts3d-musculoskeletal",
-  "version": "0.2.0-alpha.2",
+  "version": "0.2.0",
   "description": "Real BodyParts3D 4.0 musculoskeletal data pack for Somakine.",
   "repository": { "type": "git", "url": "git+https://github.com/ivershuo/somakine.git", "directory": "data-packs/bodyparts3d-musculoskeletal" },
   "homepage": "https://github.com/ivershuo/somakine#readme",
@@ -9,7 +9,7 @@
   "keywords": ["bodyparts3d", "anatomy", "musculoskeletal", "3d", "data-pack", "somakine"],
   "type": "module",
   "license": "CC-BY-4.0",
-  "publishConfig": { "access": "public", "tag": "alpha" },
+  "publishConfig": { "access": "public" },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -29,6 +29,6 @@
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
-    "@somakine/core": "0.2.0-alpha.1"
+    "@somakine/core": "0.2.0"
   }
 }

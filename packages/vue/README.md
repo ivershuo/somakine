@@ -3,7 +3,7 @@
 A Vue 3 component for the Somakine 3D anatomy viewer.
 
 ```sh
-npm install @somakine/vue@alpha vue three
+npm install @somakine/vue vue three
 ```
 
 `vue` and `three` are peer dependencies and must be installed by the host application.

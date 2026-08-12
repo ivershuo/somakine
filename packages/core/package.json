@@ -1,6 +1,6 @@
 {
   "name": "@somakine/core",
-  "version": "0.2.0-alpha.1",
+  "version": "0.2.0",
   "description": "Schema, validation, and catalog for Somakine data packs.",
   "repository": { "type": "git", "url": "git+https://github.com/ivershuo/somakine.git", "directory": "packages/core" },
   "homepage": "https://github.com/ivershuo/somakine#readme",
@@ -9,7 +9,7 @@
   "keywords": ["anatomy", "musculoskeletal", "data-pack", "validation", "typescript", "somakine"],
   "type": "module",
   "license": "MIT",
-  "publishConfig": { "access": "public", "tag": "alpha" },
+  "publishConfig": { "access": "public" },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

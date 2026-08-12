@@ -1,19 +1,19 @@
 import { SOMAKINE_SCHEMA_VERSION, type DataPack } from "@somakine/core";
 
-const sourceId = "somakine-synthetic-alpha";
+const sourceId = "somakine-synthetic";
 const licenseId = "MIT";
 
 export const musculoskeletalBasic: DataPack = {
   schemaVersion: SOMAKINE_SCHEMA_VERSION,
   id: "somakine-musculoskeletal-basic",
-  version: "0.2.0-alpha.1",
+  version: "0.2.0",
   title: "Somakine synthetic musculoskeletal pack",
   description: "Programmatic shapes for framework testing; not medical anatomy.",
   createdAt: "2026-08-01T00:00:00Z",
   sources: [
     {
       id: sourceId,
-      title: "Somakine synthetic alpha fixture",
+      title: "Somakine synthetic fixture",
       version: "0.1.0",
       url: "https://github.com/ivershuo/somakine",
       retrievedAt: "2026-08-01T00:00:00Z"

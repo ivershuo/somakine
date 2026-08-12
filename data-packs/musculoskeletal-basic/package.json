@@ -1,7 +1,7 @@
 {
   "name": "@somakine/musculoskeletal-basic",
-  "version": "0.2.0-alpha.1",
-  "description": "Synthetic musculoskeletal data pack for Somakine alpha development.",
+  "version": "0.2.0",
+  "description": "Synthetic musculoskeletal data pack for Somakine development.",
   "repository": { "type": "git", "url": "git+https://github.com/ivershuo/somakine.git", "directory": "data-packs/musculoskeletal-basic" },
   "homepage": "https://github.com/ivershuo/somakine#readme",
   "bugs": { "url": "https://github.com/ivershuo/somakine/issues" },
@@ -9,7 +9,7 @@
   "keywords": ["anatomy", "musculoskeletal", "test-fixture", "data-pack", "somakine"],
   "type": "module",
   "license": "MIT",
-  "publishConfig": { "access": "public", "tag": "alpha" },
+  "publishConfig": { "access": "public" },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -24,6 +24,6 @@
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
-    "@somakine/core": "0.2.0-alpha.1"
+    "@somakine/core": "0.2.0"
   }
 }

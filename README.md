@@ -12,7 +12,7 @@ Try the [live example](https://somakine.pages.dev).
 
 ![Screenshot of the live example](https://somakine.pages.dev/screenshot.png)
 
-## Alpha capabilities
+## Capabilities
 
 - canonical anatomy IDs and many-to-many regions;
 - strict data-pack validation and deterministic catalog queries;
@@ -45,7 +45,7 @@ Install the published viewer, a small starter data pack, and its Three.js peer
 dependency:
 
 ```sh
-npm install @somakine/viewer@alpha @somakine/musculoskeletal-basic@alpha three
+npm install @somakine/viewer @somakine/musculoskeletal-basic three
 ```
 
 Give the viewer a container with an explicit height, then initialize it from
@@ -96,6 +96,9 @@ The [developer guide](docs/API.md) walks through loading a pack, querying the
 catalog, rendering the viewer, handling selection, styling structures, composing
 extensions, and handling errors — with runnable recipes for each.
 
+All developer documentation is also available online at
+<https://somakine.pages.dev/docs>.
+
 Function-by-function references:
 
 - [Architecture](docs/ARCHITECTURE.md) — layer boundaries and identity model
@@ -117,7 +120,7 @@ Function-by-function references:
 - `@somakine/vue` — Vue 3 component wrapper for the viewer.
 - `@somakine/bodyparts3d` — BodyParts3D provenance and adapter helpers.
 - `@somakine/cli` — `soma` validation and inspection commands.
-- `@somakine/musculoskeletal-basic` — synthetic alpha fixture and demo pack.
+- `@somakine/musculoskeletal-basic` — synthetic fixture and demo pack.
 - `@somakine/bodyparts3d-musculoskeletal` — verified BodyParts3D 4.0 geometry,
   canonical identities, bilingual labels, and honest coverage metadata.
 

@@ -2265,6 +2265,12 @@ pre,
 
 .playground-viewport { position: relative; min-width: 0; height: 100%; min-height: 0; overflow: hidden; background: var(--surface-soft); }
 .playground-viewport > div:first-child { height: 100%; }
+.playground-locale-switcher { display: flex; flex: 0 0 auto; border: 1px solid var(--border); background: var(--background); }
+.playground-locale-switcher button { padding: 0.42rem 0.55rem; border: 0; background: transparent; color: var(--muted-foreground); font-family: var(--font-mono); font-size: 0.62rem; line-height: 1; cursor: pointer; }
+.playground-locale-switcher button + button { border-left: 1px solid var(--border); }
+.playground-locale-switcher button:hover,
+.playground-locale-switcher button:focus-visible,
+.playground-locale-switcher button.is-active { background: var(--secondary); color: var(--foreground); }
 .playground-viewport-status { position: absolute; top: var(--space-4); left: var(--space-4); color: var(--muted-foreground); font-family: var(--font-mono); font-size: 0.64rem; pointer-events: none; }
 
 .playground-status-bar {

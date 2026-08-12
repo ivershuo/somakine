@@ -1,7 +1,7 @@
 # @somakine/bodyparts3d-musculoskeletal
 
 ```sh
-npm install @somakine/viewer@alpha @somakine/bodyparts3d-musculoskeletal@alpha three
+npm install @somakine/viewer @somakine/bodyparts3d-musculoskeletal three
 ```
 
 Real musculoskeletal geometry derived from BodyParts3D 4.0. The pack contains

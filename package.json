@@ -1,6 +1,6 @@
 {
   "name": "somakine",
-  "version": "0.2.0-alpha.1",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "description": "The open body framework.",

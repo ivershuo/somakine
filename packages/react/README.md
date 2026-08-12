@@ -3,7 +3,7 @@
 A React component for the Somakine 3D anatomy viewer.
 
 ```sh
-npm install @somakine/react@alpha react three
+npm install @somakine/react react three
 ```
 
 `react` and `three` are peer dependencies and must be installed by the host application.

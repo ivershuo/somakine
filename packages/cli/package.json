@@ -1,6 +1,6 @@
 {
   "name": "@somakine/cli",
-  "version": "0.2.0-alpha.1",
+  "version": "0.2.0",
   "description": "Somakine data-pack validation and inspection CLI.",
   "repository": { "type": "git", "url": "git+https://github.com/ivershuo/somakine.git", "directory": "packages/cli" },
   "homepage": "https://github.com/ivershuo/somakine#readme",
@@ -9,7 +9,7 @@
   "keywords": ["anatomy", "data-pack", "cli", "validation", "glb", "somakine"],
   "type": "module",
   "license": "MIT",
-  "publishConfig": { "access": "public", "tag": "alpha" },
+  "publishConfig": { "access": "public" },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
@@ -27,7 +27,7 @@
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
-    "@somakine/core": "0.2.0-alpha.1"
+    "@somakine/core": "0.2.0"
   },
   "engines": {
     "node": ">=20"

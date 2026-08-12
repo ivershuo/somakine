@@ -1,7 +1,7 @@
 # @somakine/core
 
 ```sh
-npm install @somakine/core@alpha
+npm install @somakine/core
 ```
 
 Framework-neutral Somakine domain types, strict data-pack validation, immutable

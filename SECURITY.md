@@ -6,7 +6,7 @@ Please report vulnerabilities privately to the maintainers before opening a
 public issue. Until a dedicated security address exists, use a private GitHub
 security advisory on the canonical repository.
 
-Supported security guarantees for the alpha:
+Supported security guarantees for published releases:
 
 - schemas reject unsafe relative paths and unregistered asset references;
 - default browser loading rejects redirects, assets over 128 MiB, oversized
@@ -16,4 +16,4 @@ Supported security guarantees for the alpha:
 - no telemetry, accounts, health questions, or personal data are collected;
 - dependency and published-package contents are reviewed before release.
 
-The alpha is not approved for safety-critical or clinical use.
+Somakine is not approved for safety-critical or clinical use.

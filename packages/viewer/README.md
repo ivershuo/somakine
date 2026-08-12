@@ -1,7 +1,7 @@
 # @somakine/viewer
 
 ```sh
-npm install @somakine/viewer@alpha three
+npm install @somakine/viewer three
 ```
 
 `three` is a peer dependency and must be installed by the host application.
