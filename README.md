@@ -2,17 +2,69 @@
 
 > The open body framework.
 
-Somakine is a framework-neutral TypeScript foundation for interactive human
-anatomy products. It separates anatomical identity, visual representations,
-mesh instances, assets, provenance, and product content so education, fitness,
-and rehabilitation experiences can share one honest body layer without sharing
-an application architecture.
+Build interactive 3D musculoskeletal anatomy into your web app with TypeScript
+and Three.js. Rotate the model, toggle layers, and select individual structures.
 
-Try it in the [Playground](https://somakine.pages.dev/playground).
+[![Playground demo: rotate the model, hide the muscle layer, then select and focus the femur](docs/media/playground.gif)](https://somakine.pages.dev/playground)
 
-![Somakine anatomy viewer example](https://somakine.pages.dev/example.png)
+[Try the Playground](https://somakine.pages.dev/playground) · [Minimal integration example](#minimal-integration-example)
+
+## Minimal integration example
+
+Install the viewer, a starter data pack, and its Three.js peer dependency:
+
+```sh
+npm install @somakine/viewer @somakine/musculoskeletal-basic three
+```
+
+Give the viewer a container with an explicit height:
+
+```html
+<div id="somakine-viewer" style="height: 32rem"></div>
+```
+
+Initialize the viewer from your browser entry point:
+
+```ts
+import { createSomakine } from "@somakine/viewer";
+import { musculoskeletalBasic } from "@somakine/musculoskeletal-basic";
+
+const container = document.querySelector<HTMLElement>("#somakine-viewer");
+if (!container) throw new Error("Missing #somakine-viewer");
+
+const viewer = await createSomakine(container, {
+  dataset: musculoskeletalBasic,
+  accessibleLabel: "Somakine anatomy model",
+});
+```
+
+The starter pack uses generated primitives and needs no asset loader. For the
+geometry shown in the demo, use the
+[BodyParts3D musculoskeletal pack](data-packs/bodyparts3d-musculoskeletal/README.md).
+
+### Add interactions
+
+Use the viewer API to hide a layer, style a structure, or select multiple
+structures:
+
+```ts
+viewer.setLayerVisibility("muscle", false);
+viewer.setStructureStyle("somakine:structure:femur", {
+  color: "#bf7a5a",
+  emissive: "#3a1610",
+  emissiveIntensity: 0.25,
+});
+viewer.selectStructures([
+  "somakine:structure:femur",
+  "somakine:structure:humerus",
+]);
+```
 
 ## Capabilities
+
+Somakine separates anatomy IDs, visual representations, mesh instances, assets,
+provenance, and product content so education, fitness, and rehabilitation apps
+can share anatomical data independently of their application frameworks.
 
 - canonical anatomy IDs and many-to-many regions;
 - strict data-pack validation and deterministic catalog queries;
@@ -38,57 +90,6 @@ Then open the local URL printed by Vite.
 directly after building the packages, use `npm run check:docs`; it validates the
 public documentation manifest and raw routes, local Markdown links, documented
 Somakine imports, TypeScript examples, and viewer/catalog member references.
-
-## Developer example
-
-Install the published viewer, a small starter data pack, and its Three.js peer
-dependency:
-
-```sh
-npm install @somakine/viewer @somakine/musculoskeletal-basic three
-```
-
-Give the viewer a container with an explicit height, then initialize it from
-your browser entry point:
-
-```html
-<div id="somakine-viewer" style="height: 32rem"></div>
-```
-
-```ts
-import { createSomakine } from "@somakine/viewer";
-import { musculoskeletalBasic } from "@somakine/musculoskeletal-basic";
-
-const container = document.querySelector<HTMLElement>("#somakine-viewer");
-if (!container) throw new Error("Missing #somakine-viewer");
-
-const viewer = await createSomakine(container, {
-  dataset: musculoskeletalBasic,
-  accessibleLabel: "Somakine anatomy model",
-  onSelection(selection) {
-    console.log("selected", selection.label, selection.structure.id);
-  },
-});
-
-viewer.setLayer("bone");
-viewer.setLayer(null);
-viewer.setLayerVisibility("muscle", false); // hide without reframing or loading
-viewer.setStructureStyle("somakine:structure:femur", {
-  color: "#bf7a5a",
-  emissive: "#3a1610",
-  emissiveIntensity: 0.25,
-});
-viewer.selectStructures([
-  "somakine:structure:femur",
-  "somakine:structure:humerus",
-]);
-```
-
-The starter pack uses generated primitives, so this example needs no asset
-loader. For the real BodyParts3D geometry, install
-`@somakine/bodyparts3d-musculoskeletal`, replace `dataset` with
-`bodyParts3DMusculoskeletal`, and configure your bundler's asset URLs through
-the viewer's `assetResolver`; the data-pack README documents that setup.
 
 ## Documentation
 
@@ -139,6 +140,7 @@ their sources, licenses, review state, and unavailable geometry.
 
 ## License
 
-Framework code is licensed under MIT. Data packs and visual assets retain their
-own licenses and attribution requirements; for example, the BodyParts3D pack
-remains CC BY 4.0. See [NOTICE](NOTICE).
+Framework code is licensed under MIT. The demo renders modified geometry from
+BodyParts3D, © The Database Center for Life Science, under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE)
+for data-pack and visual asset attribution.

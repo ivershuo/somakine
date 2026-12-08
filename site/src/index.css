@@ -1912,7 +1912,7 @@ pre,
     gap: var(--space-2);
   }
 
-  .site-github-link {
+  .site-github-link:not(.site-star-link) {
     display: none;
   }
 
